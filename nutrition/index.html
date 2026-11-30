@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قسم التغذية: حاسبة السعرات BMR وBMI والبروتين | صيدلية د. أنس نحيلة</title>
+<meta name="description" content="احسب احتياجك من السعرات (BMR) ومؤشر كتلة الجسم BMI ونطاق وزنك الطبيعي وتقدير البروتين والمياه. من صيدلية د. أنس نحيلة.">
+<link rel="canonical" href="https://anasnehila.com/nutrition/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://anasnehila.com/nutrition/">
+<meta property="og:site_name" content="صيدلية د. أنس نحيلة">
+<meta property="og:title" content="قسم التغذية: حاسبة السعرات BMR وBMI والبروتين | صيدلية د. أنس نحيلة">
+<meta property="og:description" content="احسب احتياجك من السعرات (BMR) ومؤشر كتلة الجسم BMI ونطاق وزنك الطبيعي وتقدير البروتين والمياه. من صيدلية د. أنس نحيلة.">
+<meta property="og:image" content="https://anasnehila.com/img/og.jpg?v=2">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#073a4b">
+<!-- Google Analytics (عداد الزوار) — property "موقع العروض" -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SK4WXJPFK9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+(function(){
+  var src = new URLSearchParams(location.search).get("src");
+  if(src) gtag('set', 'user_properties', {ad_src: src});
+  // ترافيك داخلي (الصيدلية/الستاف): افتح الموقع مرة بـ ?internal=1 على الجهاز يتعلّم ويتستبعد من GA — ?internal=0 يلغيه
+  var internal = false;
+  try{
+    var q = new URLSearchParams(location.search).get("internal");
+    if(q === "1") localStorage.setItem("anas_internal", "1");
+    if(q === "0") localStorage.removeItem("anas_internal");
+    internal = localStorage.getItem("anas_internal") === "1";
+  }catch(e){}
+  if(internal) gtag('set', {traffic_type: 'internal'});
+})();
+gtag('config', 'G-SK4WXJPFK9');
+</script>
+
+<!-- Meta Pixel — dataset الصفحة 1590130022330090 (21/11). أجهزة الصيدلية (?internal=1) مش بتتحسب -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){
+  var internal = false;
+  try{ internal = localStorage.getItem("anas_internal") === "1"; }catch(e){}
+  if(internal){ window.fbq = function(){}; return; }
+  fbq('init', '1590130022330090');
+  fbq('track', 'PageView');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g9:#073a4b;--g8:#0a5770;--g6:#0781a0;--g5:#14b5d6;--g0:#e5f6fa;--red:#d42f25;--yel:#ffd23f;--ink:#0f1b16;--mut:#5e6a65;--line:#e2e5df;--bg:#f5f6f1;--card:#fff;--ok:#14803f}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+h1,h2,h3{font-family:Alexandria,'IBM Plex Sans Arabic',sans-serif;line-height:1.35;margin:0}
+a{color:var(--g6)}
+header{background:linear-gradient(135deg,var(--g9),var(--g6));color:#fff;padding:12px 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:40px;width:auto;background:#fff;border-radius:10px;padding:3px}
+header a.back{color:#fff;text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:22px 0 8px}.hero h1{font-size:26px;color:var(--g9)}.hero p{color:var(--mut);margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 6px 18px rgba(7,58,75,.06)}
+.card h2{font-size:19px;color:var(--g9);margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px;color:var(--g8)}
+input,select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(20,181,214,.35);border-color:var(--g6)}
+.f{margin-bottom:12px}
+button.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--g6);color:#fff;font:700 16px 'IBM Plex Sans Arabic';cursor:pointer;margin-top:4px}
+button.go:hover{background:var(--g8)}
+.res{display:none;margin-top:14px;background:var(--g0);border:1px solid #bfe6ef;border-radius:14px;padding:14px}
+.res.show{display:block}
+.big{font:800 26px Alexandria;color:var(--g9)}
+.res small,.note{color:var(--mut);font-size:13.5px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #cfe7ee}
+.kv:last-child{border:0}.kv b{color:var(--g9)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.wa{flex:1 1 220px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:#1fa855;color:#fff;font-weight:700;text-decoration:none;padding:8px 14px}
+.wa.alt{background:#fff;color:var(--g9);border:1.5px solid var(--g6)}
+.warn{background:#fff7e0;border:1px solid #f1dc9a;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+footer{padding:22px 0 90px;color:var(--mut);font-size:13px}
+.float{position:fixed;inset-inline-start:14px;bottom:14px;z-index:9;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 8px 20px rgba(0,0,0,.25);min-height:48px;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--g9);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){.res.show{animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="back" href="../">→ الموقع الرئيسي</a><img src="../img/logo-full.png" alt="صيدلية د. أنس نحيلة"></div></header>
+
+<main class="wrap">
+<div class="hero"><h1>قسم التغذية 🥗</h1><p>حاسبات بسيطة تساعدك تفهم احتياجك من السعرات والبروتين والمياه ووزنك المناسب. تقديرات عامة لشخص بالغ سليم.</p></div>
+<div class="tabs"><a href="#bmr">السعرات و BMR</a><a href="#bmi">BMI والوزن المثالي</a><a href="#more">بروتين ومياه</a></div>
+
+<section class="card" id="bmr">
+<h2>🔥 السعرات اليومية (BMR) والهدف</h2>
+<div class="row">
+<div class="f"><label for="sex">النوع</label><select id="sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
+<div class="f"><label for="ag">السن</label><input id="ag" type="number" inputmode="numeric" min="18" max="80" placeholder="مثلاً 30"></div>
+<div class="f"><label for="wt">الوزن (كيلو)</label><input id="wt" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="مثلاً 80"></div>
+<div class="f"><label for="ht">الطول (سم)</label><input id="ht" type="number" inputmode="numeric" min="120" max="220" placeholder="مثلاً 172"></div>
+</div>
+<div class="f"><label for="act">نشاطك</label><select id="act">
+<option value="1.2">قليل (قاعد أغلب اليوم)</option><option value="1.375">خفيف (تمرين 1–3 مرات في الأسبوع)</option>
+<option value="1.55" selected>متوسط (تمرين 3–5 مرات)</option><option value="1.725">عالي (تمرين شبه يومي)</option><option value="1.9">عالي جداً (مجهود بدني شاق)</option></select></div>
+<div class="f"><label for="goal">هدفك</label><select id="goal"><option value="keep">تثبيت الوزن</option><option value="lose">تنزيل الوزن تدريجياً</option><option value="gain">زيادة الوزن تدريجياً</option></select></div>
+<button class="go" id="goBmr" type="button">احسب</button>
+<div class="res" id="resBmr" aria-live="polite"></div>
+<p class="note">المعادلة المستخدمة: Mifflin-St Jeor، وهي من أدق المعادلات للتقدير. النتيجة رقم تقريبي وبيختلف من شخص لشخص.</p>
+</section>
+
+<section class="card" id="bmi">
+<h2>⚖️ مؤشر كتلة الجسم (BMI) والوزن المثالي</h2>
+<div class="row">
+<div class="f"><label for="wt2">الوزن (كيلو)</label><input id="wt2" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="مثلاً 80"></div>
+<div class="f"><label for="ht2">الطول (سم)</label><input id="ht2" type="number" inputmode="numeric" min="120" max="220" placeholder="مثلاً 172"></div>
+</div>
+<button class="go" id="goBmi" type="button">احسب BMI</button>
+<div class="res" id="resBmi" aria-live="polite"></div>
+<p class="note">الـ BMI مؤشر عام ومش بيفرق بين العضل والدهون؛ الرياضيين وكبار السن والحوامل نتيجته ممكن متكونش مناسبة.</p>
+</section>
+
+<section class="card" id="more">
+<h2>💧 البروتين والمياه (تقدير)</h2>
+<div class="row">
+<div class="f"><label for="wt3">وزنك (كيلو)</label><input id="wt3" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="مثلاً 80"></div>
+<div class="f"><label for="lv">مستوى نشاطك</label><select id="lv"><option value="n">عادي</option><option value="a">بتتمرن بانتظام</option></select></div>
+</div>
+<button class="go" id="goMore" type="button">احسب</button>
+<div class="res" id="resMore" aria-live="polite"></div>
+<p class="note">لو عندك مشاكل في الكلى أو أمراض مزمنة، المقادير دي ممكن تتغير: اسأل الدكتور.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="warn">⚠️ الأرقام هنا <b>تقديرية وعامة</b> ومش بديل عن رأي الدكتور أو الصيدلي. لو عندك حالة خاصة، كلّم الصيدلي على واتساب.</div>
+<p>صيدلية د. أنس نحيلة — المعمورة الشاطئ، إسكندرية. خدمة 24 ساعة.</p>
+</div></footer>
+<a class="float" id="fl" href="#">💬 كلّم الصيدلي</a>
+<script>
+
+const WA = "201288827555";
+const SRC = (new URLSearchParams(location.search)).get("src") || "";
+function ga(ev, p){ try{ if(window.gtag) gtag('event', ev, p||{}); }catch(e){} }
+function px(ev, p){ try{ if(window.fbq) fbq('trackCustom', ev, p||{}); }catch(e){} }
+function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text + (SRC ? "\n(مصدر: " + SRC + ")" : "\n(مصدر: حاسبة الموقع)")); }
+function track(calc){ ga('calc_used', {calc: calc}); px('CalcUsed', {calc: calc}); }
+function waClick(a, calc){ a.addEventListener('click', function(){ ga('calc_wa_click', {calc: calc}); try{ if(window.fbq) fbq('track','Contact'); }catch(e){} }); }
+function num(id){ return parseFloat(String(document.getElementById(id).value).replace(',', '.')); }
+function show(id, html){ var r = document.getElementById(id); r.innerHTML = html; r.classList.add('show'); r.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+
+(function(){ var a = document.getElementById('fl'); a.href = waLink('السلام عليكم، عايز أسأل الصيدلي'); waClick(a, 'float'); })();
+
+function adult(a){ return a >= 18 && a <= 80; }
+function r0(x){ return Math.round(x); }
+document.getElementById('goBmr').addEventListener('click', function(){
+  var sex = document.getElementById('sex').value, a = num('ag'), w = num('wt'), h = num('ht');
+  var act = parseFloat(document.getElementById('act').value), goal = document.getElementById('goal').value;
+  if(!(a > 0 && w > 0 && h > 0)){ show('resBmr', '<b>كمّل كل الخانات.</b>'); return; }
+  if(!adult(a)){ show('resBmr', '<b>الحاسبة دي للبالغين من 18 لـ 80 سنة.</b> لو أصغر أو أكبر، اسأل الدكتور.'); return; }
+  var bmr = 10*w + 6.25*h - 5*a + (sex === 'm' ? 5 : -161);
+  var tdee = bmr * act, target = tdee, label = 'تثبيت الوزن';
+  var floor = sex === 'm' ? 1500 : 1200;
+  if(goal === 'lose'){ target = Math.max(tdee - 500, floor); label = 'تنزيل تدريجي (حوالي نص كيلو في الأسبوع)'; }
+  if(goal === 'gain'){ target = tdee + 400; label = 'زيادة تدريجية'; }
+  var note = (goal === 'lose' && tdee - 500 < floor) ? '<div class="warn">الرقم وقف عند الحد الأدنى الآمن العام (' + floor + ' سعر). متنزلش عنه من غير متابعة دكتور.</div>' : '';
+  var html = '<div class="kv"><span>معدل الحرق الأساسي BMR</span><b>' + r0(bmr) + ' سعر</b></div>' +
+    '<div class="kv"><span>احتياجك اليومي لتثبيت وزنك</span><b>' + r0(tdee) + ' سعر</b></div>' +
+    '<div class="kv"><span>هدفك: ' + label + '</span><b class="big" style="font-size:22px">' + r0(target) + ' سعر/يوم</b></div>' + note +
+    '<div class="cta"><a class="wa alt" id="waB" href="#">💬 اسأل الصيدلي عن التغذية</a></div>';
+  show('resBmr', html);
+  var el = document.getElementById('waB');
+  el.href = waLink('السلام عليكم، عايز استشارة في التغذية. حسبت احتياجي من الموقع: ' + r0(tdee) + ' سعر/يوم (الهدف: ' + label + ')');
+  waClick(el, 'bmr'); track('bmr');
+});
+document.getElementById('goBmi').addEventListener('click', function(){
+  var w = num('wt2'), h = num('ht2');
+  if(!(w > 0 && h > 0)){ show('resBmi', '<b>اكتب الوزن والطول.</b>'); return; }
+  var m = h/100, bmi = w/(m*m), cat;
+  if(bmi < 18.5) cat = 'أقل من الطبيعي'; else if(bmi < 25) cat = 'طبيعي'; else if(bmi < 30) cat = 'زيادة في الوزن'; else cat = 'سمنة';
+  var lo = 18.5*m*m, hi = 24.9*m*m;
+  var html = '<div class="big">' + (Math.round(bmi*10)/10) + '</div><small>التصنيف العام: <b>' + cat + '</b></small>' +
+    '<div class="kv" style="margin-top:8px"><span>نطاق الوزن الطبيعي لطولك</span><b>' + r0(lo) + ' – ' + r0(hi) + ' كيلو</b></div>' +
+    '<div class="cta"><a class="wa alt" id="waI" href="#">💬 اسأل الصيدلي</a></div>';
+  show('resBmi', html);
+  var el = document.getElementById('waI');
+  el.href = waLink('السلام عليكم، عايز استشارة في التغذية والوزن.');
+  waClick(el, 'bmi'); track('bmi');
+});
+document.getElementById('goMore').addEventListener('click', function(){
+  var w = num('wt3'), lv = document.getElementById('lv').value;
+  if(!(w > 0)){ show('resMore', '<b>اكتب وزنك.</b>'); return; }
+  var pLo = (lv === 'a' ? 1.2 : 0.8) * w, pHi = (lv === 'a' ? 1.6 : 1.0) * w;
+  var wLo = 30 * w / 1000, wHi = 35 * w / 1000;
+  var html = '<div class="kv"><span>البروتين التقريبي في اليوم</span><b>' + r0(pLo) + ' – ' + r0(pHi) + ' جرام</b></div>' +
+    '<div class="kv"><span>المياه التقريبية في اليوم</span><b>' + (Math.round(wLo*10)/10) + ' – ' + (Math.round(wHi*10)/10) + ' لتر</b></div>' +
+    '<small>في الصيف أو مع المجهود الزيادة في المياه مطلوبة.</small>';
+  show('resMore', html); track('protein_water');
+});
+
+</script>
+</body></html>
