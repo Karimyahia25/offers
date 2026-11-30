@@ -88,6 +88,12 @@ footer{padding:22px 0 90px;color:var(--mut);font-size:13px}
 .float{position:fixed;inset-inline-start:14px;bottom:14px;z-index:9;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 8px 20px rgba(0,0,0,.25);min-height:48px;display:inline-flex;align-items:center}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .tabs a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--g9);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sc{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.sc b{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}.sc .pr{color:var(--red);font:800 17px Alexandria}
+.sc .wa{min-height:44px;font-size:14px;margin-top:auto}
+.art{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.art summary{cursor:pointer;min-height:44px;display:block}.art small{color:var(--mut)}.art div{padding-top:8px}
 @media(prefers-reduced-motion:no-preference){.res.show{animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 </head>
@@ -96,7 +102,7 @@ footer{padding:22px 0 90px;color:var(--mut);font-size:13px}
 
 <main class="wrap">
 <div class="hero"><h1>قسم التغذية 🥗</h1><p>حاسبات بسيطة تساعدك تفهم احتياجك من السعرات والبروتين والمياه ووزنك المناسب. تقديرات عامة لشخص بالغ سليم.</p></div>
-<div class="tabs"><a href="#bmr">السعرات و BMR</a><a href="#bmi">BMI والوزن المثالي</a><a href="#more">بروتين ومياه</a></div>
+<div class="tabs"><a href="#bmr">السعرات و BMR</a><a href="#bmi">BMI والوزن المثالي</a><a href="#more">بروتين ومياه</a><a href="#supps">المكملات الغذائية</a><a href="#articles">نصائح ومقالات</a></div>
 
 <section class="card" id="bmr">
 <h2>🔥 السعرات اليومية (BMR) والهدف</h2>
@@ -135,6 +141,18 @@ footer{padding:22px 0 90px;color:var(--mut);font-size:13px}
 <button class="go" id="goMore" type="button">احسب</button>
 <div class="res" id="resMore" aria-live="polite"></div>
 <p class="note">لو عندك مشاكل في الكلى أو أمراض مزمنة، المقادير دي ممكن تتغير: اسأل الدكتور.</p>
+</section>
+
+<section class="card" id="supps">
+<h2>💊 المكملات الغذائية المتاحة دلوقتي</h2>
+<p class="note" style="margin-top:0">المكملات الغذائية مش بديل عن الأكل المتوازن ولا عن العلاج. الأسعار والتوفر من رصيد الصيدلية لحظة تحميل الصفحة. قبل ما تبدأ أي مكمل، اسأل الصيدلي، خصوصاً لو بتاخد علاج أو عندك حالة خاصة.</p>
+<div class="f"><label for="sq">دوّر على مكمل</label><input id="sq" type="search" placeholder="مثلاً: أوميجا، فيتامين د، زنك…"></div>
+<div class="sg" id="sgrid" aria-live="polite"><p class="note">بحمّل المكملات…</p></div>
+</section>
+
+<section class="card" id="articles">
+<h2>📰 نصائح ومقالات التغذية</h2>
+<div id="alist"><p class="note">النصائح والمقالات من الصيدلي هتنزل هنا قريباً.</p></div>
 </section>
 </main>
 <footer><div class="wrap">
@@ -202,6 +220,50 @@ document.getElementById('goMore').addEventListener('click', function(){
     '<small>في الصيف أو مع المجهود الزيادة في المياه مطلوبة.</small>';
   show('resMore', html); track('protein_water');
 });
+
+/* ---- المكملات: أكواد معتمدة (supplements.json) × رصيد حي (../stock.json) — اللي عليه رصيد بس ---- */
+var SUPPS = [];
+function clean(n){ return String(n || '').replace(/[^\x20-\x7E\u0600-\u06FF]/g, ' ').replace(/\s+/g, ' ').replace(/^[*\s]+/, '').trim(); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function drawSupps(q){
+  var box = document.getElementById('sgrid'), s = (q || '').toLowerCase().trim();
+  var rows = SUPPS.filter(function(r){ return !s || r.n.toLowerCase().indexOf(s) > -1; });
+  if(!rows.length){ box.innerHTML = '<p class="note">' + (SUPPS.length ? 'مفيش نتيجة. جرّب كلمة تانية أو اسأل الصيدلي.' : 'مفيش مكملات متاحة دلوقتي.') + '</p>'; return; }
+  box.innerHTML = rows.map(function(r, i){
+    return '<div class="sc"><b>' + esc(r.n) + '</b><span class="pr">' + r.p + ' جنيه</span>' +
+      '<a class="wa" data-i="' + i + '" href="#">اطلبه واتساب</a></div>';
+  }).join('');
+  [].forEach.call(box.querySelectorAll('a.wa'), function(a){
+    var r = rows[+a.getAttribute('data-i')];
+    a.href = waLink('السلام عليكم، عايز أطلب: ' + r.n + ' (كود ' + r.c + ')');
+    waClick(a, 'supplement');
+  });
+}
+(async function(){
+  try {
+    var ok = await (await fetch('supplements.json', {cache:'no-cache'})).json();
+    var st = await (await fetch('../stock.json', {cache:'no-cache'})).json();
+    var by = {}; (st.items || []).forEach(function(r){ by[String(r[0])] = r; });
+    SUPPS = ok.map(function(c){ return by[String(c)]; }).filter(function(r){ return r && r[3] === 1; })
+      .map(function(r){ return {c:r[0], n:clean(r[1]), p:r[4] || r[2]}; })
+      .filter(function(r){ return r.n && r.p; })
+      .sort(function(a,b){ return a.n.localeCompare(b.n); });
+    drawSupps('');
+  } catch(e){ document.getElementById('sgrid').innerHTML = '<p class="note">مقدرناش نحمّل المكملات دلوقتي. كلّم الصيدلي واتساب.</p>'; }
+  document.getElementById('sq').addEventListener('input', function(){ drawSupps(this.value); });
+})();
+
+/* ---- نصائح ومقالات: articles.json = [{title, date, summary, body}] — body HTML بسيط (p/ul/b) ---- */
+(async function(){
+  try {
+    var list = await (await fetch('articles.json', {cache:'no-cache'})).json();
+    if(!list.length) return;
+    document.getElementById('alist').innerHTML = list.map(function(a){
+      return '<details class="art"><summary><b>' + esc(a.title) + '</b>' + (a.date ? ' <small>' + esc(a.date) + '</small>' : '') +
+        (a.summary ? '<br><small>' + esc(a.summary) + '</small>' : '') + '</summary><div>' + (a.body || '') + '</div></details>';
+    }).join('');
+  } catch(e){}
+})();
 
 </script>
 </body></html>
