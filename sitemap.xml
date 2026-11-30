@@ -7,4 +7,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://anasnehila.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://anasnehila.com/?lang=en"/>
   </url>
+  <url>
+    <loc>https://anasnehila.com/baby/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://anasnehila.com/nutrition/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
