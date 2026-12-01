@@ -1200,7 +1200,7 @@ const I18N = {
     title:"صيدلية د. أنس نحيلة | صيدلية 24 ساعة في المعمورة الشاطئ، إسكندرية",
     demo:"بيانات تجريبية. اربط Google Sheet علشان تظهر العروض الحقيقية",
     brand:"د. أنس نحيلة", brandSub:"صيدلية",
-    navHome:"الرئيسية", navOffers:"العروض", navDia:"حفاضات", navMilk:"ألبان", navPerf:"عطور", navXmas:"Christmas", xmasCta:"شوف كل العروض", xmasTitle:"Christmas Offers | صيدلية د. أنس نحيلة", perfCta:"شوف كل العروض", perfTitle:"Perfumes & Body Splashes | صيدلية د. أنس نحيلة", milkH:"عروض ألبان الأطفال", milkP:"اختار النوع والمرحلة، والتوصيل لحد باب البيت", mbCta:"شوف كل الألبان", mbR:"ألبان الأطفال <b>خصم {n}% على الكل</b>", milkAllH:"كل أنواع الألبان", milkAllP:"من غير صورة — السعر بعد الخصم والرصيد من سيستم الصيدلية لحظياً", mbH:"ألبان الأطفال بخصم <b>لحد {n}%</b>", mbH0:"ألبان الأطفال <b>في مكان واحد</b>", milkTitle:"عروض ألبان الأطفال | صيدلية د. أنس نحيلة، المعمورة الشاطئ", stage:"مرحلة", allStages:"كل المراحل", allMilk:"كل الأنواع", navProducts:"متوفر عندنا", navVisit:"العنوان",
+    orderNo:"رقم الطلب:", navHome:"الرئيسية", navOffers:"العروض", navDia:"حفاضات", navMilk:"ألبان", navPerf:"عطور", navXmas:"Christmas", xmasCta:"شوف كل العروض", xmasTitle:"Christmas Offers | صيدلية د. أنس نحيلة", perfCta:"شوف كل العروض", perfTitle:"Perfumes & Body Splashes | صيدلية د. أنس نحيلة", milkH:"عروض ألبان الأطفال", milkP:"اختار النوع والمرحلة، والتوصيل لحد باب البيت", mbCta:"شوف كل الألبان", mbR:"ألبان الأطفال <b>خصم {n}% على الكل</b>", milkAllH:"كل أنواع الألبان", milkAllP:"من غير صورة — السعر بعد الخصم والرصيد من سيستم الصيدلية لحظياً", mbH:"ألبان الأطفال بخصم <b>لحد {n}%</b>", mbH0:"ألبان الأطفال <b>في مكان واحد</b>", milkTitle:"عروض ألبان الأطفال | صيدلية د. أنس نحيلة، المعمورة الشاطئ", stage:"مرحلة", allStages:"كل المراحل", allMilk:"كل الأنواع", navProducts:"متوفر عندنا", navVisit:"العنوان",
     langBtn:"EN", langAria:"English",
     heroAlt:"واجهة صيدلية د. أنس محمد نحيلة في المعمورة الشاطئ",
     hello:"المعمورة الشاطئ، جنب البوابة الرئيسية", openNow:"فاتحين دلوقتي",
@@ -1249,7 +1249,7 @@ const I18N = {
     title:"Dr. Anas Nehila Pharmacy | 24-hour pharmacy in El Maamoura Beach, Alexandria",
     demo:"Demo data. Connect the Google Sheet to show the real offers",
     brand:"Dr. Anas Nehila", brandSub:"Pharmacy",
-    navHome:"Home", navOffers:"Offers", navDia:"Diapers", navMilk:"Baby milk", navPerf:"Perfumes", navXmas:"Christmas", xmasCta:"See all offers", xmasTitle:"Christmas Offers | Dr. Anas Nehila Pharmacy", perfCta:"See all offers", perfTitle:"Perfumes & Body Splashes | Dr. Anas Nehila Pharmacy", milkH:"Baby formula deals", milkP:"Pick the brand and stage, delivered to your door", mbCta:"See all baby milk", mbR:"Baby formula <b>{n}% off, all types</b>", milkAllH:"All baby formula", milkAllP:"No photo — price after discount and stock are live from our system", mbH:"Baby formula <b>up to {n}% off</b>", mbH0:"All baby formula <b>in one place</b>", milkTitle:"Baby formula deals | Dr. Anas Nehila Pharmacy, Mamoura Beach", stage:"Stage", allStages:"All stages", allMilk:"All brands", navProducts:"In stock", navVisit:"Address",
+    orderNo:"Order no.:", navHome:"Home", navOffers:"Offers", navDia:"Diapers", navMilk:"Baby milk", navPerf:"Perfumes", navXmas:"Christmas", xmasCta:"See all offers", xmasTitle:"Christmas Offers | Dr. Anas Nehila Pharmacy", perfCta:"See all offers", perfTitle:"Perfumes & Body Splashes | Dr. Anas Nehila Pharmacy", milkH:"Baby formula deals", milkP:"Pick the brand and stage, delivered to your door", mbCta:"See all baby milk", mbR:"Baby formula <b>{n}% off, all types</b>", milkAllH:"All baby formula", milkAllP:"No photo — price after discount and stock are live from our system", mbH:"Baby formula <b>up to {n}% off</b>", mbH0:"All baby formula <b>in one place</b>", milkTitle:"Baby formula deals | Dr. Anas Nehila Pharmacy, Mamoura Beach", stage:"Stage", allStages:"All stages", allMilk:"All brands", navProducts:"In stock", navVisit:"Address",
     langBtn:"ع", langAria:"العربية",
     heroAlt:"Dr. Anas Mohamed Nehila pharmacy storefront in El Maamoura Beach",
     hello:"El Maamoura Beach, next to the main gate", openNow:"Open now",
@@ -1508,9 +1508,26 @@ function updateDock(){
   if(n) $("#dock").classList.remove("down");
   if(el.textContent !== String(n)){ el.textContent = n; bumpEl(el); }
 }
-function cartMsg(){
+function cartMsg(oc){
   const lines = Object.values(cart).map((x,i)=>`${i+1}) ${x.name}${x.promo?` (${x.promo})`:""}${x.code?` (${t("code")} ${x.code})`:""} × ${x.q}`);
-  return `${t("waOrder")}\n${lines.join("\n")}`;
+  return `${t("waOrder")}\n${lines.join("\n")}${oc ? `\n${t("orderNo")} ${oc}` : ""}`;
+}
+/* (2/12) حلقة الطلب ← الفاتورة: رقم طلب قصير في رسالة الواتساب + سجل مجهول (أصناف وإجمالي، من غير اسم/تليفون) بيتبعت لحظة دوس «إرسال الطلب».
+   سيرفر الصيدلية بيطابقه بفواتير البيع ويطلّع «كام طلب من الموقع اتحوّل لفاتورة». */
+const LEAD_URL = "https://anas-wa.anasnehila.workers.dev/lead";
+function newOrderCode(){
+  const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", r = new Uint8Array(5);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(r); else for(let i=0;i<5;i++) r[i] = Math.floor(Math.random()*256);
+  return Array.from(r, v=>A[v % A.length]).join("");
+}
+function sendLead(code, xs){
+  try{
+    if(!LEAD_URL) return;
+    const body = JSON.stringify({c:code, s:SRC, v: Math.round(xs.reduce((s,[,x])=>s + (isNaN(x.now)?0:x.now*x.q), 0)),
+      it: xs.map(([id,x])=>({k:String((typeof MILK_CODES!=="undefined" && MILK_CODES[x.code]) || x.code || ""), n:x.name, q:x.q, p: isNaN(x.now)?0:x.now}))});
+    const ok = navigator.sendBeacon && navigator.sendBeacon(LEAD_URL, new Blob([body], {type:"text/plain"}));
+    if(!ok) fetch(LEAD_URL, {method:"POST", body, keepalive:true, mode:"no-cors"}).catch(()=>{});
+  }catch(e){}
 }
 function renderCart(stagger){
   const ids = Object.keys(cart);
@@ -2645,7 +2662,10 @@ document.addEventListener("click", e=>{
   if(add){ const it = ITEMS[add.dataset.add]; track("add_to_cart", {currency:"EGP", value: it && !isNaN(it.now) ? it.now : 0, items:[{item_id: add.dataset.add, item_name: it ? it.name : "", item_category: it ? it.cat : ""}], hot: !!(it && it.hot)}); return; }
   if(e.target.closest("#sendBtn")){
     const xs = Object.entries(cart);
-    track("generate_lead", {method:"whatsapp_order", currency:"EGP", items_count: cartCount(),
+    const oc = newOrderCode();
+    $("#sendBtn").href = waLink(cartMsg(oc));     /* لينك الواتساب بيتقري بعد الـ handler ده، فالرقم داخل في الرسالة */
+    sendLead(oc, xs);
+    track("generate_lead", {method:"whatsapp_order", order_id: oc, currency:"EGP", items_count: cartCount(),
       value: xs.reduce((s,[,x])=>s + (isNaN(x.now)?0:x.now*x.q), 0),
       items: xs.map(([id,x])=>({item_id:id, item_name:x.name, quantity:x.q}))});
     return;
