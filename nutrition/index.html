@@ -90,6 +90,7 @@ footer{padding:22px 0 90px;color:var(--mut);font-size:13px}
 .tabs a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--g9);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .sc{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.sc img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:10px;background:#f6f8f9}
 .sc b{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}.sc .pr{color:var(--red);font:800 17px Alexandria}
 .sc .wa{min-height:44px;font-size:14px;margin-top:auto}
 .art{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
@@ -230,7 +231,7 @@ function drawSupps(q){
   var rows = SUPPS.filter(function(r){ return !s || r.n.toLowerCase().indexOf(s) > -1; });
   if(!rows.length){ box.innerHTML = '<p class="note">' + (SUPPS.length ? 'مفيش نتيجة. جرّب كلمة تانية أو اسأل الصيدلي.' : 'مفيش مكملات متاحة دلوقتي.') + '</p>'; return; }
   box.innerHTML = rows.map(function(r, i){
-    return '<div class="sc"><b>' + esc(r.n) + '</b><span class="pr">' + r.p + ' جنيه</span>' +
+    return '<div class="sc"><img src="../img/p/' + r.c + '.webp" alt="' + esc(r.n) + '" loading="lazy" onerror="this.remove()"><b>' + esc(r.n) + '</b><span class="pr">' + r.p + ' جنيه</span>' +
       '<a class="wa" data-i="' + i + '" href="#">اطلبه واتساب</a></div>';
   }).join('');
   [].forEach.call(box.querySelectorAll('a.wa'), function(a){

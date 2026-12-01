@@ -224,6 +224,9 @@ nav.links a:hover{background:var(--nc);color:#fff;transform:translateY(-2px);box
 @keyframes vIn{from{transform:translateY(40px) scale(.92) rotate(3deg)}}
 
 /* سوشيال أول شاشة */
+.htools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.htools a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s,background .25s}
+.htools a:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
 .hsoc{display:flex;gap:10px;margin-top:18px}
 .hsoc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .35s var(--spring),background .25s,border-color .25s}
 .hsoc svg{width:20px;height:20px;fill:currentColor}
@@ -847,6 +850,7 @@ footer{padding:22px 0 26px;font-size:13px;color:var(--muted)}
       <a class="btn btn-yel" href="#offers"><svg class="i"><use href="#i-flame"/></svg><span data-t="cta1">شوف العروض</span></a>
       <a class="btn btn-ghost" data-wa-t="waAskOffers"><svg class="wa"><use href="#i-wa"/></svg><span data-t="cta2">كلمنا واتساب</span></a>
     </div>
+    <div class="htools a" style="--d:.78s"><a href="baby/" data-t="toolsBaby">🍼 حاسبة البيبي</a><a href="nutrition/" data-t="toolsNut">🥗 قسم التغذية</a></div>
     <div class="hsoc a" style="--d:.85s">
       <a class="fb" href="https://www.facebook.com/profile.php?id=61563038765949" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#b-fb"/></svg></a>
       <a class="ig" href="https://www.instagram.com/anasnehila/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#b-ig"/></svg></a>
