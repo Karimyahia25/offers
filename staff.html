@@ -55,9 +55,6 @@ main{padding:12px 16px;max-width:760px;margin:auto}
   <div id="list"></div>
 </main>
 <script>
-/* (2/12، طلبه) إيقاف مؤقت: خليها true لإيقاف الصفحة عن الستاف، false ترجعها */
-const PAUSED = true;
-if (PAUSED) { document.body.innerHTML = '<main style="text-align:center;padding:80px 20px"><h2>⏸️ الصفحة متوقفة مؤقتاً</h2><p style="color:#5b6b7a">هتتفعّل تاني قريب. لو محتاج سعر اسأل المدير.</p></main>'; throw new Error("paused"); }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const clean = s => String(s).toLowerCase().replace(/[()+\-_,]/g, " ").replace(/\s+/g, " ").trim();
