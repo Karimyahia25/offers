@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | الصيدلية</title>
+<style>
+:root{--ink:#0f1b2d;--mut:#5b6b7b;--line:#e1e8ee;--bg:#f3f7f9;--card:#fff;--tur:#0e8f8f;--tur-d:#0a6e6e;--navy:#12304a;--red:#d42f25;--yel:#ffd23f;--ok:#1f8a4c;--r:14px}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eef3;--mut:#9fb0be;--line:#27384a;--bg:#0d1722;--card:#13212f;--tur:#2bb5b5;--tur-d:#1a9a9a;--navy:#9fd3e6;--ok:#46c77a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Segoe UI,Tahoma,sans-serif;font-size:16px;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;color:var(--navy);flex:1;min-width:140px}
+.dirty{background:var(--yel);color:#4a3a00;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;background:var(--tur);color:#fff}
+.btn:hover{background:var(--tur-d)}.btn.ghost{background:transparent;color:var(--tur);border:1.5px solid var(--tur)}
+.btn.red{background:var(--red)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+nav{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;background:transparent;padding:10px 14px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:600;min-height:44px}
+nav button.on{background:var(--tur);color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 4px;color:var(--navy)}.card p.h{margin:0 0 12px;color:var(--mut);font-size:14px}
+input[type=text],input[type=number],input[type=password],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--tur);border-color:var(--tur)}
+.row{display:grid;grid-template-columns:1.4fr 90px 1.6fr 70px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row.head{font-size:13px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line)}
+.row.chg{background:rgba(255,210,63,.18);border-radius:8px}
+.row .x{border:0;background:transparent;color:var(--red);font-size:20px;cursor:pointer;min-height:44px}
+.mo{display:none;font-size:13px;color:var(--mut)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:160px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:14px;min-height:36px}
+.chip.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.sw{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.sw:last-child{border:0}.sw .t{flex:1}.sw .t b{display:block}.sw .t span{color:var(--mut);font-size:14px}
+.tog{width:52px;height:30px;border-radius:99px;background:#b8c4cd;border:0;position:relative;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.tog.on{background:var(--ok)}.tog.on::after{inset-inline-start:25px}
+.pair{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;margin-bottom:8px}
+.lst{display:grid;grid-template-columns:1fr 44px;gap:8px;margin-bottom:8px}
+.prob{padding:10px 12px;border-radius:10px;margin-bottom:8px;white-space:pre-wrap;background:rgba(212,47,37,.1);border:1px solid rgba(212,47,37,.35)}
+.good{padding:10px 12px;border-radius:10px;background:rgba(31,138,76,.12);border:1px solid rgba(31,138,76,.4);color:var(--ok);font-weight:700}
+.err{background:rgba(212,47,37,.1);border:1px solid rgba(212,47,37,.4);padding:10px 12px;border-radius:10px;margin:10px 0}
+.hist{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}.hist .d{flex:1;min-width:180px}
+#login{max-width:420px;margin:12vh auto;padding:0 16px}
+.toast{position:fixed;inset-inline:16px;bottom:16px;max-width:420px;margin-inline:auto;background:var(--navy);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:10;text-align:center}
+[hidden]{display:none!important}
+label.l{display:block;font-weight:700;margin:10px 0 4px}
+@media(max-width:700px){.mo{display:inline}.row{grid-template-columns:1fr 1fr;grid-template-areas:"n p" "a a" "w x"}.row.head{display:none}.row>:nth-child(1){grid-area:n}.row>:nth-child(2){grid-area:p}.row>:nth-child(3){grid-area:a}.row>:nth-child(4){grid-area:w}.row>:nth-child(5){grid-area:x}.pair{grid-template-columns:1fr 44px}.pair input:nth-child(2){grid-column:1}}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <div class="card">
+    <h2>لوحة التحكم</h2>
+    <p class="h">ادخل مفتاح الإدارة بتاع الصيدلية. المفتاح بيتحفظ على الجهاز ده بس.</p>
+    <label class="l" for="wurl">رابط السيرفر</label>
+    <input id="wurl" type="text" dir="ltr" placeholder="https://…workers.dev">
+    <label class="l" for="wkey">مفتاح الإدارة</label>
+    <input id="wkey" type="password" dir="ltr" autocomplete="current-password">
+    <div id="lerr" class="err" hidden></div>
+    <p style="margin-top:14px"><button class="btn" id="lgo">دخول</button></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1 id="ttl">⚙️ لوحة التحكم</h1>
+    <span class="dirty" id="dirty" hidden>تغييرات غير محفوظة</span>
+    <button class="btn ghost sm" id="undo" hidden>تراجع عن التعديلات</button>
+    <button class="btn" id="save" disabled>حفظ</button>
+    <button class="btn ghost sm" id="logout">خروج</button>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* لوحة التحكم (2/12): فورم على إعدادات السيرفر. أي تعديل بيتحفظ في الـ Worker بتاع الصيدلية (KV) ويتطبّق خلال 30 ثانية.
+   الأسرار والتوكنات عمرها ما بتظهر هنا. القيم اللي مش معدّلة بتفضل الافتراضية اللي في الكود. */
+const DEFAULT_URL = "https://anas-comments.anasnehila.workers.dev";
+const LS = { url: "cp_url", key: "cp_key" };
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, p = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(p)) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v); } for (const c of kids.flat()) e.append(c instanceof Node ? c : document.createTextNode(String(c))); return e; };
+const lsGet = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const lsSet = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+const clone = o => JSON.parse(JSON.stringify(o));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let toastT; const toast = m => { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); };
+
+let S = null;        // الحالة الحالية (اللي بتتعدّل)
+let SAVED = null;    // آخر نسخة محفوظة
+let DEF = null;      // الافتراضي من الكود
+let META = { history: [], flags_effective: {} };
+let TAB = "health", DQ = "", DG = "all";
+
+async function api(path, method = "GET", body) {
+  const base = (lsGet(LS.url) || DEFAULT_URL).replace(/\/+$/, "");
+  const r = await fetch(base + path, { method, headers: { "x-key": lsGet(LS.key), ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 403) throw Object.assign(new Error("المفتاح غلط"), { auth: true });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error((j.errors || [j.error || "خطأ " + r.status]).join("\n")), { list: j.errors });
+  return j;
+}
+function merge(def, cfg) {
+  const out = clone(def);
+  if (cfg.delivery && cfg.delivery.length) out.delivery = clone(cfg.delivery);
+  out.texts = { ...out.texts, ...(cfg.texts || {}) };
+  out.flags = { ...META.flags_effective, ...(cfg.flags || {}) };
+  return out;
+}
+async function load() {
+  const j = await api("/cfg");
+  DEF = j.defaults; META = j;
+  SAVED = merge(DEF, j.cfg || {});
+  S = clone(SAVED);
+}
+const dirty = () => !same(S, SAVED);
+function refreshBar() { const d = dirty(); $("#dirty").hidden = !d; $("#undo").hidden = !d; $("#save").disabled = !d; }
+
+/* ---------- الدخول ---------- */
+function showLogin(msg) { $("#app").hidden = true; $("#login").hidden = false; $("#wurl").value = lsGet(LS.url) || DEFAULT_URL; $("#wkey").value = ""; const e = $("#lerr"); e.hidden = !msg; e.textContent = msg || ""; }
+async function enter() {
+  if (!lsGet(LS.key)) return showLogin();
+  try { await load(); $("#login").hidden = true; $("#app").hidden = false; render(); }
+  catch (e) { if (e.auth || !lsGet(LS.key)) showLogin(lsGet(LS.key) ? "المفتاح غلط" : ""); else showLogin("مش قادر أوصل للسيرفر: " + e.message); }
+}
+$("#lgo").onclick = async () => { lsSet(LS.url, $("#wurl").value.trim()); lsSet(LS.key, $("#wkey").value.trim()); await enter(); };
+$("#wkey").addEventListener("keydown", e => { if (e.key === "Enter") $("#lgo").click(); });
+$("#logout").onclick = () => { if (dirty() && !confirm("فيه تعديلات مش محفوظة. تخرج؟")) return; lsSet(LS.key, ""); showLogin(); };
+$("#undo").onclick = () => { if (confirm("تلغي كل التعديلات اللي مش محفوظة؟")) { S = clone(SAVED); render(); } };
+window.addEventListener("beforeunload", e => { if (S && dirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- الحفظ ---------- */
+$("#save").onclick = async () => {
+  const note = prompt("اكتب سطر يوصف التعديل (اختياري):", "") ; if (note === null) return;
+  const cfg = { delivery: S.delivery, texts: S.texts, flags: S.flags };
+  $("#save").disabled = true;
+  try { await api("/cfg", "PUT", { cfg, note }); await load(); toast("اتحفظ ✅ — هيتطبّق خلال 30 ثانية"); render(); }
+  catch (e) { refreshBar(); alert("الحفظ اترفض:\n" + e.message); }
+};
+
+/* ---------- التبويبات ---------- */
+const TABS = [["health", "🩺 الصحة"], ["delivery", "🛵 التوصيل"], ["replies", "💬 الردود"], ["flags", "⚙️ المفاتيح"], ["hist", "🕘 السجل"]];
+function render() {
+  const nav = $("#nav"); nav.replaceChildren(...TABS.map(([k, t]) => el("button", { class: k === TAB ? "on" : "", onclick: () => { TAB = k; render(); } }, t)));
+  const m = $("#main"); m.replaceChildren();
+  ({ health: vHealth, delivery: vDelivery, replies: vReplies, flags: vFlags, hist: vHist })[TAB](m);
+  refreshBar();
+}
+
+/* ---------- الصحة ---------- */
+async function vHealth(m) {
+  const box = el("div", { class: "card" }, el("h2", {}, "صحة الأنظمة"), el("p", { class: "h" }, "بيفحص: كومنتات الصفحة، توكن فيسبوك، نشر السيرفر، الموقع، جودة الواتساب."));
+  m.append(box); box.append(el("p", {}, "⏳ بفحص…"));
+  try {
+    const j = await api("/cfg/health"); box.lastChild.remove();
+    if (!j.problems.length) box.append(el("div", { class: "good" }, "✅ كله تمام"));
+    else j.problems.forEach(p => box.append(el("div", { class: "prob" }, p.text)));
+    box.append(el("p", { class: "h" }, "آخر فحص: " + new Date(j.at).toLocaleTimeString("ar-EG")));
+  } catch (e) { box.lastChild.remove(); box.append(el("div", { class: "err" }, "الفحص فشل: " + e.message)); }
+  box.append(el("button", { class: "btn ghost sm", onclick: () => render() }, "🔄 افحص تاني"));
+}
+
+/* ---------- التوصيل ---------- */
+const GROUPS = [["all", "الكل"], ["free", "مجاني (0)"], ["paid", "بسعر"], ["out", "خارج النطاق (-1)"], ["far", "برا إسكندرية (-2)"]];
+const inGroup = (r, g) => g === "all" || (g === "free" && r.p === 0) || (g === "paid" && r.p > 0) || (g === "out" && r.p === -1) || (g === "far" && r.p === -2);
+function vDelivery(m) {
+  const card = el("div", { class: "card" }, el("h2", {}, "مناطق التوصيل وأسعارها"),
+    el("p", { class: "h" }, "السعر بالجنيه. 0 = مجاني · -1 = جوه إسكندرية بس خارج نطاق التوصيل حالياً · -2 = برا إسكندرية (مفيش شحن). الأسماء البديلة = طرق تانية العميل ممكن يكتب بيها المنطقة، افصل بينها بفاصلة."));
+  const q = el("input", { type: "text", placeholder: "🔎 دوّر على منطقة…", value: DQ, oninput: e => { DQ = e.target.value; list(); } });
+  const add = el("button", { class: "btn sm", onclick: () => { S.delivery.unshift({ n: "", p: 20 }); DG = "all"; DQ = ""; render(); setTimeout(() => $(".row:not(.head) input")?.focus(), 30); } }, "➕ منطقة جديدة");
+  card.append(el("div", { class: "tools" }, q, add));
+  card.append(el("div", { class: "chips" }, GROUPS.map(([k, t]) => el("button", { class: "chip" + (DG === k ? " on" : ""), onclick: () => { DG = k; render(); } }, `${t} (${S.delivery.filter(r => inGroup(r, k)).length})`))));
+  const body = el("div"); card.append(el("div", { class: "row head" }, el("span", {}, "المنطقة"), el("span", {}, "السعر"), el("span", {}, "أسماء بديلة"), el("span", {}, "بكلمة توصيل"), el("span", {})), body);
+  m.append(card);
+  const savedMap = new Map(SAVED.delivery.map(r => [r.n, r]));
+  function list() {
+    body.replaceChildren();
+    const rows = S.delivery.map((r, i) => [r, i]).filter(([r]) => inGroup(r, DG) && (!DQ || (r.n + " " + (r.a || []).join(" ")).includes(DQ)));
+    if (!rows.length) body.append(el("p", { class: "h" }, "مفيش مناطق مطابقة."));
+    for (const [r, i] of rows.slice(0, 250)) {
+      const s0 = savedMap.get(r.n), chg0 = null, chg = !s0 || !same({ n: s0.n, p: s0.p, a: s0.a || [], w: !!s0.wordOnly }, { n: r.n, p: r.p, a: r.a || [], w: !!r.wordOnly });
+      const rowEl = el("div", { class: "row" + (chg ? " chg" : "") },
+        el("input", { type: "text", value: r.n, "aria-label": "اسم المنطقة", oninput: e => { r.n = e.target.value; refreshBar(); } }),
+        el("input", { type: "number", value: r.p, min: -2, max: 500, step: 1, "aria-label": "السعر", oninput: e => { r.p = e.target.value === "" ? NaN : parseInt(e.target.value, 10); refreshBar(); } }),
+        el("input", { type: "text", value: (r.a || []).join("، "), "aria-label": "أسماء بديلة", oninput: e => { const a = e.target.value.split(/[،,]/).map(x => x.trim()).filter(Boolean); if (a.length) r.a = a; else delete r.a; refreshBar(); } }),
+        el("label", {}, el("input", { type: "checkbox", checked: !!r.wordOnly, onchange: e => { if (e.target.checked) r.wordOnly = true; else delete r.wordOnly; refreshBar(); } }), el("span", { class: "mo" }, " تتحسب بكلمة «توصيل» بس")),
+        el("button", { class: "x", title: "حذف", "aria-label": "حذف", onclick: () => { if (confirm(`تمسح «${r.n || "المنطقة"}»؟`)) { S.delivery.splice(i, 1); render(); } } }, "✕"));
+      rowEl.addEventListener("input", () => rowEl.classList.add("chg")); rowEl.addEventListener("change", () => rowEl.classList.add("chg")); body.append(rowEl);
+    }
+    if (rows.length > 250) body.append(el("p", { class: "h" }, `بيعرض أول 250 من ${rows.length} — استخدم البحث.`));
+  }
+  list();
+}
+
+/* ---------- الردود ---------- */
+function listEditor(title, help, arr, pair) {
+  const card = el("div", { class: "card" }, el("h2", {}, title), el("p", { class: "h" }, help));
+  const body = el("div"); card.append(body);
+  const draw = () => {
+    body.replaceChildren();
+    arr.forEach((x, i) => {
+      const del = el("button", { class: "x btn ghost sm", "aria-label": "حذف", onclick: () => { if (arr.length > 1 && confirm("تمسح الرد ده؟")) { arr.splice(i, 1); draw(); refreshBar(); } else if (arr.length <= 1) alert("لازم يفضل رد واحد على الأقل."); } }, "✕");
+      body.append(pair
+        ? el("div", { class: "pair" }, el("input", { type: "text", value: x[0], placeholder: "الدعوة", oninput: e => { x[0] = e.target.value; refreshBar(); } }), el("input", { type: "text", value: x[1], placeholder: "الختام", oninput: e => { x[1] = e.target.value; refreshBar(); } }), del)
+        : el("div", { class: "lst" }, el("input", { type: "text", value: x, oninput: e => { arr[i] = e.target.value; refreshBar(); } }), del));
+    });
+    body.append(el("button", { class: "btn ghost sm", onclick: () => { arr.push(pair ? ["", ""] : ""); draw(); } }, "➕ رد جديد"));
+  };
+  draw(); return card;
+}
+function textBox(label, help, key) {
+  return el("div", { class: "card" }, el("h2", {}, label), el("p", { class: "h" }, help), el("textarea", { oninput: e => { S.texts[key] = e.target.value; refreshBar(); } }, S.texts[key]));
+}
+function vReplies(m) {
+  m.append(
+    listEditor("الردود العلنية العامة", "بتتحط تحت كومنت العميل لما البوت يبعتله السعر في الخاص. البوت بيوزّع عليهم بالتبادل.", S.texts.public_replies, false),
+    listEditor("ردود البيبي (لبن وحفاضات)", "كل رد = دعوة لطيفة + ختام. بتتحط تحت كومنتات الأطفال.", S.texts.baby_replies, true),
+    listEditor("ردود الفيتامينات", "نفس الفكرة لكومنتات الفيتامينات والمكملات.", S.texts.vit_replies, true),
+    textBox("رد العنوان العلني", "لما العميل يسأل عن العنوان.", "address_public"),
+    textBox("رد «الخاص مقفول»", "لما مش قادرين نبعت للعميل على الخاص.", "no_dm_public"),
+    textBox("سطر العلاج الشهري", "بيتحط آخر الردود الخاصة. ممنوع تكتب فيه خصومات على أدوية لو الصيدلية مش عايزة (سياسة ميتا).", "chronic_line"));
+}
+
+/* ---------- المفاتيح ---------- */
+function vFlags(m) {
+  const sw = (key, title, desc, warn) => {
+    const on = S.flags[key] === "1";
+    return el("div", { class: "sw" }, el("div", { class: "t" }, el("b", {}, title), el("span", {}, desc)),
+      el("button", { class: "tog" + (on ? " on" : ""), role: "switch", "aria-checked": on, "aria-label": title, onclick: () => { if (!on && warn && !confirm(warn)) return; S.flags[key] = on ? "0" : "1"; render(); } }));
+  };
+  m.append(el("div", { class: "card" }, el("h2", {}, "مفاتيح التشغيل"),
+    sw("PAUSED", "إيقاف بوت الكومنتات", "لو شغّلته البوت يبطّل يرد على أي كومنت لحد ما تقفله. استخدمه لو حصلت مشكلة.", "ده هيوقف كل ردود الكومنتات. متأكد؟"),
+    sw("CALC_ON", "لينك الحاسبة في الرد الخاص", "بيضيف سطر لحاسبة البيبي/التغذية في الرد."),
+    sw("RELATED_ON", "«وكتير بياخدوا معاه»", "بيضيف اقتراح صنف مكمل في رد السعر.")),
+    el("div", { class: "card" }, el("h2", {}, "حد التوصيل المجاني (بالجنيه)"),
+      el("p", { class: "h" }, "فاضي أو 0 = مقفول. لو كتبت رقم، الرد بيقول إن الأوردر اللي يعدّي المبلغ ده التوصيل فيه مجاني. اتأكد إن ده قرارك قبل ما تفتحه."),
+      el("input", { type: "number", min: 0, step: 50, value: S.flags.FREE_DELIVERY_MIN || "", oninput: e => { S.flags.FREE_DELIVERY_MIN = e.target.value; refreshBar(); } })));
+}
+
+/* ---------- السجل ---------- */
+function vHist(m) {
+  const card = el("div", { class: "card" }, el("h2", {}, "سجل التعديلات"), el("p", { class: "h" }, "آخر 20 نسخة. «رجوع» بيرجّع الإعدادات اللي كانت قبل التعديل ده (وبيحفظ الحالية في السجل)."));
+  if (!META.history.length) card.append(el("p", { class: "h" }, "لسه مفيش تعديلات — كله على القيم الافتراضية."));
+  META.history.forEach(h => card.append(el("div", { class: "hist" },
+    el("div", { class: "d" }, el("b", {}, new Date(h.ts).toLocaleString("ar-EG")), el("br"), el("span", { class: "h" }, h.note || "من غير وصف")),
+    el("button", { class: "btn ghost sm", onclick: async () => { if (!confirm("ترجّع للنسخة دي؟")) return; try { await api("/cfg/rollback", "POST", { ts: h.ts }); await load(); toast("اترجّع ✅"); render(); } catch (e) { alert(e.message); } } }, "رجوع"))));
+  m.append(card);
+}
+
+enter();
+</script>
+</body>
+</html>
