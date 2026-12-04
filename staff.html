@@ -105,7 +105,7 @@ function milkBrandOf(n){
   if(/bebelac/i.test(n)) return "bebelac";
   return "";
 }
-const FAMS = [["milk","🍼 لبن"],["dia","👶 حفاضات"],["perf","🌸 عطور"]];
+const FAMS = [["milk","🍼 لبن"],["dia","🛍️ باقي العروض"],["perf","🌸 عطور"]];
 const chips = (el, items, cur) => { el.innerHTML = items.length > 1 ? items.map(([v, l]) => `<button class="${v===cur?"on":""}" data-v="${esc(v)}">${esc(l)}</button>`).join("") : ""; };
 
 function render(){
