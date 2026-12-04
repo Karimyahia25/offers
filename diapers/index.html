@@ -18,7 +18,7 @@
 <meta name="robots" content="noindex,follow">
 <!-- لينك قصير لصفحة الحفاضات: بيحوّل على ../?p=diapers ومعاه ?src و ?lang -->
 <script>
-  var q = new URLSearchParams(location.search); q.set("p", "diapers");
+  var q = new URLSearchParams(location.search); q.delete("p");   /* (4/12) عروض مولفيكس اتشالت ← الحفاضات بترجّع للرئيسية */
   location.replace("../?" + q.toString());
 </script>
 </head>
