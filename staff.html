@@ -6,48 +6,70 @@
 <meta name="robots" content="noindex,nofollow">
 <title>أسعار الستاف | صيدلية د. أنس نحيلة</title>
 <style>
-:root{--bg:#f4f7f8;--card:#fff;--ink:#12263a;--mut:#5b6b7a;--red:#d62828;--teal:#0e8a8f;--line:#dde5ea}
+:root{--bg:#f4f7f8;--card:#fff;--ink:#12263a;--mut:#5b6b7a;--red:#d62828;--line:#dde5ea;--tc:#0e8a8f;--tc2:#16b3b8}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1a24;--card:#17252f;--ink:#eef3f6;--mut:#9fb0bd;--line:#26384a}}
 *{box-sizing:border-box}
 body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--teal);color:#fff;padding:12px 16px;z-index:5}
-header h1{margin:0 0 8px;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips button{flex:none;font:inherit;border:0;border-radius:20px;padding:8px 16px;background:rgba(255,255,255,.2);color:#fff;min-height:44px}
-.chips button.on{background:#fff;color:var(--teal);font-weight:700}
+/* لون كل تبويب */
+body[data-t=dia]{--tc:#1d6fd6;--tc2:#4aa3ff}
+body[data-t=milk]{--tc:#e08a00;--tc2:#ffc233}
+body[data-t=lim]{--tc:#7b3fe4;--tc2:#e0489b}
+body[data-t=ever]{--tc:#e0408a;--tc2:#ff8a65}
+header{background:linear-gradient(120deg,var(--tc),var(--tc2));color:#fff;padding:12px 16px 14px;transition:background .4s;position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12);animation:float 7s ease-in-out infinite}
+header::before{width:120px;height:120px;top:-40px;left:-30px}
+header::after{width:80px;height:80px;bottom:-30px;right:20%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(12px) scale(1.08)}}
+header h1{margin:0 0 10px;font-size:18px;position:relative}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.tabs button{font:inherit;border:0;border-radius:16px;padding:10px 4px;min-height:58px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:transform .2s,background .2s}
+.tabs button i{font-style:normal;font-size:22px;line-height:1}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{background:#fff;color:var(--tc);box-shadow:0 6px 16px rgba(0,0,0,.2);animation:pop .35s}
+.tabs button.on i{animation:wob .6s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes wob{25%{transform:rotate(-14deg)}60%{transform:rotate(12deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;position:relative}
+.chips button{flex:none;font:inherit;border:0;border-radius:20px;padding:6px 14px;background:rgba(255,255,255,.22);color:#fff;min-height:40px;font-size:15px;cursor:pointer;transition:transform .15s}
+.chips button:active{transform:scale(.94)}
+.chips button.on{background:#fff;color:var(--tc);font-weight:700}
 .chips:empty{display:none}
-.chips.fam button{font-size:17px;font-weight:700;min-height:46px;padding:6px 22px;background:rgba(0,0,0,.18)}
-.chips.fam button.on{background:var(--yel,#ffd23f);color:#12263a}
-.lbl{font-size:13px;opacity:.85;margin-top:8px}
-.chips{margin-top:4px}
-.chips button{font-size:15px;padding:6px 14px;min-height:40px}
-.desc{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.lbl{font-size:13px;opacity:.9;margin-top:8px;position:relative}
+.lbl:empty{display:none}
+.desc{display:block;font-size:14px;color:var(--mut);margin-top:2px;white-space:pre-line}
 .cpbox{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 .cpbox.on{display:flex}
 .cpbox div{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:420px}
-.cpbox textarea{width:100%;font:inherit;font-size:16px;height:90px;border:1px solid var(--line);border-radius:10px;padding:8px}
-.cpbox button{font:inherit;margin-top:10px;width:100%;min-height:44px;border:0;border-radius:10px;background:var(--teal);color:#fff}
-main{padding:12px 16px;max-width:760px;margin:auto}
+.cpbox textarea{width:100%;font:inherit;font-size:16px;height:120px;border:1px solid var(--line);border-radius:10px;padding:8px}
+.cpbox button{font:inherit;margin-top:10px;width:100%;min-height:44px;border:0;border-radius:10px;background:var(--tc);color:#fff}
+main{padding:12px 16px 40px;max-width:760px;margin:auto}
 .info{color:var(--mut);font-size:14px;margin:4px 0 10px}
-.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--tc);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.05);animation:up .45s both;transition:transform .18s,box-shadow .18s}
+.row:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .nm{flex:1;min-width:0}
 .nm b{display:block;font-size:17px;direction:ltr;text-align:right;word-break:break-word}
 .nm small{color:var(--mut)}
 .pr{text-align:center;min-width:92px}
-.now{font-size:26px;font-weight:800;color:var(--red);line-height:1}
+.now{font-size:26px;font-weight:800;color:var(--red);line-height:1;animation:price .5s .15s both}
+@keyframes price{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 .now small{font-size:13px;font-weight:600}
 .was{color:var(--mut);text-decoration:line-through;font-size:14px}
-.cp{font:inherit;border:1px solid var(--teal);background:none;color:var(--teal);border-radius:10px;padding:0 12px;min-height:44px}
-.cp.ok{background:var(--teal);color:#fff}
+.save{display:inline-block;background:#ffd23f;color:#12263a;border-radius:10px;font-size:12px;font-weight:700;padding:1px 7px;margin-top:3px}
+.cp{font:inherit;border:2px solid var(--tc);background:none;color:var(--tc);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s}
+.cp:hover{background:var(--tc);color:#fff}
+.cp:active{transform:scale(.92)}
+.cp.ok{background:#1f9d55;border-color:#1f9d55;color:#fff;animation:pop .35s}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-t="dia">
 <header>
   <h1>أسعار الخصم — للستاف بس</h1>
-  <div class="chips fam" id="fams"></div>
+  <div class="tabs" id="tabs"></div>
   <div class="chips" id="chips"></div>
-  <div class="lbl" id="sizeLbl">المقاس</div><div class="chips" id="sizes"></div>
+  <div class="lbl" id="sizeLbl"></div><div class="chips" id="sizes"></div>
 </header>
 <div class="cpbox" id="cpbox"><div><b>النسخ التلقائي مش شغال هنا — النص متحدد، اضغط عليه مطولاً واختار نسخ:</b><textarea id="cptxt" readonly></textarea><button id="cpclose">تمام</button></div></div>
 <main>
@@ -58,7 +80,8 @@ main{padding:12px 16px;max-width:760px;margin:auto}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const clean = s => String(s).toLowerCase().replace(/[()+\-_,]/g, " ").replace(/\s+/g, " ").trim();
-const ar2en = {"بامبرز":"pampers","بامبيرز":"pampers","مولفيكس":"molfix","مولفكس":"molfix","بيبي جوي":"baby joy"};
+const SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxI8MUQVM9-85bTWllKzGnVlUDOyxHSDRDVnSQW2URfemG9bJSxvvEbKAUn-kSVlD-0i3cYnzxxliQ/pub?gid=1160729995&single=true&output=csv";
+const LIM_LINK = "https://anasnehila.com/o/limitless/?src=staff";
 
 function parseCSV(t){
   const rows = []; let r = [], f = "", q = false;
@@ -75,28 +98,31 @@ function parseCSV(t){
   return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
 }
 
-let ALL = [], fam = "milk", brand = "", typ = "", size = "";
-const BRANDS = [["pampers","بامبرز"],["molfix","مولفيكس"],["baby joy","بيبي جوي"]];
-const TYPES = ["عادي","شورت","بريميوم","بريميوم شورت","نيوبورن","مناديل"];
-/* المقاس من الاسم زي الموقع: "(4)" أو رقم لوحده 1–7 */
+const TABS = [["dia","🧷","حفاضات"],["milk","🍼","ألبان"],["lim","💊","ليمتلس"],["ever","🧴","إيفرزين"]];
+const DIA_BRANDS = [["pampers","بامبرز"],["molfix","مولفيكس"],["baby joy","بيبي جوي"]];
+const M_BRANDS = [["bebelac","بيبيلاك"],["hero","هيرو"],["sense","هيرو سيسنس"],["defense","هيرو نيوتراديفينس"],["s26","S-26 جولد"]];
+/* ليمتلس + بيرفكتل: كود العرض في الشيت ← الاسم والعربي */
+const LIM = [
+  ["OF3","Limitless Power Max","باور ماكس","💪"],
+  ["OF5","Limitless Man Max","مان ماكس","💙"],
+  ["OF6","Limitless Woman Max","وومان ماكس","🌸"],
+  ["OF7","Limitless Omega-3 2000mg","أوميجا 3","🐟"],
+  ["OF20","Limitless Magnesium 150mg","ماغنسيوم 150","💊"],
+  ["OF21","Limitless Glow Hair","جلو هير","❤️"],
+  ["OF22","Limitless Ossofortin D3 5000IU","أوسوفورتين D3","🦴"],
+  ["OF23","Limitless Kids Multigummies","كيدز جامي","🧸"],
+  ["OF24","Limitless Woman Multigummies","وومان جامي","🍬"],
+  ["OF25","Perfectil Original","بيرفكتل","✨"]
+];
+const EVER = [["OF19","Everzine Lotion x2 + Roses Shower Gel","إيفرزين لوشن عدد 2 + شاور جل روزز"]];
+
+let ALL = [], tab = "dia", brand = "", size = "";
+const brandOf = n => (DIA_BRANDS.find(([k]) => clean(n).startsWith(k)) || [""])[0];
 function sizeOf(n){
   if(/wip|مناديل/i.test(n)) return "";
   const m = n.match(/\(\s*([1-7])\s*\)/) || n.match(/(?:^|\D)([1-7])(?!\d)/);
   return m ? m[1] : "";
 }
-/* النوع من الوصف: "مولفيكس شورت · مقاس 4 · 58 قطعة" */
-function typeOf(p){
-  const d = (p.desc.split("·")[0] || "");
-  if(/مناديل/.test(d)) return "مناديل";
-  if(/نيوبورن/.test(d)) return "نيوبورن";
-  if(/بريميوم/.test(d) && /شورت/.test(d)) return "بريميوم شورت";
-  if(/بريميوم/.test(d)) return "بريميوم";
-  if(/شورت/.test(d)) return "شورت";
-  return "عادي";
-}
-const brandOf = p => (BRANDS.find(([k]) => clean(p.name).startsWith(k)) || [""])[0];
-/* الألبان (24/10): النوع + المرحلة */
-const M_BRANDS = [["bebelac","بيبيلاك"],["hero","هيرو"],["sense","هيرو سيسنس"],["defense","هيرو نيوتراديفينس"],["s26","S-26 جولد"]];
 function milkBrandOf(n){
   if(/nutrasense/i.test(n)) return "sense";
   if(/nutradefense/i.test(n)) return "defense";
@@ -105,39 +131,37 @@ function milkBrandOf(n){
   if(/bebelac/i.test(n)) return "bebelac";
   return "";
 }
-const FAMS = [["dia","🛍️ العروض"]];   /* (5/12، طلبه) اللبن مخفي والعطور اتشالت */
 const chips = (el, items, cur) => { el.innerHTML = items.length > 1 ? items.map(([v, l]) => `<button class="${v===cur?"on":""}" data-v="${esc(v)}">${esc(l)}</button>`).join("") : ""; };
 
 function render(){
-  const fs = FAMS.filter(([k]) => ALL.some(p => p.fam===k));
-  if(!fs.some(([k]) => k===fam)) fam = (fs[0]||[""])[0];
-  chips($("#fams"), fs, fam);
-  const FAM = ALL.filter(p => p.fam===fam), BR = fam==="milk" ? M_BRANDS : BRANDS;
-  $("#sizeLbl").textContent = fam==="milk" ? "المرحلة" : fam==="perf" ? "" : "المقاس";
+  document.body.dataset.t = tab;
+  $("#tabs").innerHTML = TABS.map(([k,e,l]) => `<button class="${k===tab?"on":""}" data-v="${k}"><i>${e}</i>${l}</button>`).join("");
+  const FAM = ALL.filter(p => p.tab===tab);
+  const BR = tab==="milk" ? M_BRANDS : tab==="dia" ? DIA_BRANDS : [];
   const bs = BR.filter(([k]) => FAM.some(p => p.brand===k));
   if(bs.length < 2) brand = "";
-  chips($("#chips"), bs.length > 1 ? [["","الكل"], ...bs.map(([k,a]) => [k,a])] : [], brand);
-  const pool1 = FAM.filter(p => !brand || p.brand===brand);
-  const pool2 = pool1;   /* النوع اتشال بطلبه 18/10 — المقاسات بس */
-  const ss = [...new Set(pool2.flatMap(p => p.sizes))].sort();
+  chips($("#chips"), bs.length > 1 ? [["","الكل"], ...bs] : [], brand);
+  const pool = FAM.filter(p => !brand || p.brand===brand);
+  const hasSizes = tab==="dia" || tab==="milk";
+  const ss = hasSizes ? [...new Set(pool.flatMap(p => p.sizes))].sort() : [];
   if(size && !ss.includes(size)) size = "";
-  const w = fam==="milk" ? "مرحلة" : "مقاس";
-  chips($("#sizes"), [["","كل "+(fam==="milk"?"المراحل":"المقاسات")], ...ss.map(x => [x,w+" "+x])], size);
-  const list = pool2.filter(p => !size || p.sizes.includes(size));
+  const w = tab==="milk" ? "مرحلة" : "مقاس";
+  $("#sizeLbl").textContent = ss.length > 1 ? (tab==="milk" ? "المرحلة" : "المقاس") : "";
+  chips($("#sizes"), [["","كل "+(tab==="milk"?"المراحل":"المقاسات")], ...ss.map(x => [x,w+" "+x])], size);
+  const list = pool.filter(p => !size || p.sizes.includes(size));
   $("#info").textContent = list.length + " صنف";
-  $("#list").innerHTML = list.length ? list.map(p => {
-    const pct = p.was > p.now ? Math.round((1 - p.now / p.was) * 100) : 0;
-    return `<div class="row"><div class="nm"><b>${esc(p.name)}</b>${p.desc ? `<span class="desc">${p.names && p.names.length > 1 ? "نفس السعر للكل" : esc(p.desc)}</span>` : ""}${p.code ? `<small>كود ${esc(p.code)}</small>` : ""}</div>
-      <div class="pr"><div class="now">${p.now}<small> ج</small></div>${pct ? `<div class="was">${p.was}</div>` : ""}</div>
+  $("#list").innerHTML = list.length ? list.map((p, n) => {
+    const d = p.was - p.now, pct = d > 0 ? Math.round(d / p.was * 100) : 0;
+    return `<div class="row" style="animation-delay:${Math.min(n,12)*45}ms"><div class="nm"><b>${(p.emoji ? p.emoji + " " : "") + esc(p.name)}</b>${p.sub ? `<span class="desc">${esc(p.sub)}</span>` : ""}${p.code && p.tab!=="lim" && p.tab!=="ever" ? `<small>كود ${esc(p.code)}</small>` : ""}</div>
+      <div class="pr"><div class="now">${p.now}<small> ج</small></div>${pct ? `<div class="was">${p.was}</div><span class="save">وفّر ${d} ج</span>` : ""}</div>
       <button class="cp" data-i="${p.i}">نسخ</button></div>`;
   }).join("") : `<div class="empty">مفيش أصناف بالاختيار ده</div>`;
 }
 const pick = (id, set) => $(id).onclick = e => { const b = e.target.closest("button"); if(!b) return; set(b.dataset.v); render(); };
-pick("#fams", v => { fam = v; brand = ""; size = ""; });
+pick("#tabs", v => { tab = v; brand = ""; size = ""; });
 pick("#chips", v => { brand = v; });
 pick("#sizes", v => { size = v; });
 
-/* النسخ: clipboard API، ولو اتقفل (متصفح الواتساب/الفيسبوك) execCommand، ولو فشل نافذة فيها النص متحدد */
 function copyText(txt){
   const fallback = () => {
     const ta = document.createElement("textarea");
@@ -152,7 +176,7 @@ function copyText(txt){
 $("#list").onclick = e => {
   const b = e.target.closest(".cp"); if(!b) return;
   const p = ALL.find(x => String(x.i) === b.dataset.i); if(!p) return;
-  const txt = `${p.desc || p.name}\nالسعر بعد الخصم: ${p.now} جنيه${p.was > p.now ? ` بدل ${p.was}` : ""}`;
+  const txt = p.msg || `${p.desc || p.name}\nالسعر بعد الخصم: ${p.now} جنيه${p.was > p.now ? ` بدل ${p.was}` : ""}`;
   copyText(txt).then(ok => {
     if(!ok){ $("#cptxt").value = txt; $("#cpbox").classList.add("on"); $("#cptxt").focus(); $("#cptxt").select(); return; }
     b.textContent = "تم ✓"; b.classList.add("ok");
@@ -161,51 +185,65 @@ $("#list").onclick = e => {
 };
 $("#cpclose").onclick = () => $("#cpbox").classList.remove("on");
 
-fetch("products.csv?t=" + Date.now()).then(r => r.text()).then(t => {
-  ALL = parseCSV(t).map((r, i) => ({
-    i, name: r["الاسم"], code: r["الكود"], desc: r["الوصف"] || "", cat: r["الفئة"] || "", hidden: /^(لا|no|0|مخفي)$/i.test((r["ظاهر"]||"").trim()), was: Number(r["السعر قبل"]), now: Number(r["السعر بعد"]),
-    hay: clean(r["الاسم"] + " " + r["الكود"])
-  })).filter(p => p.name && !isNaN(p.now) && !p.hidden);
-  ALL.forEach(p => {
-    p.fam = /لبن|ألبان|البان|formula/i.test(p.cat) ? "milk" : /perfume|splash|عطور/i.test(p.cat) ? "perf" : "dia";
-    p.brand = p.fam==="milk" ? milkBrandOf(p.name) : brandOf(p);
-    p.type = typeOf(p); p.size = sizeOf(p.name);
-    /* لبن بكارت واحد لكل المراحل "(1-2-3)" (28/10) */
-    const ms = p.fam==="milk" && p.name.match(/\(\s*([1-4](?:\s*-\s*[1-4])+)\s*\)/);
-    p.sizes = p.fam==="perf" ? [] : ms ? ms[1].split("-").map(x => x.trim()) : p.size ? [p.size] : [];
-  });   /* اللي "ظاهر = لا" مش معروض للستاف كمان */
-  /* (31/10، طلبه) الموقع رجع كارت لكل مرحلة، والستاف يفضل كارت واحد لكل نوع لبن بكل مراحله (نفس السعر) */
-  const mg = new Map();
-  ALL = ALL.filter(p => {
-    if(p.fam !== "milk") return true;
-    const k = p.name.replace(/\(\s*[1-4](?:\s*-\s*[1-4])*\s*\)/, "()") + "|" + p.now + "|" + p.was;
-    const g = mg.get(k);
-    if(!g){ mg.set(k, p); return true; }
-    g.sizes = [...new Set([...g.sizes, ...p.sizes])].sort();
-    return false;
+/* حفاضات + ألبان من products.csv (اللي ظاهر بس؛ نيدو مستبعد) */
+function fromProducts(t){
+  const out = [];
+  parseCSV(t).forEach(r => {
+    const name = r["الاسم"], now = Number(r["السعر بعد"]), was = Number(r["السعر قبل"]);
+    if(!name || isNaN(now) || /^(لا|no|0|مخفي)$/i.test((r["ظاهر"]||"").trim()) || /nido|نيدو/i.test(name)) return;
+    const cat = r["الفئة"] || "", desc = r["الوصف"] || "", code = r["الكود"] || "";
+    const isMilk = /لبن|ألبان|البان|formula/i.test(cat) || milkBrandOf(name);
+    if(isMilk){
+      const ms = name.match(/\(\s*([1-4])\s*\)/);
+      out.push({tab:"milk", name, desc, code, was, now, brand: milkBrandOf(name), sizes: ms ? [ms[1]] : []});
+    }else if(brandOf(name)){
+      out.push({tab:"dia", name, desc, code, was, now, brand: brandOf(name), sizes: sizeOf(name) ? [sizeOf(name)] : []});
+    }
+  });
+  /* لبن بكارت واحد لكل المراحل (نفس السعر) */
+  const mg = new Map(), res = [];
+  out.forEach(p => {
+    if(p.tab !== "milk") return res.push(p);
+    const k = p.name.replace(/\(\s*[1-4]\s*\)/, "()") + "|" + p.now + "|" + p.was, g = mg.get(k);
+    if(!g){ mg.set(k, p); res.push(p); } else g.sizes = [...new Set([...g.sizes, ...p.sizes])].sort();
   });
   mg.forEach(g => {
     if(g.sizes.length < 2) return;
     g.name = g.name.replace(/\(\s*[1-4]\s*\)/, "(" + g.sizes.join("-") + ")");
     g.code = g.code.replace(/-\d$/, "");
     g.desc = g.desc.replace(/مرحلة \d · /, "مرحلة " + g.sizes.join(" و ") + " · ").replace(/ · من [^·]*$/, " · نفس السعر لكل المراحل");
+    g.sub = "نفس السعر لكل المراحل";
   });
-  /* (6/11، طلبه) العطور اللي بنفس السعر = صف واحد ورسالة واحدة */
-  const pg = new Map();
-  ALL = ALL.filter(p => {
-    if(p.fam !== "perf") return true;
-    const k = p.now + "|" + p.was, g = pg.get(k);
-    if(!g){ p.names = [p.name]; pg.set(k, p); return true; }
-    g.names.push(p.name);
-    return false;
+  res.forEach(p => { if(!p.sub && p.desc) p.sub = p.desc; });
+  return res;
+}
+/* ليمتلس + بيرفكتل + إيفرزين من شيت العروض الحي (سعر حي + رسالة لكل صنف) */
+function fromSheet(t){
+  const rows = parseCSV(t), by = {}; rows.forEach(r => { if(r["الكود"]) by[r["الكود"]] = r; });
+  const out = [];
+  const price = r => ({was: Number(r["السعر قبل"]) || 0, now: Number(r["السعر بعد"])});
+  LIM.forEach(([code, en, ar, emoji]) => {
+    const r = by[code]; if(!r) return;
+    const {was, now} = price(r); if(isNaN(now)) return;
+    out.push({tab:"lim", name: en, sub: ar, emoji, code, was, now, sizes: [],
+      msg: `أهلاً بحضرتك 🌿\n${en}\n✅ بـ ${now} جنيه بعد الخصم${was > now ? `\n(قبل الخصم: ${was})` : ""}\nشوف كل العروض من هنا: ${LIM_LINK}`});
   });
-  pg.forEach(g => {
-    if(g.names.length < 2) return;
-    g.name = g.names.join(" · "); g.code = "";
-    g.desc = g.names.join("\n");
+  EVER.forEach(([code, en, ar]) => {
+    const r = by[code]; if(!r) return;
+    const {was, now} = price(r); if(isNaN(now)) return;
+    out.push({tab:"ever", name: en, sub: ar, emoji: "🧴", code, was, now, sizes: [],
+      msg: `أهلاً بحضرتك 🌿\nعرض إيفرزين\n${ar}\n✅ بـ ${now} جنيه${was > now ? `\n(قبل الخصم: ${was})` : ""}`});
   });
-  render();
-}).catch(() => { $("#list").innerHTML = '<div class="empty">تعذر تحميل القائمة</div>'; });
+  return out;
+}
+const get = u => fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now()).then(r => r.text());
+Promise.all([
+  get("products.csv").then(fromProducts).catch(() => []),
+  get(SHEET).then(fromSheet).catch(() => [])
+]).then(([a, b]) => {
+  ALL = [...a, ...b].map((p, i) => ({...p, i}));
+  if(!ALL.length) $("#list").innerHTML = '<div class="empty">تعذر تحميل القائمة</div>'; else render();
+});
 </script>
 </body>
 </html>
