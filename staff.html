@@ -100,7 +100,30 @@ function parseCSV(t){
 
 const TABS = [["dia","🧷","حفاضات"],["milk","🍼","ألبان"],["lim","💊","ليمتلس"],["ever","🧴","إيفرزين"]];
 const DIA_BRANDS = [["pampers","بامبرز"],["molfix","مولفيكس"],["baby joy","بيبي جوي"]];
-const M_BRANDS = [["bebelac","بيبيلاك"],["hero","هيرو"],["sense","هيرو سيسنس"],["defense","هيرو نيوتراديفينس"],["s26","S-26 جولد"]];
+const M_BRANDS = [["bebelac","بيبيلاك"],["hero","هيرو"],["sense","هيرو سيسنس"],["defense","هيرو نيوتراديفينس"],["s26","S-26 جولد"],["nan","نان"],["nestogen","نستوجين"],["lacto","لاكتو"],["aptamil","أبتاميل"],["nactalia","ناتاليا"],["pedia","بيديا شور / إنشور"]];
+/* ألبان بحالة خاصة وماركات تانية — نفس أسعار ردود صفحة replies.html (نيدو مستبعد بطلبه) */
+const MILK_EXTRA = [
+  ["hero","Hero Baby LF 400GM","لبن Hero Baby LF 400 جرام",393,414,[]],
+  ["hero","Hero Baby AR 400GM","لبن Hero Baby AR 400 جرام",427,449,[]],
+  ["hero","Hero Digest 400GM","لبن Hero Digest 400 جرام",412,434,[]],
+  ["hero","Hero Baby FEH 400GM","لبن Hero Baby FEH 400 جرام",712,749,[]],
+  ["bebelac","Bebelac Premature 400GM","لبن Bebelac Premature 400 جرام",394,415,[]],
+  ["bebelac","Bebelac EC 400GM","لبن Bebelac EC 400 جرام",374,394,[]],
+  ["s26","S-26 Gold (1-2-3) 400GM","لبن S-26 Gold 400 جرام · مرحلة 1 و 2 و 3",418,440,["1","2","3"]],
+  ["s26","S-26 AR Gold 380GM","لبن S-26 AR Gold 380 جرام",423,445,[]],
+  ["nan","Nan (1)","لبن Nan مرحلة 1",385,405,["1"]],
+  ["nan","Nan (2-3)","لبن Nan مرحلة 2 و 3",366,385,["2","3"]],
+  ["nan","Nan Comfort 380GM","لبن Nan Comfort 380 جرام",413,435,[]],
+  ["nestogen","Nestogen (1-2)","لبن Nestogen مرحلة 1 و 2",271,285,["1","2"]],
+  ["nestogen","Nestogen (3) 200GM","لبن Nestogen مرحلة 3 (200 جرام)",138,145,["3"]],
+  ["lacto","Lacto 1 Advanced 400GM","لبن Lacto 1 Advanced 400 جرام",314,330,["1"]],
+  ["aptamil","Aptamil Advance (1-2)","لبن Aptamil Advance مرحلة 1 و 2",418,440,["1","2"]],
+  ["aptamil","Aptamil Comfort (1)","لبن Aptamil Comfort 1",462,486,["1"]],
+  ["nactalia","Nactalia (1) 400GM","لبن Nactalia 1 400 جرام",266,280,["1"]],
+  ["pedia","Pediasure Complete Vanilla","Pediasure Complete فانيليا",447,470,[]],
+  ["pedia","Pediasure Complete Chocolate","Pediasure Complete شوكولاتة",475,500,[]],
+  ["pedia","Ensure 400GM Vanilla","Ensure بودر 400 جرام فانيليا",504,530,[]]
+];
 /* ليمتلس + بيرفكتل: كود العرض في الشيت ← الاسم والعربي */
 const LIM = [
   ["OF3","Limitless Power Max","باور ماكس","💪"],
@@ -215,6 +238,7 @@ function fromProducts(t){
     g.sub = "نفس السعر لكل المراحل";
   });
   res.forEach(p => { if(!p.sub && p.desc) p.sub = p.desc; });
+  MILK_EXTRA.forEach(([brand, name, desc, now, was, sizes]) => res.push({tab:"milk", name, desc, sub: desc, code: "", was, now, brand, sizes}));
   return res;
 }
 /* ليمتلس + بيرفكتل + إيفرزين من شيت العروض الحي (سعر حي + رسالة لكل صنف) */
