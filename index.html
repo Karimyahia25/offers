@@ -2660,10 +2660,14 @@ track = function(name, params){
 document.addEventListener("click", e=>{
   const add = e.target.closest("[data-add]");
   if(add){ const it = ITEMS[add.dataset.add]; track("add_to_cart", {currency:"EGP", value: it && !isNaN(it.now) ? it.now : 0, items:[{item_id: add.dataset.add, item_name: it ? it.name : "", item_category: it ? it.cat : ""}], hot: !!(it && it.hot)}); return; }
-  if(e.target.closest("#sendBtn")){
+  /* (11/12) زرار الواتساب الصغير في الشريط السفلي لما السلة فيها أصناف = بيبعت السلة كاملة (قبل كده كان بيبعت «عايز أطلب» من غير أصناف) */
+  const dockWa = e.target.closest("#dock .d-wa");
+  if(dockWa && cartCount()===0 && dockWa.dataset.wa) dockWa.href = waLink(dockWa.dataset.wa);   /* السلة اتفضت: رجّع الرسالة العامة */
+  const cartSend = e.target.closest("#sendBtn") || (dockWa && cartCount()>0 ? dockWa : null);
+  if(cartSend){
     const xs = Object.entries(cart);
     const oc = newOrderCode();
-    $("#sendBtn").href = waLink(cartMsg(oc));     /* لينك الواتساب بيتقري بعد الـ handler ده، فالرقم داخل في الرسالة */
+    cartSend.href = waLink(cartMsg(oc));     /* لينك الواتساب بيتقري بعد الـ handler ده، فالرقم داخل في الرسالة */
     sendLead(oc, xs);
     track("generate_lead", {method:"whatsapp_order", order_id: oc, currency:"EGP", items_count: cartCount(),
       value: xs.reduce((s,[,x])=>s + (isNaN(x.now)?0:x.now*x.q), 0),
