@@ -147,11 +147,11 @@ $("#save").onclick = async () => {
 };
 
 /* ---------- التبويبات ---------- */
-const TABS = [["health", "🩺 الصحة"], ["delivery", "🛵 التوصيل"], ["replies", "💬 الردود"], ["flags", "⚙️ المفاتيح"], ["hist", "🕘 السجل"]];
+const TABS = [["health", "🩺 الصحة"], ["delivery", "🛵 التوصيل"], ["replies", "💬 الردود"], ["flags", "⚙️ المفاتيح"], ["log", "📝 ردود البوت"], ["hist", "🕘 السجل"]];
 function render() {
   const nav = $("#nav"); nav.replaceChildren(...TABS.map(([k, t]) => el("button", { class: k === TAB ? "on" : "", onclick: () => { TAB = k; render(); } }, t)));
   const m = $("#main"); m.replaceChildren();
-  ({ health: vHealth, delivery: vDelivery, replies: vReplies, flags: vFlags, hist: vHist })[TAB](m);
+  ({ health: vHealth, delivery: vDelivery, replies: vReplies, flags: vFlags, log: vLog, hist: vHist })[TAB](m);
   refreshBar();
 }
 
@@ -247,6 +247,20 @@ function vFlags(m) {
       el("input", { type: "number", min: 0, step: 50, value: S.flags.FREE_DELIVERY_MIN || "", oninput: e => { S.flags.FREE_DELIVERY_MIN = e.target.value; refreshBar(); } })));
 }
 
+/* ---------- ردود البوت ---------- */
+async function vLog(m) {
+  const box = el("div", { class: "card" }, el("h2", {}, "ردود البوت"), el("p", { class: "h" }, "آخر 100 كومنت (14 يوم). لو لقيت رد غلط ابعت صورة السطر."));
+  m.append(box); const wait = el("p", {}, "⏳ بحمّل…"); box.append(wait);
+  try {
+    const j = await api("/cfg/replies"); wait.remove();
+    if (!j.items.length) box.append(el("p", { class: "h" }, "لسه مفيش كومنتات من ساعة ما السجل اتشغّل."));
+    j.items.forEach(x => box.append(el("div", { class: "hist" }, el("div", { class: "d" },
+      el("b", {}, "«" + x.q + "»"), el("br"),
+      el("span", {}, x.a || "مفيش رد خاص"), el("br"),
+      el("span", { class: "h" }, [new Date(x.at).toLocaleString("ar-EG"), x.n, x.r].filter(Boolean).join(" · "))),
+      el("a", { class: "btn ghost sm", target: "_blank", href: "https://www.facebook.com/" + x.p + "?comment_id=" + x.c }, "الكومنت"))));
+  } catch (e) { wait.textContent = e.message; }
+}
 /* ---------- السجل ---------- */
 function vHist(m) {
   const card = el("div", { class: "card" }, el("h2", {}, "سجل التعديلات"), el("p", { class: "h" }, "آخر 20 نسخة. «رجوع» بيرجّع الإعدادات اللي كانت قبل التعديل ده (وبيحفظ الحالية في السجل)."));
