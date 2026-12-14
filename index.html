@@ -2593,17 +2593,19 @@ addEventListener("scroll", ()=>{
 })();
 
 async function load(){
-  if(!SHEET_CSV_URL){ $("#demoBar").hidden=false; return render(DEMO); }
   try{
-    const [res, cat, cat2] = await Promise.all([
-      fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?")?"&":"?") + "t=" + Date.now()),
+    const [res, cat, cat2, own] = await Promise.all([
+      SHEET_CSV_URL ? fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?")?"&":"?") + "t=" + Date.now()) : null,
       fetch("products.csv?t=" + Math.floor(Date.now()/3.6e6)).catch(()=>null),   /* كتالوج المنتجات من السيستم (اختياري) */
-      fetch("catalog.csv?t=" + Math.floor(Date.now()/1.8e6)).catch(()=>null)    /* (24/11) كتالوج المتجر الحي — سيرفر الصيدلية بيكتبه (رصيد وسعر)، مش بإيدنا */
+      fetch("catalog.csv?t=" + Math.floor(Date.now()/1.8e6)).catch(()=>null),   /* (24/11) كتالوج المتجر الحي — سيرفر الصيدلية بيكتبه (رصيد وسعر)، مش بإيدنا */
+      fetch("offers.csv?t=" + Date.now()).catch(()=>null)   /* (14/12) عروض شاشة لوحة التحكم admin/offers.html */
     ]);
-    if(!res.ok) throw new Error(res.status);
-    const rows = parseCSV(await res.text());
+    if(res && !res.ok) throw new Error(res.status);
+    if(!res && !(own && own.ok)){ $("#demoBar").hidden=false; return render(DEMO); }   /* صيدلية من غير شيت ولا عروض لسه */
+    const rows = res ? parseCSV(await res.text()) : [];
     if(cat && cat.ok) rows.push(...parseCSV(await cat.text()).map(r=>({...r, "النوع": r["النوع"] || "منتج"})));
     if(cat2 && cat2.ok) rows.push(...parseCSV(await cat2.text()).map(r=>({...r, "النوع": r["النوع"] || "منتج"})));
+    if(own && own.ok) rows.push(...parseCSV(await own.text()));   /* آخر حاجة = أول كارت */
     render(rows);
   }catch(e){
     console.error(e);
