@@ -2361,7 +2361,7 @@ function render(rows){
   /* (6/11، طلبه) العطور بتظهر كمان في أول العروض الحالية، وقسمها زي ما هو */
   /* (25/11، طلبه) الأحدث الأول في كل العروض (العطور مدموجة بترتيب الشيت مش في الأول) */
   /* (18/12، طلبه) ترتيب العروض الحالية: الفيتامينات (اللي نزلت النهارده ثم ليمتلس/بيرفكتل) ← الألبان ← كابيكسي/فاكيشن/يو ريتشي ← الباقي بالأحدث */
-  const PIN = [/LIMITLESS (WO)?MAN MAX 100|MILGA|BIOVITA|ENERA|CHICKS/i, /LIMITLESS|PERFECTIL/i, null, /CAPIXY|VACATION|U-RICHI/i];
+  const PIN = [/LIMITLESS (WO)?MAN MAX 100|MILGA|BIOVITA|OMEGA RX|ENERA|CHICKS/i, /LIMITLESS|PERFECTIL/i, null, /CAPIXY|VACATION|U-RICHI/i];
   const pinRank = i => i.milk ? 2 : (r => r < 0 ? PIN.length : r)(PIN.findIndex(re => re && re.test(i.name)));
   const shown = vis.filter(i=>i.offer && !i.hot && !i.dia && !i.milk && !i.xm).reverse().concat(milk.filter(i=>i.offer))
     .map((i,n)=>[i,n]).sort((a,b)=>pinRank(a[0])-pinRank(b[0]) || a[1]-b[1]).map(x=>x[0]);
