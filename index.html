@@ -1785,10 +1785,11 @@ function wordHit(w, hay, p){
 /* (27/11) خصم الألبان: السيرفر بيكتب في stock.json «السعر بعد الخصم» + قواعد الخصم (rules) — أسعار الألبان هنا من الرصيد الحي مش من الشيت */
 const MILK_CODES = {"MILK-HERO-1":"25986","MILK-HERO-2":"26011","MILK-SENSE-1":"49868","MILK-SENSE-2":"49872","MILK-SENSE-3":"49867","MILK-DEFENSE-1":"30633","MILK-DEFENSE-2":"49869","MILK-DEFENSE-3":"30635","MILK-S26-1":"48972","MILK-S26-2":"64767","MILK-S26-3":"49082","MILK-BEBELAC-1":"1430","MILK-BEBELAC-2":"44692","MILK-BEBELAC-3":"52763"};
 let STK = [], STKMAP = {}, stkLoaded = false, stkShown = 12, MILK_RULE = null, MILKALL = [];
+let stkReady = false, stkFailed = false;
 function loadStockOnly(){
   if(stkLoaded) return; stkLoaded = true;
   try{ fetch("stock.json?t=" + Math.floor(Date.now()/1.8e6)).then(r=>r.ok?r.json():null).then(j=>{
-    if(!j || !j.items) return;
+    if(!j || !j.items){ stkFailed = true; if(PICK && !pickDone) renderPick(); return; }
     MILK_RULE = (j.rules||[]).find(r=>/^milk/.test(r.id)) || null;
     const byCode = {}; j.items.forEach(r=>{ byCode[String(r[0])] = r; });
     if(MILK_RULE) Object.entries(MILK_CODES).forEach(([rc, sc])=>{          /* كروت الألبان بالصور: السعر من الرصيد الحي */
@@ -1810,6 +1811,7 @@ function loadStockOnly(){
       if(d && /^milk/.test(it.rule) && !mapped.has(code)) MILKALL.push(it);
     });
     if(pQ) renderProducts(false);
+    stkReady = true; if(PICK && !pickDone) renderPick();   /* (18/12) لينك ?item= لصنف من الرصيد (مش عرض) — كان بيقول «العرض خلص» قبل ما الرصيد يحمّل */
     renderMilkAll();
     if(MILK_RULE){                                                /* (28/11) أصناف الألبان بصورة من الكتالوج تظهر في صفحة/قسم الألبان */
       const have = new Set(MILK.map(d=>String(d.code||d.id)));
@@ -1819,7 +1821,7 @@ function loadStockOnly(){
       });
     }
     if(MILK_RULE && MILK.length){ $("#milk").hidden = $("#navMilk").hidden = false; if(PG_MILK) $("#navMilk").hidden = true; renderMilkBanner(MILK); renderMilkBrands(); renderMilkTabs(); renderMilk(false); }
-  }).catch(()=>{}); }catch(e){}
+  }).catch(()=>{ stkFailed = true; if(PICK && !pickDone) renderPick(); }); }catch(e){}
 }
 function renderMilkAll(){
   const box = $("#milkAllBox"); if(!box) return;
@@ -2470,6 +2472,7 @@ function renderPick(){
   const its = findPick();
   if(!its.length){
     sec.hidden = true;
+    if(!stkReady && !stkFailed) return;
     if(!pickDone){ pickDone = true; toast(t("pickGone")); track("item_link_open", {item_id: PICK, found: false}); }
     return;
   }
