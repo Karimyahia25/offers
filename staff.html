@@ -134,6 +134,8 @@ const LIM = [
   ["OF24","Limitless Woman Multigummies","وومان جامي","🍬"],
   ["OF25","Perfectil Original","بيرفكتل","✨"]
 ];
+/* (19/12 طلبه) ليمتلس 100 قرص: من products.csv بالكود (مش في الشيت) */
+const LIM_P = {"52031":["Limitless Man Max — 100 قرص","مان ماكس 100 قرص","💙"], "51723":["Limitless Woman Max — 100 قرص","وومان ماكس 100 قرص","🌸"]};
 const EVER = [["OF19","Everzine Lotion x2 + Roses Shower Gel","إيفرزين لوشن عدد 2 + شاور جل روزز"]];
 
 let ALL = [], tab = "dia", brand = "", size = "";
@@ -213,7 +215,11 @@ function fromProducts(t){
     if(!name || isNaN(now) || /^(لا|no|0|مخفي)$/i.test((r["ظاهر"]||"").trim()) || /nido|نيدو/i.test(name)) return;
     const cat = r["الفئة"] || "", desc = r["الوصف"] || "", code = r["الكود"] || "";
     const isMilk = /لبن|ألبان|البان|formula/i.test(cat) || milkBrandOf(name);
-    if(isMilk){
+    if(LIM_P[code]){
+      const [en, ar, emoji] = LIM_P[code];
+      out.push({tab:"lim", name: en, sub: ar, emoji, code, was, now, sizes: [],
+        msg: `أهلاً بحضرتك 🌿\n${en}\n✅ بـ ${now} جنيه بعد الخصم${was > now ? `\n(قبل الخصم: ${was})` : ""}\nشوف العرض من هنا: https://anasnehila.com/?item=${code}&src=staff`});
+    }else if(isMilk){
       const ms = name.match(/\(\s*([1-4])\s*\)/);
       out.push({tab:"milk", name, desc, code, was, now, brand: milkBrandOf(name), sizes: ms ? [ms[1]] : []});
     }else if(brandOf(name)){
@@ -262,7 +268,7 @@ Promise.all([
   get("products.csv").then(fromProducts).catch(() => []),
   get(SHEET).then(fromSheet).catch(() => [])
 ]).then(([a, b]) => {
-  ALL = [...a, ...b].map((p, i) => ({...p, i}));
+  ALL = [...a.filter(p => p.tab !== "lim"), ...b, ...a.filter(p => p.tab === "lim")].map((p, i) => ({...p, i}));
   if(!ALL.length) $("#list").innerHTML = '<div class="empty">تعذر تحميل القائمة</div>'; else render();
 });
 </script>
