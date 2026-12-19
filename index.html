@@ -170,6 +170,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);padding:24px 0 6px}
 .savec{position:fixed;inset-inline:12px;bottom:84px;z-index:30;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 40px rgba(13,43,78,.3);display:none;gap:8px;max-width:420px;margin:auto}
 .savec.on{display:grid;animation:up .35s}.savec h4{padding-inline-end:28px;font-size:14px}.savec .x{position:absolute;top:8px;inset-inline-end:10px;width:32px;height:32px}
 #toast{position:fixed;top:130px;left:50%;translate:-50% 0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:30px;z-index:40;display:none}#toast.on{display:block}
+.hint{text-align:center;font-weight:600;margin-top:12px}
 </style>
 </head>
 <body>
@@ -215,7 +216,7 @@ const EN={'الرئيسية':'Home','العروض':'Offers','الأم والطف
 'طلبك':'Your order','السلة فاضية':'Your cart is empty','الإجمالي':'Total','بياخدوا معاه':'Often bought together','ضيف':'Add','اختار منطقتك':'Choose your area','العنوان (اختياري)':'Address (optional)','ابعت واتساب':'Send on WhatsApp','قفل':'Close',
 'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
 'اطلب دلوقتي':'Order now','اللي طلبته':'What you asked for','العرض ده خلص':'This offer has ended','بيخلص قريب':'Ending soon','باقي':'Left','يوم':'days','لحد':'Until',
-'أدوات تفيدك':'Handy tools','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
+'أدوات تفيدك':'Handy tools','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','ضيف المرحلة المناسبة للسلة':'Add the right stage to your cart','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
 'عايز توصلك عروضنا أول بأول على واتساب؟':'Get our offers on WhatsApp?','احفظ الرقم':'Save number','اشترك في العروض على واتساب':'Subscribe on WhatsApp','السلام عليكم، عايز أشترك في عروض الصيدلية':'Hello, please add me to your offers list'};
 const T=x=>L==='en'?(EN[x]||x):x;
 document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
@@ -320,9 +321,11 @@ function findOne(x){const k=x.toLowerCase(),base=k.match(/^(milk-[a-z0-9]+)-\d$/
  const ws=fold(x).replace(/[()+\-_,.]/g,' ').split(/\s+/).filter(Boolean);if(!ws.length)return null;
  const l=ITEMS.filter(i=>{const h=fold(i.name).replace(/[()+\-_,.]/g,' '),t=h.split(/\s+/);return ws.every(w=>t.some(a=>a.startsWith(w))||(w.length>3&&h.includes(w)))});
  return l.length===1?l[0]:null}
-const picks=()=>[...new Set(PICK.split(',').map(x=>x.trim()).filter(Boolean).map(findOne).filter(Boolean))];
+/* MILK-HERO = كل مراحل الصنف: العميل يختار مرحلته */
+const STAGES=x=>/^milk-[a-z0-9]+$/i.test(x.trim());
+const picks=()=>[...new Set(PICK.split(',').map(x=>x.trim()).filter(Boolean).flatMap(x=>{const g=STAGES(x)?ITEMS.filter(i=>!i.stock&&String(i.code).toUpperCase().startsWith(x.toUpperCase()+'-')):[];return g.length?g:[findOne(x)]}).filter(Boolean))];
 function pickHTML(){if(!PICK)return'';const l=picks();
- return l.length?`<div class="pick" id="pick"><div class="sec-h"><h2>👇 ${T('اللي طلبته')}</h2></div><div class="grid">${l.map(card).join('')}</div><button class="btn wa full" data-pick>${T('اطلب دلوقتي')}</button></div>`:''}
+ return l.length?`<div class="pick" id="pick"><div class="sec-h"><h2>👇 ${T('اللي طلبته')}</h2></div><div class="grid">${l.map(card).join('')}</div>${PICK.split(',').some(STAGES)?`<p class="hint">${T('ضيف المرحلة المناسبة للسلة')}</p>`:`<button class="btn wa full" data-pick>${T('اطلب دلوقتي')}</button>`}</div>`:''}
 
 /* ---- حلقة الطلب ← الفاتورة */
 function newOrderCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=new Uint8Array(5);crypto.getRandomValues(r);return Array.from(r,v=>A[v%A.length]).join('')}
