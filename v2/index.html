@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:auto;min-width:0;overflow-x:clip;padding:0 14px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(13,43,78,.08)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header .top{display:flex;align-items:center;justify-content:space-between;height:60px}
 header img{height:42px}
 header nav{display:none;gap:4px}
 header nav a{padding:9px 14px;border-radius:30px;font-weight:600}
@@ -109,13 +109,27 @@ dialog img{width:100%;max-height:52vh;object-fit:contain}
 @media(prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}.card{opacity:1}}
 .card .price{line-height:1.6}
 .noimg{aspect-ratio:auto!important;height:64px;display:grid;place-items:center;font-size:30px;cursor:default!important}
+.sbar{padding:0 0 10px}
+.sbar input,.field{width:100%;min-height:46px;border-radius:30px;border:2px solid var(--teal-lt);background:#fff;padding:0 18px;font:inherit;outline:0}
+.sbar input:focus,.field:focus{border-color:var(--teal)}
+.askbox{background:#fff;border-radius:22px;padding:18px;text-align:center;margin:16px 0;box-shadow:0 8px 22px rgba(13,43,78,.1)}
+.askbox p{margin-bottom:10px;font-weight:600}
+.ask{margin-top:8px;min-height:46px;border-radius:30px;border:2px solid #17924a;color:#0f7a3b;font-weight:600;display:grid;place-items:center;font-size:13px}
+.again{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:22px;padding:14px 16px;margin-top:16px;box-shadow:0 8px 22px rgba(13,43,78,.1);font-size:13px}
+.again .add{margin:0;padding:0 18px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.qty button{width:34px;height:34px;border-radius:50%;background:var(--teal-lt);font-weight:600}
+.sug{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:13px}
+.sug button{min-height:36px;border-radius:20px;border:2px solid #17924a;color:#0f7a3b;padding:0 12px;font-weight:600;white-space:nowrap}
+dialog .field{margin-top:8px;border-radius:16px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="#home"><img src="../img/logo-full.png" alt="صيدلية د. أنس نحيلة"></a><nav id="topnav"></nav><button id="cartTop" aria-label="السلة">🛒 <b id="nTop">0</b></button></div></header>
+<header><div class="wrap"><div class="top"><a href="#home"><img src="../img/logo-full.png" alt="صيدلية د. أنس نحيلة"></a><nav id="topnav"></nav><button id="cartTop" aria-label="السلة">🛒 <b id="nTop">0</b></button></div><div class="sbar"><input id="q" type="search" placeholder="🔍 دوّر على أي صنف: أوميجا، نان، شامبو…" aria-label="بحث" autocomplete="off"></div></div></header>
 <main class="wrap" id="app"></main>
 <div class="tabbar" id="tabs"></div>
 <dialog id="dlg"></dialog>
+<script src="search.js"></script>
 <script>
 const WA='201288827555';
 const PAGES=[
@@ -127,7 +141,13 @@ const PAGES=[
  ['perf','🌸','العطور'],
  ['visit','📍','العنوان']];
 const app=document.getElementById('app'),dlg=document.getElementById('dlg');
-let ITEMS=[],CART={},CHIP='',raf=0;
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let ITEMS=[],KEY={},REL={},CART=load('v2_cart')||{},CHIP='',NEED='',Q='',raf=0;
+const count=()=>Object.keys(CART).filter(k=>KEY[k]).reduce((s,k)=>s+CART[k],0);
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const ask=n=>waLink('السلام عليكم، عايز أسأل عن: '+n);
+const NEEDS=[['شعر وبشرة',/HAIR|SKIN|BIOVITA|PERFECTIL|BIOTIN|COLLAGEN|GLOW/i],['عضم ومفاصل',/D3|DEP|D\.DEP|OSS|CALC|JOINT|COLLAGEN|ENERA/i],['مناعة',/ZINC|C-|VITAMIN ?C|IMMU|BLACK SEED/i],['أطفال',/KIDS|CHICKS|CHICHS|SUPER KIDS/i],['رجالة',/\bMAN\b|FOR MEN|OMEGAL MAN/i],['ستات',/WOMAN|WOMEN|PERFECTIL/i],['ذاكرة وقلب',/OMEGA|Q10/i],['أعصاب ونوم',/MAGN|MILGA|MELATONIN/i],['حديد',/IRON/i]];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -150,11 +170,12 @@ const groupOf=i=>{const s=i['الفئة'],n=i['الاسم'];
 const price=i=>i.after?`<div class="price">${i.after} ج${i.before>i.after?`<s>${i.before}</s>`:''}</div>`:`<div class="price" style="font-size:13px">${esc(i.promo)}</div>`;
 const pct=i=>i.before>i.after&&i.after?Math.round((1-i.after/i.before)*100):0;
 
+const actBtn=i=>i.out?`<a class="ask" href="${ask(i.name)}">ناقص؟ ابعتلنا واتساب</a>`:`<button class="add ${CART[i.key]?'in':''}" data-add="${i.id}">${CART[i.key]?'✓ في السلة':'🛒 ضيف للسلة'}</button>`;
 function card(i,n){return `<article class="card" data-tilt style="--i:${Math.min(n,12)}">
  ${pct(i)?`<span class="off" dir="ltr">-${pct(i)}%</span>`:''}
- ${i.img?`<div class="pic" data-zoom="${i.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${i.img}" alt="${esc(i.name)}"></div>`:'<div class="pic noimg">💊</div>'}
+ <div class="pic" data-zoom="${i.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${i.img}" alt="${esc(i.name)}" onerror="this.parentNode.classList.add('noimg');this.replaceWith('${i.group=='vit'?'💊':'🧴'}')"></div>
  <h3>${esc(i.name)}</h3>${price(i)}
- <button class="add ${CART[i.id]?'in':''}" data-add="${i.id}">${CART[i.id]?'✓ في السلة':'🛒 ضيف للسلة'}</button></article>`}
+ ${actBtn(i)}</article>`}
 
 const HOME=()=>`
 <section class="hero" id="hero"><div class="ph"></div><div class="in">
@@ -162,11 +183,12 @@ const HOME=()=>`
  <p>فاتحين 24 ساعة ونوصلك لحد باب بيتك. ابعت طلبك واتساب.</p>
  <div class="btns"><a class="btn wa" href="https://wa.me/${WA}">اطلب على واتساب</a><a class="btn y" href="#offers">شوف العروض</a></div>
 </div></section>
+${again()}
 <div class="sec-h"><h2>أقوى العروض</h2><a href="#offers">الكل ←</a></div>
 <div class="stage" id="stage"><div class="floor"></div><div class="ring" id="ring"></div></div>
 <div class="sec-h"><h2>الأقسام</h2></div>
 <div class="tiles">
- <a class="tile t-offers" data-tilt href="#offers"><i>🔥</i><h3>كل العروض</h3><small>${ITEMS.filter(i=>!i.extra).length} عرض</small></a>
+ <a class="tile t-offers" data-tilt href="#offers"><i>🔥</i><h3>كل العروض</h3><small>${ITEMS.filter(i=>!i.stock).length} عرض</small></a>
  <a class="tile t-baby" data-tilt href="#baby"><i>🍼</i><h3>الأم والطفل</h3><small>ألبان وحفاضات</small></a>
  <a class="tile t-vit" data-tilt href="#vit"><i>💊</i><h3>الفيتامينات</h3><small>ليمتلس وأكتر</small></a>
  <a class="tile t-care" data-tilt href="#care"><i>✨</i><h3>العناية</h3><small>شعر وبشرة وأسنان</small></a>
@@ -175,38 +197,56 @@ const HOME=()=>`
 </div>
 <div class="steps"><div><strong>1</strong>اختار من العروض</div><div><strong>2</strong>ابعت الطلب واتساب</div><div><strong>3</strong>يوصلك لحد باب بيتك</div></div>`;
 
+function again(){const l=(load('v2_last')||[]).filter(([k])=>KEY[k]&&!KEY[k].out);
+ return l.length?`<div class="again"><div><b>اطلب تاني 🔁</b><br>${l.slice(0,3).map(([k])=>esc(KEY[k].name)).join('، ')}${l.length>3?'…':''}</div><button class="add" data-again>ضيفهم</button></div>`:''}
 const VISIT=`<h1 class="title">العنوان والتليفونات</h1><div class="visit">
 📍 جنب البوابة الرئيسية، <b>عمارة لافي</b>، المعمورة الشاطئ، إسكندرية<br>
 🕐 فاتحين 24 ساعة<br>💬 واتساب: <a href="https://wa.me/${WA}">01288827555</a> — <a href="https://wa.me/201011050024">01011050024</a><br>
 ☎️ أرضي: <a href="tel:035650501">03 5650501</a> — <a href="tel:035650502">03 5650502</a></div>`;
 
 function list(key){
- const all=ITEMS.filter(i=>!i.extra&&(key=='offers'||i.group==key));
- const more=key=='vit'?ITEMS.filter(i=>i.extra):[];
- const cats=[...new Set(all.map(i=>i.cat))];
- if(!cats.includes(CHIP))CHIP='';
+ let all=ITEMS.filter(i=>!i.hide&&!i.extra&&(key=='offers'||i.group==key)),more=key=='vit'?ITEMS.filter(i=>i.extra):[];
  const p=PAGES.find(p=>p[0]==key);
- return `<h1 class="title">${p[1]} ${p[2]}</h1>
- ${cats.length>1?`<div class="chips"><button data-chip="" class="${CHIP?'':'on'}">الكل</button>${cats.map(c=>`<button data-chip="${esc(c)}" class="${c==CHIP?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}
- <div class="grid">${all.filter(i=>!CHIP||i.cat==CHIP).map(card).join('')}</div>
+ let chips='';
+ if(key=='vit'){
+  const every=[...all,...more],ns=NEEDS.filter(([,re])=>every.some(i=>re.test(i.name)));
+  chips=`<div class="chips"><button data-need="" class="${NEED?'':'on'}">الكل</button>${ns.map(([n])=>`<button data-need="${n}" class="${n==NEED?'on':''}">${n}</button>`).join('')}</div>`;
+  const re=ns.find(x=>x[0]==NEED);if(re){all=all.filter(i=>re[1].test(i.name));more=more.filter(i=>re[1].test(i.name))}
+ }else{
+  const cats=[...new Set(all.map(i=>i.cat))];if(!cats.includes(CHIP))CHIP='';
+  if(cats.length>1)chips=`<div class="chips"><button data-chip="" class="${CHIP?'':'on'}">الكل</button>${cats.map(c=>`<button data-chip="${esc(c)}" class="${c==CHIP?'on':''}">${esc(c)}</button>`).join('')}</div>`;
+  all=all.filter(i=>!CHIP||i.cat==CHIP);
+ }
+ return `<h1 class="title">${p[1]} ${p[2]}</h1>${chips}
+ <div class="grid">${all.map(card).join('')}</div>
  ${more.length?`<div class="sec-h"><h2>متوفر كمان (${more.length})</h2></div><div class="grid">${more.map(card).join('')}</div>`:''}`}
+
+const BRANDS={'نان':'nan','هيرو':'hero','بيبيلاك':'bebelac','ابتاميل':'aptamil','سيميلاك':'similac','مولفيكس':'molfix','بامبرز':'pampers','ليمتلس':'limitless','ليميتلس':'limitless','سنترم':'centrum','بيرفكتل':'perfectil'};
+const hitW=(w,i)=>BRANDS[w]?new RegExp('\\b'+BRANDS[w]+'\\b','i').test(i.name):stkHit(w,i)||i.hay.includes(w);
+function results(){
+ const ws=fold(Q).replace(/[()+\-_,.]/g,' ').split(/\s+/).filter(Boolean);
+ const hit=ITEMS.filter(i=>ws.every(w=>hitW(w,i)));
+ const off=hit.filter(i=>!i.hide&&!i.stock),rest=hit.filter(i=>i.stock).sort((a,b)=>a.out-b.out).slice(0,40);
+ const askBox=`<div class="askbox"><p>${off.length+rest.length?'مش لاقي اللي بتدوّر عليه؟':'مش لاقيين «'+esc(Q)+'» هنا'}</p><a class="btn wa" href="${ask(Q)}">ابعتلنا واتساب</a></div>`;
+ return (off.length?`<div class="sec-h"><h2>من العروض (${off.length})</h2></div><div class="grid">${off.slice(0,40).map(card).join('')}</div>`:'')
+ +(rest.length?`<div class="sec-h"><h2>أصناف تانية</h2></div><div class="grid">${rest.map(card).join('')}</div>`:'')+askBox}
 
 function draw(){
  cancelAnimationFrame(raf);
  const k=PAGES.some(p=>p[0]==location.hash.slice(1))?location.hash.slice(1):'home';
- app.innerHTML=k=='home'?HOME():k=='visit'?VISIT:list(k);
- nav(k);if(k=='home')ring();
+ app.innerHTML=Q?results():k=='home'?HOME():k=='visit'?VISIT:list(k);
+ nav(k);if(k=='home'&&!Q)ring();
 }
 function nav(k){
  topnav.innerHTML=PAGES.map(p=>`<a href="#${p[0]}" class="${p[0]==k?'on':''}">${p[2]}</a>`).join('');
- const n=Object.keys(CART).length;nTop.textContent=n;
+ const n=count();nTop.textContent=n;
  tabs.innerHTML=['home','offers','baby','vit'].map(id=>{const p=PAGES.find(x=>x[0]==id);return `<a href="#${id}" class="${id==k?'on':''}"><span>${p[1]}</span>${p[2]}</a>`}).join('')
  +`<button data-cart><span>🛒</span>السلة${n?`<em class="badge">${n}</em>`:''}</button>`;
 }
 
 function ring(){
  const el=document.getElementById('ring'),st=document.getElementById('stage');
- const top=[...ITEMS].filter(i=>pct(i)&&i.img).sort((a,b)=>(b.group=='vit')-(a.group=='vit')||pct(b)-pct(a)).slice(0,10);
+ const top=ITEMS.filter(i=>!i.stock&&pct(i)&&i.img).sort((a,b)=>(b.group=='vit')-(a.group=='vit')||pct(b)-pct(a)).slice(0,10);
  const N=top.length,step=360/N,R=Math.round(100/Math.tan(Math.PI/N))+20;
  el.innerHTML=top.map(i=>`<div class="face"><div data-zoom="${i.id}"><img src="${i.img}" alt="${esc(i.name)}" draggable="false"></div><b>${esc(i.name)}</b>${price(i)}</div>`).join('');
  const F=[...el.children];let a=0,v=still?0:.18,x=null,moved=0;
@@ -221,27 +261,44 @@ function ring(){
 }
 
 const vt=fn=>document.startViewTransition&&!still?document.startViewTransition(fn):fn();
-addEventListener('hashchange',()=>{CHIP='';vt(()=>{draw();scrollTo(0,0)})});
+addEventListener('hashchange',()=>{CHIP='';NEED='';Q='';q.value='';vt(()=>{draw();scrollTo(0,0)})});
 
 function zoom(id){const i=ITEMS[id];
  dlg.innerHTML=`<img src="${i.img}" alt=""><h3>${esc(i.name)}</h3><p style="color:var(--mut)">${esc(i.desc)}</p>${price(i)}
- <div class="row"><button class="add" data-add="${i.id}">🛒 ضيف للسلة</button><button class="ghost" data-close>قفل</button></div>`;
+ <div class="row">${actBtn(i)}<button class="ghost" data-close>قفل</button></div>`;
  dlg.showModal()}
-function cart(){const l=Object.keys(CART).map(id=>ITEMS[id]);
- const total=l.reduce((s,i)=>s+(i.after||0),0);
- const msg='السلام عليكم، عايز أطلب:\n'+l.map(i=>`• ${i.name}${i.after?` — ${i.after} ج`:''}`).join('\n')+(total?`\nالإجمالي: ${total} ج`:'');
- dlg.innerHTML=`<h3>طلبك</h3>${l.map(i=>`<div class="line"><span>${esc(i.name)}</span><span>${i.after||''} <button data-del="${i.id}" aria-label="شيل">✕</button></span></div>`).join('')||'<p style="padding:16px 0">السلة فاضية</p>'}
+const AREAS=['المعمورة الشاطئ','المعمورة البلد','المندرة','الإصلاح','أبو قير','المنتزه','منطقة تانية'];
+function message(){const l=Object.keys(CART).filter(k=>KEY[k]),w=load('v2_where')||{};
+ const total=l.reduce((s,k)=>s+(KEY[k].after||0)*CART[k],0);
+ return 'السلام عليكم، عايز أطلب:\n'+l.map(k=>`• ${CART[k]>1?CART[k]+' × ':''}${KEY[k].name}${KEY[k].after?` — ${KEY[k].after*CART[k]} ج`:''}`).join('\n')
+ +(total?`\nالإجمالي: ${total} ج`:'')+(w.area?`\nالمنطقة: ${w.area}`:'')+(w.addr?`\nالعنوان: ${w.addr}`:'')}
+function suggest(){const out=[];
+ for(const k in CART)for(const c of REL[MILK_CODES[k]||k]||[]){const i=KEY[c];if(i&&!i.out&&!CART[c]&&!out.includes(i))out.push(i)}
+ return out.slice(0,3)}
+function cart(){const l=Object.keys(CART).filter(k=>KEY[k]),w=load('v2_where')||{},sg=suggest();
+ const total=l.reduce((s,k)=>s+(KEY[k].after||0)*CART[k],0);
+ dlg.innerHTML=`<h3>طلبك</h3>${l.map(k=>{const i=KEY[k];return `<div class="line"><span>${esc(i.name)}<br><b>${i.after?i.after*CART[k]+' ج':''}</b></span><span class="qty"><button data-inc="${i.id}" aria-label="زوّد">+</button>${CART[k]}<button data-dec="${i.id}" aria-label="قلّل">−</button></span></div>`}).join('')||'<p style="padding:16px 0">السلة فاضية</p>'}
  ${total?`<div class="line"><b>الإجمالي</b><b>${total} ج</b></div>`:''}
- <div class="row">${l.length?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">ابعت واتساب</a>`:''}<button class="ghost" data-close>قفل</button></div>`;
+ ${sg.length?`<p style="margin-top:10px;font-weight:600">بياخدوا معاه 👇</p>${sg.map(i=>`<div class="sug"><span>${esc(i.name)} — ${i.after} ج</span><button data-sug="${i.id}">+ ضيف</button></div>`).join('')}`:''}
+ ${l.length?`<select class="field" id="area" aria-label="المنطقة"><option value="">اختار منطقتك</option>${AREAS.map(a=>`<option ${a==w.area?'selected':''}>${a}</option>`).join('')}</select><input class="field" id="addr" placeholder="العنوان (اختياري)" value="${esc(w.addr||'')}">`:''}
+ <div class="row">${l.length?`<a class="btn wa" data-send href="${waLink(message())}">ابعت واتساب</a>`:''}<button class="ghost" data-close>قفل</button></div>`;
  if(!dlg.open)dlg.showModal()}
+function change(i,d){CART[i.key]=(CART[i.key]||0)+d;if(CART[i.key]<1)delete CART[i.key];save('v2_cart',CART)}
+const page=()=>location.hash.slice(1)||'home';
+dlg.addEventListener('input',e=>{if(e.target.id!='area'&&e.target.id!='addr')return;
+ save('v2_where',{area:area.value,addr:addr.value});const a=dlg.querySelector('[data-send]');if(a)a.href=waLink(message())});
+q.addEventListener('input',()=>{Q=q.value.trim();draw();scrollTo(0,0)});
 
-addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-zoom],[data-chip],[data-cart],[data-close],[data-del],#cartTop');
+addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-zoom],[data-chip],[data-need],[data-cart],[data-close],[data-inc],[data-dec],[data-sug],[data-send],[data-again],#cartTop');
  if(e.target===dlg)return dlg.close();if(!t)return;const d=t.dataset;
- if('add'in d){CART[d.add]=1;t.textContent='✓ في السلة';t.classList.add('in');nav(location.hash.slice(1)||'home')}
+ if('add'in d){const i=ITEMS[d.add];if(!CART[i.key])change(i,1);t.textContent='✓ في السلة';t.classList.add('in');nav(page())}
  else if('zoom'in d)zoom(d.zoom);
  else if('chip'in d){CHIP=d.chip;vt(draw)}
+ else if('need'in d){NEED=d.need;vt(draw)}
  else if('close'in d)dlg.close();
- else if('del'in d){delete CART[d.del];cart();draw()}
+ else if('inc'in d||'dec'in d||'sug'in d){change(ITEMS[d.inc??d.dec??d.sug],'dec'in d?-1:1);cart();draw()}
+ else if('send'in d)save('v2_last',Object.entries(CART));
+ else if('again'in d){for(const[k,n]of load('v2_last')||[])if(KEY[k]&&!KEY[k].out)CART[k]=n;save('v2_cart',CART);draw();cart()}
  else cart()});
 
 // ميل بعمق مع الماوس أو الصباع
@@ -268,17 +325,20 @@ function imgUrl(v){if(!v)return'';const m=v.match(/drive\.google\.com\/(?:file\/
  return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`:/^https?:/.test(v)?v:'../img/'+v}
 const now=Date.now();
 /* نفس مصادر الموقع الحالي: شيت العروض + products.csv + عروض لوحة التحكم + المكملات المتاحة في المخزون */
-Promise.all([get(SHEET+'&t='+now),get('../products.csv?'+now),get('../offers.csv?'+now),get('../stock.json?'+now),get('../nutrition/supplements.json?'+now)])
-.then(([sheet,own,adm,stk,sup])=>{
+Promise.all([get(SHEET+'&t='+now),get('../products.csv?'+now),get('../offers.csv?'+now),get('../stock.json?'+now),get('../nutrition/supplements.json?'+now),get('../related.json?'+now)])
+.then(([sheet,own,adm,stk,sup,rel])=>{
+ try{REL=JSON.parse(rel)}catch(e){}
  const offers=[sheet,own,adm].flatMap(t=>t?csv(t):[]).filter(r=>r['النوع']!='منتج'&&r['الاسم']&&r['ظاهر']!='لا'&&!expired(r['ينتهي']||''))
  .map(r=>({name:r['الاسم'],desc:r['الوصف']||'',before:+r['السعر قبل']||0,after:+r['السعر بعد']||0,cat:CATS[r['الفئة'].toUpperCase()]||r['الفئة'],promo:r['العرض']||'',group:groupOf(r),img:imgUrl(r['الصورة']),code:r['الكود']}));
  if(!offers.length)throw 0;
- let more=[];
- try{const ok=new Set(JSON.parse(sup)),have=new Set(offers.map(i=>i.code));
-  more=JSON.parse(stk).items.filter(x=>ok.has(String(x[0]))&&x[3]>0&&x[2]>0&&!have.has(String(x[0])))
-  .map(x=>({name:x[1],desc:'',before:0,after:x[2],cat:'متوفر كمان',promo:'',group:'vit',img:'',code:String(x[0]),extra:true}))
-  .sort((a,b)=>a.name.localeCompare(b.name))}catch(e){}
- ITEMS=[...offers.sort((a,b)=>rank(a)-rank(b)),...more].map((i,id)=>({...i,id}));
+ let ok=new Set();try{ok=new Set(JSON.parse(sup))}catch(e){}
+ let stock=[];try{stock=JSON.parse(stk).items}catch(e){}
+ const have=new Set(offers.map(i=>MILK_CODES[i.code]||i.code));
+ const others=stock.filter(x=>!have.has(String(x[0]))&&x[2]>0).map(x=>{const code=String(x[0]),low=x[4]!=null&&+x[4]<+x[2],extra=ok.has(code)&&x[3]>0;
+  return {name:String(x[1]),desc:'',before:low?+x[2]:0,after:low?+x[4]:+x[2],cat:'متوفر كمان',promo:'',group:ok.has(code)?'vit':'care',img:`../img/p/${code}.webp`,code,stock:true,hide:!extra,extra,out:!x[3]}})
+  .sort((a,b)=>a.name.localeCompare(b.name));
+ ITEMS=[...offers.sort((a,b)=>rank(a)-rank(b)),...others].map((i,id)=>({...i,id,key:i.code||i.name,hay:fold([i.name,i.desc,i.cat].join(' '))}));
+ KEY={};for(const i of ITEMS)if(!KEY[i.key])KEY[i.key]=i;
  draw()}).catch(()=>app.innerHTML='<p style="padding:40px 0">العروض مش بتحمّل — جرّب تاني.</p>');
 </script>
 </body>
