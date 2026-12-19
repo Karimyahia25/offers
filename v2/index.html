@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>نموذج التصميم الجديد — صيدلية د. أنس نحيلة</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2b4e;--teal:#0f9d9a;--teal-lt:#e3f6f5;--red:#d42f25;--yel:#ffc928;--bg:#f4f8fb;--ink:#14253a;--mut:#5d6b7d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:"IBM Plex Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(78px + env(safe-area-inset-bottom));overflow-x:hidden}
+h1,h2,h3{font-family:Alexandria,sans-serif;line-height:1.35}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;min-width:0;overflow-x:clip;padding:0 14px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(13,43,78,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header img{height:42px}
+header nav{display:none;gap:4px}
+header nav a{padding:9px 14px;border-radius:30px;font-weight:600}
+header nav a.on{background:var(--navy);color:#fff}
+
+/* أول شاشة: طبقات بعمق */
+.hero{position:relative;margin-top:12px;border-radius:28px;overflow:hidden;perspective:900px;min-height:440px;display:flex;align-items:flex-end;background:var(--navy);color:#fff}
+.hero .ph{position:absolute;inset:-24px;background:url(../img/storefront-800.jpg) center/cover;transform:translate3d(var(--px,0),var(--py,0),0) scale(1.06);transition:transform .25s ease-out}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,43,78,.05) 20%,rgba(13,43,78,.94) 78%)}
+.hero .in{position:relative;z-index:2;padding:22px;width:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.hero h1{font-size:clamp(30px,8vw,52px);transform:translateZ(45px)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{margin:8px 0 16px;max-width:460px;line-height:1.8;transform:translateZ(25px)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;transform:translateZ(60px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:30px;font-weight:600}
+.btn.wa{background:#1fae54;color:#fff;box-shadow:0 8px 22px rgba(31,174,84,.45)}
+.btn.y{background:var(--yel);color:var(--navy)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:30px 0 12px}
+.sec-h h2{font-size:22px}
+.sec-h a{color:var(--teal);font-weight:600;padding:10px}
+
+/* أسطوانة 3D */
+.stage{position:relative;overflow:hidden;height:330px;perspective:1100px;touch-action:pan-y;user-select:none}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;top:10px;left:50%;width:180px;height:262px;margin-left:-90px;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(13,43,78,.18);padding:10px;text-align:center;backface-visibility:hidden;transition:opacity .3s}
+.face img{width:100%;height:150px;object-fit:contain}
+.face b{display:block;font-size:12px;height:36px;overflow:hidden;margin:6px 0}
+.floor{position:absolute;bottom:0;left:50%;width:320px;height:42px;margin-left:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,157,154,.35),transparent)}
+.price{font-family:Alexandria;font-weight:800;color:var(--red);font-size:19px}
+.price s{color:var(--mut);font-size:13px;font-weight:600;margin-inline-start:6px}
+
+/* مربعات الأقسام */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;perspective:900px}
+.tile{position:relative;overflow:hidden;min-height:128px;border-radius:24px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 12px 26px rgba(13,43,78,.2);transform-style:preserve-3d;transition:transform .2s}
+.tile i{position:absolute;top:8px;left:10px;font-size:52px;font-style:normal;transform:translateZ(40px);filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
+.tile h3{font-size:17px}.tile small{opacity:.9}
+.t-offers{background:linear-gradient(135deg,#e8453a,#a81f18)}
+.t-baby{background:linear-gradient(135deg,#17b3ae,#0b7573)}
+.t-vit{background:linear-gradient(135deg,#f5a623,#d9760b)}
+.t-care{background:linear-gradient(135deg,#d9548f,#a32a66)}
+.t-perf{background:linear-gradient(135deg,#7a5cc9,#4a3392)}
+.t-visit{background:linear-gradient(135deg,#27507f,#0d2b4e)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px}
+.steps div{background:#fff;border-radius:18px;padding:12px 8px;text-align:center;font-size:13px}
+.steps strong{display:block;font:800 26px Alexandria;color:var(--red)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chips button{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:30px;background:#fff;box-shadow:0 2px 8px rgba(13,43,78,.08);font-weight:600}
+.chips button.on{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;perspective:1000px}
+.card{background:#fff;border-radius:22px;padding:10px;box-shadow:0 8px 22px rgba(13,43,78,.1);display:flex;flex-direction:column;position:relative;transform-style:preserve-3d;transition:transform .18s,box-shadow .18s;opacity:0;animation:up .5s forwards;animation-delay:calc(var(--i)*45ms)}
+.card .pic{aspect-ratio:1;border-radius:16px;background:var(--teal-lt);overflow:hidden;cursor:zoom-in}
+.card .pic img{width:100%;height:100%;object-fit:contain}
+.card h3{font:600 13px/1.5 "IBM Plex Sans Arabic";margin:8px 0 4px;flex:1}
+.card:active{box-shadow:0 18px 36px rgba(13,43,78,.22)}
+.off{position:absolute;top:4px;right:4px;background:var(--yel);color:var(--navy);font:800 13px Alexandria;padding:4px 10px;border-radius:20px;rotate:6deg;transform:translateZ(35px);z-index:2}
+.add{margin-top:8px;min-height:44px;border-radius:30px;background:var(--red);color:#fff;font-weight:600}
+.add.in{background:var(--teal)}
+@keyframes up{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+.title{margin:18px 0 6px;font-size:26px}
+
+.visit{background:#fff;border-radius:22px;padding:18px;margin-top:12px;line-height:2.1}
+
+.tabbar{position:fixed;bottom:0;inset-inline:0;z-index:25;background:#fff;display:flex;justify-content:space-around;box-shadow:0 -4px 20px rgba(13,43,78,.12);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a,.tabbar button{flex:1;text-align:center;padding:8px 0;font-size:11px;font-weight:600;color:var(--mut);min-height:64px;position:relative}
+.tabbar span{display:block;font-size:22px;transition:transform .25s}
+.tabbar .on{color:var(--red)}.tabbar .on span{transform:translateY(-4px) scale(1.2)}
+.badge{position:absolute;top:4px;left:50%;margin-left:-22px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;line-height:19px}
+
+dialog{border:0;border-radius:26px;padding:16px;width:min(92vw,420px);margin:auto;max-height:86vh}
+dialog::backdrop{background:rgba(13,43,78,.6)}
+dialog img{width:100%;max-height:52vh;object-fit:contain}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6edf3;font-size:14px}
+.row{display:flex;gap:8px;margin-top:12px}.row>*{flex:1}
+.ghost{background:var(--bg);border-radius:30px;min-height:48px;font-weight:600}
+
+::view-transition-old(root){animation:out .25s ease both}
+::view-transition-new(root){animation:in .35s ease both}
+@keyframes out{to{opacity:0;transform:scale(.96)}}
+@keyframes in{from{opacity:0;transform:translateX(-40px)}}
+
+@media(min-width:760px){
+ body{padding-bottom:30px}.tabbar{display:none}header nav{display:flex}
+ .grid{grid-template-columns:repeat(4,1fr)}.tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}.card{opacity:1}}
+.card .price{line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#home"><img src="../img/logo-full.png" alt="صيدلية د. أنس نحيلة"></a><nav id="topnav"></nav><button id="cartTop" aria-label="السلة">🛒 <b id="nTop">0</b></button></div></header>
+<main class="wrap" id="app"></main>
+<div class="tabbar" id="tabs"></div>
+<dialog id="dlg"></dialog>
+<script>
+const WA='201288827555';
+const PAGES=[
+ ['home','🏠','الرئيسية'],
+ ['offers','🔥','العروض'],
+ ['baby','🍼','الأم والطفل'],
+ ['vit','💊','الفيتامينات'],
+ ['care','✨','العناية'],
+ ['perf','🌸','العطور'],
+ ['visit','📍','العنوان']];
+const app=document.getElementById('app'),dlg=document.getElementById('dlg');
+let ITEMS=[],CART={},CHIP='',raf=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function csv(t){const R=[[]];let c='',q=false;
+ for(let i=0;i<t.length;i++){const h=t[i];
+  if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}
+  else if(h=='"')q=true;else if(h==','){R.at(-1).push(c);c=''}
+  else if(h=='\n'){R.at(-1).push(c);c='';R.push([])}else if(h!='\r')c+=h}
+ R.at(-1).push(c);const [k,...v]=R;
+ return v.filter(r=>r.length>1).map(r=>Object.fromEntries(k.map((n,i)=>[n.replace('\ufeff','').trim(),(r[i]||'').trim()])))}
+
+const CATS={'VITAMINES':'فيتامينات','Perfumes & Body Splashes':'عطور ومزيلات عرق','مزيلات عرق وبخاخات':'عطور ومزيلات عرق','SKIN CARE':'عناية بالبشرة والجسم','HAIR CARE':'عناية بالشعر','SKIN & HAIR':'عناية بالبشرة والجسم'};
+const rank=i=>{const r=[/LIMITLESS (WO)?MAN MAX 100|MILGA|BIOVITA|OMEGA RX|ENERA|CHICKS/i,/LIMITLESS|PERFECTIL/i].findIndex(x=>x.test(i.name));return r>=0?r:i.cat=='ألبان الأطفال'?2:3};
+const groupOf=i=>{const s=i['الفئة'],n=i['الاسم'];
+ if(/VITAMIN/i.test(s))return'vit';
+ if(/عطور|Perfume|مزيلات/i.test(s))return'perf';
+ if(/ألبان|طفل|حفاض/.test(s)||/MOLFIX|PAMPERS/i.test(n))return'baby';
+ return'care'};
+
+const price=i=>i.after?`<div class="price">${i.after} ج${i.before>i.after?`<s>${i.before}</s>`:''}</div>`:`<div class="price" style="font-size:13px">${esc(i.promo)}</div>`;
+const pct=i=>i.before>i.after&&i.after?Math.round((1-i.after/i.before)*100):0;
+
+function card(i,n){return `<article class="card" data-tilt style="--i:${Math.min(n,12)}">
+ ${pct(i)?`<span class="off" dir="ltr">-${pct(i)}%</span>`:''}
+ <div class="pic" data-zoom="${i.id}"><img loading="lazy" src="${i.img}" alt="${esc(i.name)}"></div>
+ <h3>${esc(i.name)}</h3>${price(i)}
+ <button class="add ${CART[i.id]?'in':''}" data-add="${i.id}">${CART[i.id]?'✓ في السلة':'ضيف للسلة'}</button></article>`}
+
+const HOME=()=>`
+<section class="hero" id="hero"><div class="ph"></div><div class="in">
+ <h1>صيدليتك اللي <em>عارفاك</em></h1>
+ <p>فاتحين 24 ساعة ونوصلك لحد باب بيتك. ابعت طلبك واتساب.</p>
+ <div class="btns"><a class="btn wa" href="https://wa.me/${WA}">اطلب على واتساب</a><a class="btn y" href="#offers">شوف العروض</a></div>
+</div></section>
+<div class="sec-h"><h2>أقوى العروض</h2><a href="#offers">الكل ←</a></div>
+<div class="stage" id="stage"><div class="floor"></div><div class="ring" id="ring"></div></div>
+<div class="sec-h"><h2>الأقسام</h2></div>
+<div class="tiles">
+ <a class="tile t-offers" data-tilt href="#offers"><i>🔥</i><h3>كل العروض</h3><small>${ITEMS.length} صنف</small></a>
+ <a class="tile t-baby" data-tilt href="#baby"><i>🍼</i><h3>الأم والطفل</h3><small>ألبان وحفاضات</small></a>
+ <a class="tile t-vit" data-tilt href="#vit"><i>💊</i><h3>الفيتامينات</h3><small>ليمتلس وأكتر</small></a>
+ <a class="tile t-care" data-tilt href="#care"><i>✨</i><h3>العناية</h3><small>شعر وبشرة وأسنان</small></a>
+ <a class="tile t-perf" data-tilt href="#perf"><i>🌸</i><h3>العطور</h3><small>برفانات ومزيلات</small></a>
+ <a class="tile t-visit" data-tilt href="#visit"><i>📍</i><h3>العنوان</h3><small>المعمورة الشاطئ</small></a>
+</div>
+<div class="steps"><div><strong>1</strong>اختار من العروض</div><div><strong>2</strong>ابعت الطلب واتساب</div><div><strong>3</strong>يوصلك لحد باب بيتك</div></div>`;
+
+const VISIT=`<h1 class="title">العنوان والتليفونات</h1><div class="visit">
+📍 جنب البوابة الرئيسية، <b>عمارة لافي</b>، المعمورة الشاطئ، إسكندرية<br>
+🕐 فاتحين 24 ساعة<br>💬 واتساب: <a href="https://wa.me/${WA}">01288827555</a> — <a href="https://wa.me/201011050024">01011050024</a><br>
+☎️ أرضي: <a href="tel:035650501">03 5650501</a> — <a href="tel:035650502">03 5650502</a></div>`;
+
+function list(key){
+ const all=ITEMS.filter(i=>key=='offers'||i.group==key);
+ const cats=[...new Set(all.map(i=>i.cat))];
+ if(!cats.includes(CHIP))CHIP='';
+ const p=PAGES.find(p=>p[0]==key);
+ return `<h1 class="title">${p[1]} ${p[2]}</h1>
+ ${cats.length>1?`<div class="chips"><button data-chip="" class="${CHIP?'':'on'}">الكل</button>${cats.map(c=>`<button data-chip="${esc(c)}" class="${c==CHIP?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}
+ <div class="grid">${all.filter(i=>!CHIP||i.cat==CHIP).map(card).join('')}</div>`}
+
+function draw(){
+ cancelAnimationFrame(raf);
+ const k=PAGES.some(p=>p[0]==location.hash.slice(1))?location.hash.slice(1):'home';
+ app.innerHTML=k=='home'?HOME():k=='visit'?VISIT:list(k);
+ nav(k);if(k=='home')ring();
+}
+function nav(k){
+ topnav.innerHTML=PAGES.map(p=>`<a href="#${p[0]}" class="${p[0]==k?'on':''}">${p[2]}</a>`).join('');
+ const n=Object.keys(CART).length;nTop.textContent=n;
+ tabs.innerHTML=['home','offers','baby','vit'].map(id=>{const p=PAGES.find(x=>x[0]==id);return `<a href="#${id}" class="${id==k?'on':''}"><span>${p[1]}</span>${p[2]}</a>`}).join('')
+ +`<button data-cart><span>🛒</span>السلة${n?`<em class="badge">${n}</em>`:''}</button>`;
+}
+
+function ring(){
+ const el=document.getElementById('ring'),st=document.getElementById('stage');
+ const top=[...ITEMS].filter(i=>pct(i)).sort((a,b)=>(b.group=='vit')-(a.group=='vit')||pct(b)-pct(a)).slice(0,10);
+ const N=top.length,step=360/N,R=Math.round(100/Math.tan(Math.PI/N))+20;
+ el.innerHTML=top.map(i=>`<div class="face"><div data-zoom="${i.id}"><img src="${i.img}" alt="${esc(i.name)}" draggable="false"></div><b>${esc(i.name)}</b>${price(i)}</div>`).join('');
+ const F=[...el.children];let a=0,v=still?0:.18,x=null,moved=0;
+ const paint=()=>{el.style.transform=`translateZ(${-R}px) rotateY(${a}deg)`;
+  F.forEach((f,n)=>{const c=Math.cos((n*step+a)*Math.PI/180);f.style.transform=`rotateY(${n*step}deg) translateZ(${R}px)`;f.style.opacity=.25+.75*Math.max(0,c)})};
+ const loop=()=>{if(x===null){a+=v;v+=((still?0:.18)-v)*.04}paint();raf=requestAnimationFrame(loop)};
+ st.onpointerdown=e=>{x=e.clientX;moved=0};
+ st.onpointermove=e=>{if(x===null)return;const d=e.clientX-x;x=e.clientX;moved+=Math.abs(d);a+=d*.35;v=d*.35};
+ st.onpointerup=st.onpointerleave=st.onpointercancel=()=>x=null;
+ st.addEventListener('click',e=>{if(moved>8)e.stopPropagation()},true);
+ loop();
+}
+
+const vt=fn=>document.startViewTransition&&!still?document.startViewTransition(fn):fn();
+addEventListener('hashchange',()=>{CHIP='';vt(()=>{draw();scrollTo(0,0)})});
+
+function zoom(id){const i=ITEMS[id];
+ dlg.innerHTML=`<img src="${i.img}" alt=""><h3>${esc(i.name)}</h3><p style="color:var(--mut)">${esc(i.desc)}</p>${price(i)}
+ <div class="row"><button class="add" data-add="${i.id}">ضيف للسلة</button><button class="ghost" data-close>قفل</button></div>`;
+ dlg.showModal()}
+function cart(){const l=Object.keys(CART).map(id=>ITEMS[id]);
+ const total=l.reduce((s,i)=>s+(i.after||0),0);
+ const msg='السلام عليكم، عايز أطلب:\n'+l.map(i=>`• ${i.name}${i.after?` — ${i.after} ج`:''}`).join('\n')+(total?`\nالإجمالي: ${total} ج`:'');
+ dlg.innerHTML=`<h3>طلبك</h3>${l.map(i=>`<div class="line"><span>${esc(i.name)}</span><span>${i.after||''} <button data-del="${i.id}" aria-label="شيل">✕</button></span></div>`).join('')||'<p style="padding:16px 0">السلة فاضية</p>'}
+ ${total?`<div class="line"><b>الإجمالي</b><b>${total} ج</b></div>`:''}
+ <div class="row">${l.length?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">ابعت واتساب</a>`:''}<button class="ghost" data-close>قفل</button></div>`;
+ if(!dlg.open)dlg.showModal()}
+
+addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-zoom],[data-chip],[data-cart],[data-close],[data-del],#cartTop');
+ if(e.target===dlg)return dlg.close();if(!t)return;const d=t.dataset;
+ if('add'in d){CART[d.add]=1;t.textContent='✓ في السلة';t.classList.add('in');nav(location.hash.slice(1)||'home')}
+ else if('zoom'in d)zoom(d.zoom);
+ else if('chip'in d){CHIP=d.chip;vt(draw)}
+ else if('close'in d)dlg.close();
+ else if('del'in d){delete CART[d.del];cart();draw()}
+ else cart()});
+
+// ميل بعمق مع الماوس أو الصباع
+let lit=null;
+const flat=()=>{if(lit){lit.style.transform='';lit=null}};
+addEventListener('pointermove',e=>{if(still)return;
+ const h=e.target.closest('#hero');
+ if(h){const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  h.style.setProperty('--ry',x*9+'deg');h.style.setProperty('--rx',-y*7+'deg');h.style.setProperty('--px',-x*20+'px');h.style.setProperty('--py',-y*20+'px')}
+ const c=e.target.closest('[data-tilt]');if(c!==lit)flat();
+ if(c){lit=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.02)`}});
+addEventListener('pointerup',e=>{if(e.pointerType!='mouse')flat()});
+addEventListener('pointercancel',flat);
+addEventListener('scroll',()=>{const h=document.getElementById('hero');if(h&&!still)h.style.setProperty('--py',scrollY*.22+'px')},{passive:true});
+
+fetch('../products.csv?'+Date.now()).then(r=>r.text()).then(t=>{
+ const today=new Date().toISOString().slice(0,10);
+ ITEMS=csv(t).filter(r=>r['النوع']=='عرض'&&r['ظاهر']!='لا'&&!(/^\d{4}-\d\d-\d\d$/.test(r['ينتهي'])&&r['ينتهي']<today))
+ .map((r,id)=>({id,name:r['الاسم'],desc:r['الوصف'],before:+r['السعر قبل']||0,after:+r['السعر بعد']||0,cat:CATS[r['الفئة']]||r['الفئة'],promo:r['العرض'],group:groupOf(r),
+  img:/^https?:/.test(r['الصورة'])?r['الصورة']:'../img/'+r['الصورة']}))
+ .sort((a,b)=>rank(a)-rank(b)).map((i,id)=>({...i,id}));
+ draw()}).catch(()=>app.innerHTML='<p style="padding:40px 0">العروض مش بتحمّل — جرّب تاني.</p>');
+</script>
+</body>
+</html>
