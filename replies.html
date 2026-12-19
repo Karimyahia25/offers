@@ -86,31 +86,21 @@ const L = slug => SITE + "o/" + slug + "/?src=fb_comment";
 const M = SITE + "milk/?src=fb_comment&o=milk5&v=2";   // صفحة الألبان (27/11: كل الألبان خصم 5%)
 /* cls: pub = الرد العلني · old = ردود محفوظة قديمة */
 const REPLIES = [
-  { g: 14, name: "يو ريتشي + هيبتا", price: "خصم 15%", text:
-`أهلاً بحضرتك 🌿
-عرض U-Richi و Hepta Panthenol — خصم 15%:
-غسول الوش 140 بدل 165
-سبراي كارباميد 136 بدل 160
-كريم بانثينول 64 بدل 75
-جل بانثينول أدفانس 94 بدل 110
-ماسك هيبتا للشعر 293 بدل 345
-شوف العرض من هنا: ${SITE}?item=DEC-URICHI&src=fb_comment
-أو رد هنا وقولنا تحب أنهي.` },
-  { g: 14, name: "إينيرا شوتس", price: "335", text:
+  { g: 14, row: "sup", name: "إينيرا شوتس", price: "335", text:
 `أهلاً بحضرتك 🌿
 Enera Shots Collagen
 ✅ بـ 335 جنيه بعد الخصم
 (قبل الخصم: 390)
 شوف العرض من هنا: ${SITE}?item=54688&src=fb_comment
 أو كلمنا واتساب على 01288827555.` },
-  { g: 14, name: "بيوفيتا جامي", price: "240", text:
+  { g: 14, row: "sup", name: "بيوفيتا جامي", price: "240", text:
 `أهلاً بحضرتك 🌿
 Infinity Biovita Gummies — عبوة 60 + عبوة 30 مع بعض
 ✅ بـ 240 جنيه بعد الخصم
 (قبل الخصم: 300)
 شوف العرض من هنا: ${SITE}?item=DEC-BIOVITA&src=fb_comment
 أو كلمنا واتساب على 01288827555.` },
-  { g: 14, name: "أوميجا آر إكس جامي", price: "240", text:
+  { g: 14, row: "sup", name: "أوميجا آر إكس جامي", price: "240", text:
 `أهلاً بحضرتك 🌿
 Infinity Omega RX Plus Gummies — عبوة 60 + عبوة 30 هدية
 للذاكرة وصحة القلب
@@ -118,7 +108,7 @@ Infinity Omega RX Plus Gummies — عبوة 60 + عبوة 30 هدية
 (قبل الخصم: 300)
 شوف العرض من هنا: ${SITE}?item=54040&src=fb_comment
 أو كلمنا واتساب على 01288827555.` },
-  { g: 14, name: "كابيكسي", price: "خصم 30%", text:
+  { g: 14, row: "misc", name: "كابيكسي", price: "خصم 30%", text:
 `أهلاً بحضرتك 🌿
 عرض Capixy — خصم 30%:
 أمبولات التساقط 697 بدل 995
@@ -126,28 +116,28 @@ Infinity Omega RX Plus Gummies — عبوة 60 + عبوة 30 هدية
 سيروم الرموش 385 بدل 550
 شوف العرض من هنا: ${SITE}?item=DEC-CAPIXY&src=fb_comment
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 14, name: "ليمتلس وومان 100", price: "670", text:
+  { g: 13, row: "lim", name: "ليمتلس وومان 100", price: "670", text:
 `أهلاً بحضرتك 🌿
 Limitless Woman Max — عبوة 100 قرص
 ✅ بـ 670 جنيه بعد الخصم
 (قبل الخصم: 730)
 شوف العرض من هنا: ${SITE}?item=51723&src=fb_comment
 أو كلمنا واتساب على 01288827555.` },
-  { g: 14, name: "ليمتلس مان 100", price: "670", text:
+  { g: 13, row: "lim", name: "ليمتلس مان 100", price: "670", text:
 `أهلاً بحضرتك 🌿
 Limitless Man Max — عبوة 100 قرص
 ✅ بـ 670 جنيه بعد الخصم
 (قبل الخصم: 730)
 شوف العرض من هنا: ${SITE}?item=52031&src=fb_comment
 أو كلمنا واتساب على 01288827555.` },
-  { g: 14, name: "ليمتلس ميلجا ماكس", price: "255", text:
+  { g: 13, row: "lim", name: "ليمتلس ميلجا ماكس", price: "255", text:
 `أهلاً بحضرتك 🌿
 Limitless Milga Max
 ✅ بـ 255 جنيه بعد الخصم
 (قبل الخصم: 295)
 شوف العرض من هنا: ${SITE}?item=50651&src=fb_comment
 أو كلمنا واتساب على 01288827555.` },
-  { g: 14, name: "تشكس للأطفال", price: "خصم 30 ج", text:
+  { g: 14, row: "sup", name: "تشكس للأطفال", price: "خصم 30 ج", text:
 `أهلاً بحضرتك 🌿
 عرض Chicks للأطفال — خصم 30 جنيه على كل عبوة:
 جرو 260 بدل 290
@@ -155,13 +145,13 @@ Limitless Milga Max
 أوميجا 390 بدل 420
 شوف العرض من هنا: ${SITE}?item=DEC-CHICKS&src=fb_comment
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 14, name: "فاكيشن سيرومات", price: "280", text:
+  { g: 14, row: "misc", name: "فاكيشن سيرومات", price: "280", text:
 `أهلاً بحضرتك 🌿
 سيرومات Vacation Pro Series — خصم 30%
 كل سيروم بـ 280 جنيه بدل 400
 شوف العرض من هنا: ${SITE}?item=DEC-VACATION&src=fb_comment
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 5, name: "مولفيكس", price: "من 350", text:
+  { g: 5, row: "misc", name: "مولفيكس", price: "من 350", text:
 `أهلاً بحضرتك 🌿
 عروض مولفيكس الجديدة 👇
 عادي:
@@ -170,75 +160,75 @@ Limitless Milga Max
 بانتس (شورت):
 مقاس 3 و 4 (76 قطعة) و 5 (66 قطعة) و 6 (60 قطعة): 460 جنيه
 ابعتيلنا مقاس طفلك ونجهزهولك ونوصله لحد باب بيتك.` },
-  { g: 5, name: "إيفرزين + روزز", price: "240", text:
+  { g: 5, row: "misc", name: "إيفرزين + روزز", price: "240", text:
 `أهلاً بحضرتك 🌿
 عرض التوفير: 2 علبة لوسيون إيفرزين لحشرات الشعر + 1 شاور جيل Roses
 الكل بـ 240 جنيه بس، الكمية محدودة.
 ردي هنا ونجهزهولك ونوصله لحد باب بيتك.` },
-  { g: 5, name: "Perfectil", price: "290", text:
+  { g: 5, row: "lim", name: "Perfectil", price: "290", text:
 `أهلاً بحضرتك 🌿
 Perfectil Original
 ✅ بـ 290 جنيه بعد الخصم
 (قبل الخصم: 350)
 شوف العرض من هنا: ${L("limitless")}
 أو كلمنا واتساب على 01288827555.` },
-  { g: 5, name: "ليمتلس مان", price: "215", text:
+  { g: 13, row: "lim", name: "ليمتلس مان", price: "215", text:
 `أهلاً بحضرتك 🌿
 Limitless Man Max
 ✅ بـ 215 جنيه بعد الخصم
 (قبل الخصم: 265)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 5, name: "ليمتلس وومان", price: "215", text:
+  { g: 13, row: "lim", name: "ليمتلس وومان", price: "215", text:
 `أهلاً بحضرتك 🌿
 Limitless Woman Max
 ✅ بـ 215 جنيه بعد الخصم
 (قبل الخصم: 265)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 5, name: "ليمتلس أوميجا", price: "215", text:
+  { g: 13, row: "lim", name: "ليمتلس أوميجا", price: "215", text:
 `أهلاً بحضرتك 🌿
 Limitless Omega-3 2000mg
 ✅ بـ 215 جنيه بعد الخصم
 (قبل الخصم: 250)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 13, name: "ليمتلس باور", price: "250", text:
+  { g: 13, row: "lim", name: "ليمتلس باور", price: "250", text:
 `أهلاً بحضرتك 🌿
 Limitless Power Max
 ✅ بـ 250 جنيه بعد الخصم
 (قبل الخصم: 310)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 13, name: "ليمتلس ماغنسيوم", price: "190", text:
+  { g: 13, row: "lim", name: "ليمتلس ماغنسيوم", price: "190", text:
 `أهلاً بحضرتك 🌿
 Limitless Magnesium 150mg
 ✅ بـ 190 جنيه بعد الخصم
 (قبل الخصم: 230)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 13, name: "ليمتلس جلو هير", price: "190", text:
+  { g: 13, row: "lim", name: "ليمتلس جلو هير", price: "190", text:
 `أهلاً بحضرتك 🌿
 Limitless Glow Hair
 ✅ بـ 190 جنيه بعد الخصم
 (قبل الخصم: 225)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 13, name: "ليمتلس أوسوفورتين", price: "110", text:
+  { g: 13, row: "lim", name: "ليمتلس أوسوفورتين", price: "110", text:
 `أهلاً بحضرتك 🌿
 Limitless Ossofortin D3 5000IU
 ✅ بـ 110 جنيه بعد الخصم
 (قبل الخصم: 130)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 13, name: "ليمتلس كيدز جامي", price: "250", text:
+  { g: 13, row: "lim", name: "ليمتلس كيدز جامي", price: "250", text:
 `أهلاً بحضرتك 🌿
 Limitless Kids Multigummies
 ✅ بـ 250 جنيه بعد الخصم
 (قبل الخصم: 325)
 شوف العرض من هنا: ${L("limitless")}
 أو رد هنا وقولنا تحب أنهي.` },
-  { g: 13, name: "ليمتلس وومان جامي", price: "275", text:
+  { g: 13, row: "lim", name: "ليمتلس وومان جامي", price: "275", text:
 `أهلاً بحضرتك 🌿
 Limitless Woman Multigummies
 ✅ بـ 275 جنيه بعد الخصم
@@ -423,9 +413,15 @@ const tile = (r, i) => `
 /* الصف مستقل عن اللون: نستوجين+لاكتو+أبتاميل+ناتاليا في صف، وبيديا شور+إنشور مع Limitless/مولفيكس/إيفرزين */
 const ROW = {2:3, 7:4, 8:4, 9:4, 10:4};   /* بيبيلاك جنب S26 · نستوجين/لاكتو/أبتاميل/ناتاليا جنب نان */
 const ORD = [1, 3, 2, 4, 7, 8, 9, 10];   /* ترتيب الكروت جوه الصف */
-const rowOf = r => ROW[r.g] || r.g;
-$("#grid").innerHTML = [...new Set(REPLIES.map(rowOf))].map(g =>
-  `<div class="grid grow">${REPLIES.map((r, i) => [r, i]).filter(([r]) => rowOf(r) === g).sort((a, b) => ORD.indexOf(a[0].g) - ORD.indexOf(b[0].g)).map(([r, i]) => tile(r, i)).join("")}</div>`).join("");
+const rowOf = r => r.row || ROW[r.g] || r.g;
+/* (19/12 طلبه) فوق: ليمتلس كله + Perfectil في صفين، تحتهم بيوفيتا/أوميجا آر إكس/تشكس/إينيرا، وبعدين مولفيكس/إيفرزين/كابيكسي/فاكيشن، وبعدين الألبان */
+const TOP = ["lim", "sup", "misc"];
+const rows = [...new Set(REPLIES.map(rowOf))].sort((a, b) => (TOP.includes(a) ? TOP.indexOf(a) : 99) - (TOP.includes(b) ? TOP.indexOf(b) : 99));
+/* ترتيب جوه الصف: الألبان بـ ORD، والباقي بالترتيب المطلوب */
+const SUP = ["بيوفيتا جامي", "أوميجا آر إكس جامي", "تشكس للأطفال", "إينيرا شوتس"];
+const inRow = (a, b) => a.row === "sup" ? SUP.indexOf(a.name) - SUP.indexOf(b.name) : a.row === "lim" ? (a.name === "Perfectil") - (b.name === "Perfectil") : ORD.indexOf(a.g) - ORD.indexOf(b.g);
+$("#grid").innerHTML = rows.map(g =>
+  `<div class="grid grow">${REPLIES.map((r, i) => [r, i]).filter(([r]) => rowOf(r) === g).sort((a, b) => inRow(a[0], b[0])).map(([r, i]) => tile(r, i)).join("")}</div>`).join("");
 
 async function copy(i, btn){
   const text = REPLIES[i].text;
