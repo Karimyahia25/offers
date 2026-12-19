@@ -76,8 +76,9 @@ header nav a.on{background:var(--navy);color:#fff}
 .card h3{font:600 13px/1.5 "IBM Plex Sans Arabic";margin:8px 0 4px;flex:1}
 .card:active{box-shadow:0 18px 36px rgba(13,43,78,.22)}
 .off{position:absolute;top:4px;right:4px;background:var(--yel);color:var(--navy);font:800 13px Alexandria;padding:4px 10px;border-radius:20px;rotate:6deg;transform:translateZ(35px);z-index:2}
-.add{margin-top:8px;min-height:44px;border-radius:30px;background:var(--red);color:#fff;font-weight:600}
-.add.in{background:var(--teal)}
+.add{margin-top:8px;min-height:46px;border-radius:30px;background:linear-gradient(180deg,#17924a,#0f7a3b);color:#fff;font-weight:600;box-shadow:0 7px 16px rgba(18,131,63,.38);transition:transform .12s}
+.add:active{transform:scale(.95)}
+.add.in{background:#e7f6ec;color:#0f7a3b;box-shadow:inset 0 0 0 2px #17924a}
 @keyframes up{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 .title{margin:18px 0 6px;font-size:26px}
 
@@ -152,7 +153,7 @@ function card(i,n){return `<article class="card" data-tilt style="--i:${Math.min
  ${pct(i)?`<span class="off" dir="ltr">-${pct(i)}%</span>`:''}
  <div class="pic" data-zoom="${i.id}"><img loading="lazy" src="${i.img}" alt="${esc(i.name)}"></div>
  <h3>${esc(i.name)}</h3>${price(i)}
- <button class="add ${CART[i.id]?'in':''}" data-add="${i.id}">${CART[i.id]?'✓ في السلة':'ضيف للسلة'}</button></article>`}
+ <button class="add ${CART[i.id]?'in':''}" data-add="${i.id}">${CART[i.id]?'✓ في السلة':'🛒 ضيف للسلة'}</button></article>`}
 
 const HOME=()=>`
 <section class="hero" id="hero"><div class="ph"></div><div class="in">
@@ -221,7 +222,7 @@ addEventListener('hashchange',()=>{CHIP='';vt(()=>{draw();scrollTo(0,0)})});
 
 function zoom(id){const i=ITEMS[id];
  dlg.innerHTML=`<img src="${i.img}" alt=""><h3>${esc(i.name)}</h3><p style="color:var(--mut)">${esc(i.desc)}</p>${price(i)}
- <div class="row"><button class="add" data-add="${i.id}">ضيف للسلة</button><button class="ghost" data-close>قفل</button></div>`;
+ <div class="row"><button class="add" data-add="${i.id}">🛒 ضيف للسلة</button><button class="ghost" data-close>قفل</button></div>`;
  dlg.showModal()}
 function cart(){const l=Object.keys(CART).map(id=>ITEMS[id]);
  const total=l.reduce((s,i)=>s+(i.after||0),0);
