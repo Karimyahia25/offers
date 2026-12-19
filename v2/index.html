@@ -147,7 +147,7 @@ let ITEMS=[],KEY={},REL={},CART=load('v2_cart')||{},CHIP='',NEED='',Q='',raf=0;
 const count=()=>Object.keys(CART).filter(k=>KEY[k]).reduce((s,k)=>s+CART[k],0);
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const ask=n=>waLink('السلام عليكم، عايز أسأل عن: '+n);
-const NEEDS=[['شعر وبشرة',/HAIR|SKIN|BIOVITA|PERFECTIL|BIOTIN|COLLAGEN|GLOW/i],['عضم ومفاصل',/D3|DEP|D\.DEP|OSS|CALC|JOINT|COLLAGEN|ENERA/i],['مناعة',/ZINC\b|C-|VITAMIN ?C|IMMU|BLACK SEED/i],['أطفال',/KIDS|CHICKS|CHICHS|SUPER KIDS/i],['رجالة',/\bMAN\b|FOR MEN|OMEGAL MAN/i],['ستات',/WOMAN|WOMEN|PERFECTIL/i],['ذاكرة وقلب',/OMEGA|Q10/i],['أعصاب ونوم',/MAGN|MILGA|MELATONIN/i],['حديد',/IRON/i]];
+const NEEDS=[['شعر وبشرة',/HAIR|SKIN|BIOVITA|PERFECTIL|BIOTIN|COLLAGEN|GLOW/i],['عضم ومفاصل',/D3|DEP|D\.DEP|OSS|CALC|JOINT|COLLAGEN|ENERA/i],['مناعة',/ZINC\b|C-|VITAMIN ?C|IMMU|BLACK SEED/i],['أطفال',/KIDS|CHICKS|CHICHS|SUPER KIDS/i],['رجالة',/\bMAN\b|FOR MEN|OMEGAL MAN/i],['ستات',/WOMAN|WOMEN|PERFECTIL/i],['ذاكرة وقلب',/OMEGA|Q10/i],['أعصاب ونوم',/MAGN|MILGA|MELATONIN/i],['حديد',/IRON/i],['فيتامينات عامة',/CENTRUM (ADULT|ENERGY|SILVER)|CENTRUM$|LIMITLESS POWER|VITAMIN E/i]];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
