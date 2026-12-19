@@ -108,6 +108,7 @@ dialog img{width:100%;max-height:52vh;object-fit:contain}
 }
 @media(prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}.card{opacity:1}}
 .card .price{line-height:1.6}
+.noimg{aspect-ratio:auto!important;height:64px;display:grid;place-items:center;font-size:30px;cursor:default!important}
 </style>
 </head>
 <body>
@@ -151,7 +152,7 @@ const pct=i=>i.before>i.after&&i.after?Math.round((1-i.after/i.before)*100):0;
 
 function card(i,n){return `<article class="card" data-tilt style="--i:${Math.min(n,12)}">
  ${pct(i)?`<span class="off" dir="ltr">-${pct(i)}%</span>`:''}
- <div class="pic" data-zoom="${i.id}"><img loading="lazy" src="${i.img}" alt="${esc(i.name)}"></div>
+ ${i.img?`<div class="pic" data-zoom="${i.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${i.img}" alt="${esc(i.name)}"></div>`:'<div class="pic noimg">💊</div>'}
  <h3>${esc(i.name)}</h3>${price(i)}
  <button class="add ${CART[i.id]?'in':''}" data-add="${i.id}">${CART[i.id]?'✓ في السلة':'🛒 ضيف للسلة'}</button></article>`}
 
@@ -165,7 +166,7 @@ const HOME=()=>`
 <div class="stage" id="stage"><div class="floor"></div><div class="ring" id="ring"></div></div>
 <div class="sec-h"><h2>الأقسام</h2></div>
 <div class="tiles">
- <a class="tile t-offers" data-tilt href="#offers"><i>🔥</i><h3>كل العروض</h3><small>${ITEMS.length} صنف</small></a>
+ <a class="tile t-offers" data-tilt href="#offers"><i>🔥</i><h3>كل العروض</h3><small>${ITEMS.filter(i=>!i.extra).length} عرض</small></a>
  <a class="tile t-baby" data-tilt href="#baby"><i>🍼</i><h3>الأم والطفل</h3><small>ألبان وحفاضات</small></a>
  <a class="tile t-vit" data-tilt href="#vit"><i>💊</i><h3>الفيتامينات</h3><small>ليمتلس وأكتر</small></a>
  <a class="tile t-care" data-tilt href="#care"><i>✨</i><h3>العناية</h3><small>شعر وبشرة وأسنان</small></a>
@@ -180,13 +181,15 @@ const VISIT=`<h1 class="title">العنوان والتليفونات</h1><div cl
 ☎️ أرضي: <a href="tel:035650501">03 5650501</a> — <a href="tel:035650502">03 5650502</a></div>`;
 
 function list(key){
- const all=ITEMS.filter(i=>key=='offers'||i.group==key);
+ const all=ITEMS.filter(i=>!i.extra&&(key=='offers'||i.group==key));
+ const more=key=='vit'?ITEMS.filter(i=>i.extra):[];
  const cats=[...new Set(all.map(i=>i.cat))];
  if(!cats.includes(CHIP))CHIP='';
  const p=PAGES.find(p=>p[0]==key);
  return `<h1 class="title">${p[1]} ${p[2]}</h1>
  ${cats.length>1?`<div class="chips"><button data-chip="" class="${CHIP?'':'on'}">الكل</button>${cats.map(c=>`<button data-chip="${esc(c)}" class="${c==CHIP?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}
- <div class="grid">${all.filter(i=>!CHIP||i.cat==CHIP).map(card).join('')}</div>`}
+ <div class="grid">${all.filter(i=>!CHIP||i.cat==CHIP).map(card).join('')}</div>
+ ${more.length?`<div class="sec-h"><h2>متوفر كمان (${more.length})</h2></div><div class="grid">${more.map(card).join('')}</div>`:''}`}
 
 function draw(){
  cancelAnimationFrame(raf);
@@ -203,7 +206,7 @@ function nav(k){
 
 function ring(){
  const el=document.getElementById('ring'),st=document.getElementById('stage');
- const top=[...ITEMS].filter(i=>pct(i)).sort((a,b)=>(b.group=='vit')-(a.group=='vit')||pct(b)-pct(a)).slice(0,10);
+ const top=[...ITEMS].filter(i=>pct(i)&&i.img).sort((a,b)=>(b.group=='vit')-(a.group=='vit')||pct(b)-pct(a)).slice(0,10);
  const N=top.length,step=360/N,R=Math.round(100/Math.tan(Math.PI/N))+20;
  el.innerHTML=top.map(i=>`<div class="face"><div data-zoom="${i.id}"><img src="${i.img}" alt="${esc(i.name)}" draggable="false"></div><b>${esc(i.name)}</b>${price(i)}</div>`).join('');
  const F=[...el.children];let a=0,v=still?0:.18,x=null,moved=0;
@@ -255,12 +258,27 @@ addEventListener('pointerup',e=>{if(e.pointerType!='mouse')flat()});
 addEventListener('pointercancel',flat);
 addEventListener('scroll',()=>{const h=document.getElementById('hero');if(h&&!still)h.style.setProperty('--py',scrollY*.22+'px')},{passive:true});
 
-fetch('../products.csv?'+Date.now()).then(r=>r.text()).then(t=>{
- const today=new Date().toISOString().slice(0,10);
- ITEMS=csv(t).filter(r=>r['النوع']=='عرض'&&r['ظاهر']!='لا'&&!(/^\d{4}-\d\d-\d\d$/.test(r['ينتهي'])&&r['ينتهي']<today))
- .map((r,id)=>({id,name:r['الاسم'],desc:r['الوصف'],before:+r['السعر قبل']||0,after:+r['السعر بعد']||0,cat:CATS[r['الفئة']]||r['الفئة'],promo:r['العرض'],group:groupOf(r),
-  img:/^https?:/.test(r['الصورة'])?r['الصورة']:'../img/'+r['الصورة']}))
- .sort((a,b)=>rank(a)-rank(b)).map((i,id)=>({...i,id}));
+const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vSxI8MUQVM9-85bTWllKzGnVlUDOyxHSDRDVnSQW2URfemG9bJSxvvEbKAUn-kSVlD-0i3cYnzxxliQ/pub?gid=1160729995&single=true&output=csv';
+const get=u=>fetch(u).then(r=>r.ok?r.text():'').catch(()=>'');
+function expired(v){let m,d;
+ if(m=v.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/))d=new Date(+m[1],m[2]-1,+m[3],23,59,59);
+ else if(m=v.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/))d=new Date(+m[3],m[2]-1,+m[1],23,59,59);
+ return d?d<new Date():false}
+function imgUrl(v){if(!v)return'';const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+ return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`:/^https?:/.test(v)?v:'../img/'+v}
+const now=Date.now();
+/* نفس مصادر الموقع الحالي: شيت العروض + products.csv + عروض لوحة التحكم + المكملات المتاحة في المخزون */
+Promise.all([get(SHEET+'&t='+now),get('../products.csv?'+now),get('../offers.csv?'+now),get('../stock.json?'+now),get('../nutrition/supplements.json?'+now)])
+.then(([sheet,own,adm,stk,sup])=>{
+ const offers=[sheet,own,adm].flatMap(t=>t?csv(t):[]).filter(r=>r['النوع']!='منتج'&&r['الاسم']&&r['ظاهر']!='لا'&&!expired(r['ينتهي']||''))
+ .map(r=>({name:r['الاسم'],desc:r['الوصف']||'',before:+r['السعر قبل']||0,after:+r['السعر بعد']||0,cat:CATS[r['الفئة'].toUpperCase()]||r['الفئة'],promo:r['العرض']||'',group:groupOf(r),img:imgUrl(r['الصورة']),code:r['الكود']}));
+ if(!offers.length)throw 0;
+ let more=[];
+ try{const ok=new Set(JSON.parse(sup)),have=new Set(offers.map(i=>i.code));
+  more=JSON.parse(stk).items.filter(x=>ok.has(String(x[0]))&&x[3]>0&&x[2]>0&&!have.has(String(x[0])))
+  .map(x=>({name:x[1],desc:'',before:0,after:x[2],cat:'متوفر كمان',promo:'',group:'vit',img:'',code:String(x[0]),extra:true}))
+  .sort((a,b)=>a.name.localeCompare(b.name))}catch(e){}
+ ITEMS=[...offers.sort((a,b)=>rank(a)-rank(b)),...more].map((i,id)=>({...i,id}));
  draw()}).catch(()=>app.innerHTML='<p style="padding:40px 0">العروض مش بتحمّل — جرّب تاني.</p>');
 </script>
 </body>
