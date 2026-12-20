@@ -12,9 +12,9 @@
 منتج,PAMPERS PREMIUM 1 60 PCS,بامبرز بريميوم · مقاس 1 · 60 قطعة,500,400,حفاضات وعناية بالطفل,p/50639.webp,,لا,50639,,,Pampers Premium · Size 1 · 60 pcs,Diapers & Baby Care,,
 منتج,PAMPERS PREMIUM (2)70PCS,بامبرز بريميوم · مقاس 2 · 70 قطعة,550,440,حفاضات وعناية بالطفل,p/50640.webp,,لا,50640,,,Pampers Premium · Size 2 · 70 pcs,Diapers & Baby Care,,
 منتج,PAMPERS 6 48PCS شورت,بامبرز شورت · مقاس 6 · 48 قطعة,500,400,حفاضات وعناية بالطفل,p/50643.webp,,لا,50643,,,Pampers Pants · Size 6 · 48 pcs,Diapers & Baby Care,,
-منتج,PAMPERS (3) 58 PIC (شورت),بامبرز شورت · مقاس 3 · 58 قطعة,500,400,حفاضات وعناية بالطفل,p/51213.webp,,لا,51213,,,Pampers Pants · Size 3 · 58 pcs,Diapers & Baby Care,,
+منتج,PAMPERS (3) 58 PIC (شورت),بامبرز شورت · مقاس 3 · 58 قطعة,500,400,حفاضات وعناية بالطفل,,,لا,51213,,,Pampers Pants · Size 3 · 58 pcs,Diapers & Baby Care,,
 منتج,PAMPERS (5) 58PANTS,بامبرز شورت · مقاس 5 · 58 قطعة,550,440,حفاضات وعناية بالطفل,p/52387.webp,,لا,52387,,,Pampers Pants · Size 5 · 58 pcs,Diapers & Baby Care,,
-منتج,PAMPERS PREMUM 6,بامبرز بريميوم · مقاس 6 · 48 قطعة,550,440,حفاضات وعناية بالطفل,p/52510.webp,,لا,52510,,,Pampers Premium · Size 6 · 48 pcs,Diapers & Baby Care,,
+منتج,PAMPERS PREMUM 6,بامبرز بريميوم · مقاس 6 · 48 قطعة,550,440,حفاضات وعناية بالطفل,,,لا,52510,,,Pampers Premium · Size 6 · 48 pcs,Diapers & Baby Care,,
 منتج,PAMPERS PREMIUM 5 50PCS,بامبرز بريميوم · مقاس 5 · 50 قطعة,550,440,حفاضات وعناية بالطفل,p/52511.webp,,لا,52511,,,Pampers Premium · Size 5 · 50 pcs,Diapers & Baby Care,,
 منتج,PAMPERS PREMIUM (3)PANTS,بامبرز بريميوم شورت · مقاس 3 · 56 قطعة,550,440,حفاضات وعناية بالطفل,p/53816.webp,,لا,53816,,,Pampers Premium Pants · Size 3 · 56 pcs,Diapers & Baby Care,,
 منتج,PAMPERS PREMIUM PANTS 5 40 PCS,بامبرز بريميوم شورت · مقاس 5 · 40 قطعة,550,440,حفاضات وعناية بالطفل,p/54689.webp,,لا,54689,,,Pampers Premium Pants · Size 5 · 40 pcs,Diapers & Baby Care,,
@@ -73,7 +73,7 @@
 عرض,FOGG BODY SPRAY,فوج بودي سبراي معطر,150,115,Perfumes & Body Splashes,perfumes/fogg.webp,,نعم,PERF-FOGG,,,Fogg fragrance body spray,Perfumes & Body Splashes,,
 عرض,AXE SPRAY 150 ML,بخاخ · 150 مل,200,160,عطور ومزيلات عرق,p/49932.webp,,نعم,49932,خصم 20%,,,,,xmas
 عرض,FOGG SPRAY 120 ML,بخاخ · 120 مل,150,120,عطور ومزيلات عرق,p/48575.webp,,نعم,48575,خصم 20%,,,,,xmas
-عرض,ARGIRY MASSAGE SPRAY 50 ML,بخاخ · 50 مل,200,160,عطور ومزيلات عرق,p/53567.webp,,نعم,53567,خصم 20%,,,,,xmas
+عرض,ARGIRY MASSAGE SPRAY 50 ML,بخاخ · 50 مل,200,160,عطور ومزيلات عرق,,,نعم,53567,خصم 20%,,,,,xmas
 عرض,EVA MIST 240ML,بودي ميست · 240 مل,230,185,عطور ومزيلات عرق,p/52073.webp,,نعم,52073,خصم 20%,,,,,xmas
 عرض,NIVEA MEN SPRAY 150ML,بخاخ · 150 مل,180,145,عطور ومزيلات عرق,p/50129.webp,,نعم,50129,خصم 19%,,,,,xmas
 عرض,NIVEA SPRAY FOR WOMAN,بخاخ,180,145,عطور ومزيلات عرق,p/51663.webp,,نعم,51663,خصم 19%,,,,,xmas
@@ -161,7 +161,7 @@
 عرض,VATIKA CREAM 190ML,كريم · 190 مل,110,90,عناية بالشعر,p/53742.webp,,نعم,53742,خصم 18%,,,,,xmas
 عرض,ALOEKITA HAIR SHAMPOO 200ML,شامبو · 200 مل,199,160,عناية بالشعر,p/29946.webp,,نعم,29946,خصم 20%,,,,,xmas
 عرض,BLANKIE HAIR CREAM 120 ML,كريم شعر · 120 مل,150,120,عناية بالشعر,p/62715.webp,,نعم,62715,خصم 20%,,,,,xmas
-عرض,LOREAL PRO 5.0بني فاتح,,480,385,عناية بالشعر,p/50070.webp,,نعم,50070,خصم 20%,,,,,xmas
+عرض,LOREAL PRO 5.0بني فاتح,,480,385,عناية بالشعر,,,نعم,50070,خصم 20%,,,,,xmas
 عرض,Eva Clinic Keratin Conditioner 230 Ml,بلسم · 230 مل,175,140,عناية بالشعر,p/51406.webp,,نعم,51406,خصم 20%,,,,,xmas
 عرض,NEBULA HAIR CONDITIONER 200ML,بلسم · 200 مل,300,240,عناية بالشعر,p/63216.webp,,نعم,63216,خصم 20%,,,,,xmas
 عرض,SUNSILK 300ML بديل زيت,زيت / بديل زيت للشعر · 300 مل,200,160,عناية بالشعر,p/47815.webp,,نعم,47815,خصم 20%,,,,,xmas
@@ -196,13 +196,13 @@
 عرض,HAIR CODE STYLING CREAM,كريم,60,50,عناية بالشعر,p/63393.webp,,نعم,63393,خصم 17%,,,,,xmas
 عرض,JOHNSONS BABY OIL ROSE 75ML,زيت أطفال · 75 مل,80,65,عناية بالطفل,p/46763.webp,,نعم,46763,خصم 19%,,,,,xmas
 عرض,JOHNSONS BABY OIL SLEEP TIME 200ML,زيت أطفال · 200 مل,150,120,عناية بالطفل,p/24715.webp,,نعم,24715,خصم 20%,,,,,xmas
-عرض,JOHNSONS BABY OIL SLEEP TIME 75ML,زيت أطفال · 75 مل,80,65,عناية بالطفل,p/6844.webp,,نعم,6844,خصم 19%,,,,,xmas
+عرض,JOHNSONS BABY OIL SLEEP TIME 75ML,زيت أطفال · 75 مل,80,65,عناية بالطفل,,,نعم,6844,خصم 19%,,,,,xmas
 عرض,JOHNSONS BABY OIL ALOE VERA 75ML,زيت أطفال · 75 مل,80,65,عناية بالطفل,p/35284.webp,,نعم,35284,خصم 19%,,,,,xmas
 عرض,JOHNSONS SHAMPOO200 ML,شامبو · 200 مل,120,95,عناية بالطفل,p/63023.webp,,نعم,63023,خصم 21%,,,,,xmas
 عرض,NUNU BABY OIL 100ML,زيت أطفال · 100 مل,80,65,عناية بالطفل,p/64051.webp,,نعم,64051,خصم 19%,,,,,xmas
 عرض,CERELAC 125GM تفاح وقمح بدون لبن,125 جم,60,50,عناية بالطفل,p/49918.webp,,نعم,49918,خصم 17%,,,,,xmas
 عرض,BABI سكاتة ع شكل دوده,,70,55,عناية بالطفل,p/54494.webp,,نعم,54494,خصم 21%,,,,,xmas
-عرض,BAMBINI PEPERON 270ML,270 مل,90,70,عناية بالطفل,p/51960.webp,,نعم,51960,خصم 22%,,,,,xmas
+عرض,BAMBINI PEPERON 270ML,270 مل,90,70,عناية بالطفل,,,نعم,51960,خصم 22%,,,,,xmas
 عرض,PASSION BABY COLOGNE,عطر,70,55,عناية بالطفل,p/54073.webp,,نعم,54073,خصم 21%,,,,,xmas
 عرض,سكاتة فراشة علي كارته,,60,50,عناية بالطفل,p/51349.webp,,نعم,51349,خصم 17%,,,,,xmas
 عرض,BABI سكاتة بدون سلسلة,,60,50,عناية بالطفل,p/53020.webp,,نعم,53020,خصم 17%,,,,,xmas
@@ -245,10 +245,10 @@
 عرض,AMANAD EYE LINER WATER PROOF,,225,180,مكياج وأظافر وعناية بالشفاه,,,لا,62682,خصم 20%,,,,,xmas
 عرض,LUNA HIGH GLOSS,,100,80,مكياج وأظافر وعناية بالشفاه,,,لا,62299,خصم 20%,,,,,xmas
 عرض,DERMATIQUE LIP PALM,عناية بالشفاه,120,95,مكياج وأظافر وعناية بالشفاه,p/52562.webp,,نعم,52562,خصم 21%,,,,,xmas
-عرض,BOURJOIS 75ML صنفرة للوجة,75 مل,60,50,مكياج وأظافر وعناية بالشفاه,p/30418.webp,,نعم,30418,خصم 17%,,,,,xmas
+عرض,BOURJOIS 75ML صنفرة للوجة,75 مل,60,50,مكياج وأظافر وعناية بالشفاه,,,نعم,30418,خصم 17%,,,,,xmas
 عرض,ROSE GOLD LIQUID LIPSTICK,ستيك,85,70,مكياج وأظافر وعناية بالشفاه,p/63297.webp,,نعم,63297,خصم 18%,,,,,xmas
 عرض,FRESH MORE MOUTH STRIPS,,80,65,مكياج وأظافر وعناية بالشفاه,p/63138.webp,,نعم,63138,خصم 19%,,,,,xmas
-عرض,KIKI فرشه ماسكرا + بيوتي بلندر,فرشاة,60,50,مكياج وأظافر وعناية بالشفاه,p/64411.webp,,نعم,64411,خصم 17%,,,,,xmas
+عرض,KIKI فرشه ماسكرا + بيوتي بلندر,فرشاة,60,50,مكياج وأظافر وعناية بالشفاه,,,نعم,64411,خصم 17%,,,,,xmas
 عرض,VACATION PRO SERIES SERUMS,Retinol · Glycolic Acid · Hyaluronic 3% — 30 مل,,,SKIN CARE,offers/vacation-dec.webp,,نعم,DEC-VACATION,خصم 30%: كل سيروم بـ 280 بدل 400,,,,,
 عرض,CHICKS KIDS SYRUPS,مكملات للأطفال: جرو · مناعة · أوميجا D3,,,VITAMINES,offers/chicks-dec.webp,,نعم,DEC-CHICKS,خصم 30 ج على كل عبوة: جرو 260 بدل 290 · مناعة 190 بدل 220 · أوميجا 390 بدل 420,,,,,
 عرض,LIMITLESS MILGA MAX,30 قرص,295,255,VITAMINES,offers/limitless-milga-max.webp,,نعم,50651,,,,,,
