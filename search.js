@@ -74,6 +74,8 @@ function wordHit(w, hay, p){
   if(!s) return true;
   return skHit(s, p);
 }
+/* (20/12) أسماء أدوية: من غير مطابقة بالصوت — «بانادول» كانت بتطلّع BUNDLE */
+const MEDS = /^(بنادول|بانادول|بروفين|بروفن|كتافلام|كاتافلام|كونجستال|كومتركس|انتينال|اوجمنتين|فلاجيل|ديكلوفين|فولتارين|ادول|نوفالدول|بنزول|زيرتك|كلاريتين|انتودين|موتيليوم|بسكوبان|سبازمو|ريفو|اسبوسيد|كيتولاك|بريكسان|مضاد)/;
 function stkHit(w, p){
   if(!p._lt){ p._low = fold(p.name); p._lt = p._low.split(/[^a-z0-9]+/).filter(Boolean); p._at = p._low.split(/[^؀-ۿ0-9]+/).filter(Boolean); }
   if(/^\d+$/.test(w)) return p._lt.includes(w) || p._at.includes(w);
@@ -88,7 +90,7 @@ function stkHit(w, p){
     if(!hasAr(a)){ if(p._lt.some(x=>x.startsWith(a)) || (a.length>3 && p._low.includes(a))) return true; }
     else if(p._at.some(x=>x.startsWith(a))) return true;
   }
-  if(hasAr(w) && !AR2EN[base]){ const sk = skAr(base); if(sk.length>=3){ pSk(p); return p._tails.some(t=>t===sk); } }
+  if(hasAr(w) && !AR2EN[base] && !MEDS.test(base)){ const sk = skAr(base); if(sk.length>=3){ pSk(p); return p._tails.some(t=>t===sk); } }
   return false;
 }
 const MILK_CODES = {"MILK-HERO-1":"25986","MILK-HERO-2":"26011","MILK-SENSE-1":"49868","MILK-SENSE-2":"49872","MILK-SENSE-3":"49867","MILK-DEFENSE-1":"30633","MILK-DEFENSE-2":"49869","MILK-DEFENSE-3":"30635","MILK-S26-1":"48972","MILK-S26-2":"64767","MILK-S26-3":"49082","MILK-BEBELAC-1":"1430","MILK-BEBELAC-2":"44692","MILK-BEBELAC-3":"52763"};

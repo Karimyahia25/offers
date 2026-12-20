@@ -182,7 +182,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);padding:24px 0 6px}
 <dialog id="dlg"></dialog>
 <div id="savec" class="savec"></div>
 <div id="toast" role="status"></div>
-<script src="/search.js"></script>
+<script src="/search.js?v=2"></script>
 <script>
 /* على /v2/ مفيش أي إرسال لـ GA أو البيكسل أو سجل الطلبات */
 const LIVE=!location.pathname.startsWith('/v2');
@@ -215,7 +215,7 @@ const EN={'الرئيسية':'Home','العروض':'Offers','الأم والطف
 'العنوان والتليفونات':'Address & phones','فاتحين 24 ساعة':'Open 24 hours','واتساب':'WhatsApp','أرضي':'Landline','ادفع زي ما يريحك':'Pay the way you like','كاش':'Cash',
 'من العروض':'From offers','أصناف تانية':'Other items','مش لاقي اللي بتدوّر عليه؟':"Can't find it?",'مش لاقيين الصنف ده هنا':"We can't find it here",'ابعتلنا واتساب':'Message us on WhatsApp',
 'طلبك':'Your order','السلة فاضية':'Your cart is empty','الإجمالي':'Total','بياخدوا معاه':'Often bought together','ضيف':'Add','اختار منطقتك':'Choose your area','العنوان (اختياري)':'Address (optional)','ابعت واتساب':'Send on WhatsApp','قفل':'Close',
-'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','توصيل':'delivery','التوصيل':'Delivery','الأصناف':'Items','الدفع':'Payment','طريقة الدفع':'Payment method','فيزا / ماستركارد':'Visa / Mastercard','فودافون كاش':'Vodafone Cash','إنستاباي':'InstaPay','فيه صنف سعره هيتأكد على واتساب':'One item price will be confirmed on WhatsApp','سعر التوصيل هيتأكد على واتساب':'Delivery fee will be confirmed on WhatsApp','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
+'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','الخصوصية':'Privacy','توصيل':'delivery','التوصيل':'Delivery','الأصناف':'Items','الدفع':'Payment','طريقة الدفع':'Payment method','فيزا / ماستركارد':'Visa / Mastercard','فودافون كاش':'Vodafone Cash','إنستاباي':'InstaPay','فيه صنف سعره هيتأكد على واتساب':'One item price will be confirmed on WhatsApp','سعر التوصيل هيتأكد على واتساب':'Delivery fee will be confirmed on WhatsApp','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
 'اطلب دلوقتي':'Order now','اللي طلبته':'What you asked for','العرض ده خلص':'This offer has ended','بيخلص قريب':'Ending soon','باقي':'Left','يوم':'days','لحد':'Until',
 'أدوات تفيدك':'Handy tools','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','ضيف المرحلة المناسبة للسلة':'Add the right stage to your cart','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
 'عايز توصلك عروضنا أول بأول على واتساب؟':'Get our offers on WhatsApp?','احفظ الرقم':'Save number','اشترك في العروض على واتساب':'Subscribe on WhatsApp','السلام عليكم، عايز أشترك في عروض الصيدلية':'Hello, please add me to your offers list'};
@@ -365,7 +365,7 @@ function results(){
 function draw(){
  cancelAnimationFrame(raf);
  const k=PAGES.some(p=>p[0]==location.hash.slice(1))?location.hash.slice(1):'home';
- app.innerHTML=(Q?results():k=='home'?HOME():k=='visit'?VISIT():list(k))+`<footer>© ${new Date().getFullYear()} ${L==='en'?'Dr. Anas Nehila Pharmacy':'صيدلية د. أنس نحيلة'} · <span lang="ar">انس محمد على حسن نحيله — سجل تجاري 67757</span></footer>`;
+ app.innerHTML=(Q?results():k=='home'?HOME():k=='visit'?VISIT():list(k))+`<footer>© ${new Date().getFullYear()} ${L==='en'?'Dr. Anas Nehila Pharmacy':'صيدلية د. أنس نحيلة'} · <span lang="ar">انس محمد على حسن نحيله — سجل تجاري 67757</span> · <a href="/privacy/">${T('الخصوصية')}</a></footer>`;
  nav(k);if(k=='home'&&!Q)ring();
 }
 function nav(k){
