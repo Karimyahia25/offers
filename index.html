@@ -107,6 +107,7 @@ header nav a.on{background:var(--navy);color:#fff}
 .card .pic img{width:100%;height:100%;object-fit:contain}
 .card h3{font:600 13px/1.5 "IBM Plex Sans Arabic";margin:8px 0 4px;flex:1}
 .card:active{box-shadow:0 18px 36px rgba(13,43,78,.22)}
+.note{font-size:12px;color:var(--mut);margin:4px 0}
 .off{position:absolute;top:4px;right:4px;background:var(--yel);color:var(--navy);font:800 13px Alexandria;padding:4px 10px;border-radius:20px;rotate:6deg;z-index:2}
 .add{margin-top:8px;min-height:46px;border-radius:30px;background:linear-gradient(180deg,#17924a,#0f7a3b);color:#fff;font-weight:600;box-shadow:0 7px 16px rgba(18,131,63,.38);transition:transform .12s}
 .add:active{transform:scale(.95)}
@@ -214,7 +215,7 @@ const EN={'الرئيسية':'Home','العروض':'Offers','الأم والطف
 'العنوان والتليفونات':'Address & phones','فاتحين 24 ساعة':'Open 24 hours','واتساب':'WhatsApp','أرضي':'Landline','ادفع زي ما يريحك':'Pay the way you like','كاش':'Cash',
 'من العروض':'From offers','أصناف تانية':'Other items','مش لاقي اللي بتدوّر عليه؟':"Can't find it?",'مش لاقيين الصنف ده هنا':"We can't find it here",'ابعتلنا واتساب':'Message us on WhatsApp',
 'طلبك':'Your order','السلة فاضية':'Your cart is empty','الإجمالي':'Total','بياخدوا معاه':'Often bought together','ضيف':'Add','اختار منطقتك':'Choose your area','العنوان (اختياري)':'Address (optional)','ابعت واتساب':'Send on WhatsApp','قفل':'Close',
-'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
+'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','توصيل':'delivery','التوصيل':'Delivery','الأصناف':'Items','الدفع':'Payment','طريقة الدفع':'Payment method','فيزا / ماستركارد':'Visa / Mastercard','فودافون كاش':'Vodafone Cash','إنستاباي':'InstaPay','فيه صنف سعره هيتأكد على واتساب':'One item price will be confirmed on WhatsApp','سعر التوصيل هيتأكد على واتساب':'Delivery fee will be confirmed on WhatsApp','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
 'اطلب دلوقتي':'Order now','اللي طلبته':'What you asked for','العرض ده خلص':'This offer has ended','بيخلص قريب':'Ending soon','باقي':'Left','يوم':'days','لحد':'Until',
 'أدوات تفيدك':'Handy tools','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','ضيف المرحلة المناسبة للسلة':'Add the right stage to your cart','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
 'عايز توصلك عروضنا أول بأول على واتساب؟':'Get our offers on WhatsApp?','احفظ الرقم':'Save number','اشترك في العروض على واتساب':'Subscribe on WhatsApp','السلام عليكم، عايز أشترك في عروض الصيدلية':'Hello, please add me to your offers list'};
@@ -398,26 +399,39 @@ function zoom(id){const i=ITEMS[id];
  dlg.innerHTML=`<img src="${i.img}" alt=""><h3>${esc(i.name)}</h3><p style="color:var(--mut)">${esc(i.desc)}</p>${price(i)}
  <div class="row">${actBtn(i)}<button class="ghost" data-close>${T('قفل')}</button></div>`;
  dlg.showModal()}
-const AREAS=['المعمورة الشاطئ','المعمورة البلد','المندرة','الإصلاح','أبو قير','المنتزه','منطقة تانية'];
-function message(code){const l=Object.keys(CART).filter(k=>KEY[k]),w=load('v2_where')||{};
- const total=l.reduce((s,k)=>s+(KEY[k].after||0)*CART[k],0);
+const NEAR=['المعمورة الشاطئ','المعمورة البلد','المندرة','الإصلاح','أبو قير','المنتزه'],OTHER='منطقة تانية';
+const PAYS=['كاش','فيزا / ماستركارد','فودافون كاش','إنستاباي'];
+/* أسعار التوصيل من جدول لوحة التحكم — لو السيرفر مردّش: المناطق القريبة من غير سعر */
+let FEES={};
+fetch('https://anas-comments.anasnehila.workers.dev/delivery').then(r=>r.json()).then(j=>{for(const a of j.areas||[])FEES[a.n]=a.p;if(dlg.open&&document.getElementById('area'))cart()}).catch(()=>{});
+const fee=a=>Object.prototype.hasOwnProperty.call(FEES,a)?FEES[a]:null;
+function areaOpts(sel){const o=a=>`<option value="${esc(a)}" ${a==sel?'selected':''}>${esc(T(a))}${fee(a)!=null?` — ${T('توصيل')} ${fee(a)} ${T('ج')}`:''}</option>`;
+ const rest=Object.keys(FEES).filter(a=>!NEAR.includes(a)).sort((a,b)=>a.localeCompare(b,'ar'));
+ return NEAR.map(o).join('')+rest.map(o).join('')+o(OTHER)}
+function sums(){const l=Object.keys(CART).filter(k=>KEY[k]),w=load('v2_where')||{};
+ const items=l.reduce((s,k)=>s+(KEY[k].after||0)*CART[k],0),f=w.area?fee(w.area):null;
+ return{l,w,items,f,open:l.some(k=>!KEY[k].after)}}
+function sumHTML(){const{w,items,f,open}=sums();if(!items)return'';
+ const line=(a,b,s)=>`<div class="line">${s?`<b>${a}</b><b>${b}</b>`:`<span>${a}</span><span>${b}</span>`}</div>`;
+ return (f!=null?line(T('الأصناف'),`${items} ${T('ج')}`)+line(T('التوصيل'),`${f} ${T('ج')}`):'')+line(T('الإجمالي'),`${items+(f||0)} ${T('ج')}`,1)
+ +(open?`<p class="note">${T('فيه صنف سعره هيتأكد على واتساب')}</p>`:'')+(w.area&&f==null?`<p class="note">${T('سعر التوصيل هيتأكد على واتساب')}</p>`:'')}
+function message(code){const{l,w,items,f}=sums(),total=items&&items+(f||0);
  return T('السلام عليكم، عايز أطلب:')+'\n'+l.map(k=>`• ${CART[k]>1?CART[k]+' × ':''}${KEY[k].name}${KEY[k].after?` — ${KEY[k].after*CART[k]} ${T('ج')}`:''}`).join('\n')
- +(total?`\n${T('الإجمالي')}: ${total} ${T('ج')}`:'')+(w.area?`\n${T('المنطقة')}: ${T(w.area)}`:'')+(w.addr?`\n${T('عنوان التوصيل')}: ${w.addr}`:'')+(code?`\n${T('رقم الطلب')} ${code}`:'')}
+ +(f!=null?`\n${T('التوصيل')}: ${f} ${T('ج')}`:'')+(total?`\n${T('الإجمالي')}: ${total} ${T('ج')}`:'')+(w.area?`\n${T('المنطقة')}: ${T(w.area)}`:'')+(w.pay?`\n${T('الدفع')}: ${T(w.pay)}`:'')+(w.addr?`\n${T('عنوان التوصيل')}: ${w.addr}`:'')+(code?`\n${T('رقم الطلب')} ${code}`:'')}
 function suggest(){const out=[];
  for(const k in CART)for(const c of REL[MILK_CODES[k]||k]||[]){const i=KEY[c];if(i&&!i.out&&!CART[c]&&!out.includes(i))out.push(i)}
  return out.slice(0,3)}
 function cart(){const l=Object.keys(CART).filter(k=>KEY[k]),w=load('v2_where')||{},sg=suggest();
- const total=l.reduce((s,k)=>s+(KEY[k].after||0)*CART[k],0);
  dlg.innerHTML=`<h3>${T('طلبك')}</h3>${l.map(k=>{const i=KEY[k];return `<div class="line"><span>${esc(i.name)}<br><b>${i.after?i.after*CART[k]+' '+T('ج'):''}</b></span><span class="qty"><button data-inc="${i.id}" aria-label="زوّد">+</button>${CART[k]}<button data-dec="${i.id}" aria-label="قلّل">−</button></span></div>`}).join('')||`<p style="padding:16px 0">${T('السلة فاضية')}</p>`}
- ${total?`<div class="line"><b>${T('الإجمالي')}</b><b>${total} ${T('ج')}</b></div>`:''}
+ <div id="sums">${sumHTML()}</div>
  ${sg.length?`<p style="margin-top:10px;font-weight:600">${T('بياخدوا معاه')} 👇</p>${sg.map(i=>`<div class="sug"><span>${esc(i.name)} — ${i.after} ${T('ج')}</span><button data-sug="${i.id}">+ ${T('ضيف')}</button></div>`).join('')}`:''}
- ${l.length?`<select class="field" id="area" aria-label="المنطقة"><option value="">${T('اختار منطقتك')}</option>${AREAS.map(a=>`<option value="${a}" ${a==w.area?'selected':''}>${T(a)}</option>`).join('')}</select><input class="field" id="addr" placeholder="${T('العنوان (اختياري)')}" value="${esc(w.addr||'')}">`:''}
+ ${l.length?`<select class="field" id="area" aria-label="المنطقة"><option value="">${T('اختار منطقتك')}</option>${areaOpts(w.area)}</select><select class="field" id="pay" aria-label="${T('طريقة الدفع')}"><option value="">${T('طريقة الدفع')}</option>${PAYS.map(p=>`<option value="${p}" ${p==w.pay?'selected':''}>${T(p)}</option>`).join('')}</select><input class="field" id="addr" placeholder="${T('العنوان (اختياري)')}" value="${esc(w.addr||'')}">`:''}
  <div class="row">${l.length?`<a class="btn wa" data-send target="_blank" rel="noopener" href="${waLink(message())}">${T('ابعت واتساب')}</a>`:''}<button class="ghost" data-close>${T('قفل')}</button></div>`;
  if(!dlg.open)dlg.showModal()}
 function change(i,d){CART[i.key]=(CART[i.key]||0)+d;if(CART[i.key]<1)delete CART[i.key];save('v2_cart',CART)}
 const page=()=>location.hash.slice(1)||'home';
-dlg.addEventListener('input',e=>{if(e.target.id!='area'&&e.target.id!='addr')return;
- save('v2_where',{area:area.value,addr:addr.value});const a=dlg.querySelector('[data-send]');if(a)a.href=waLink(message())});
+dlg.addEventListener('input',e=>{if(!['area','addr','pay'].includes(e.target.id))return;
+ save('v2_where',{area:area.value,addr:addr.value,pay:pay.value});document.getElementById('sums').innerHTML=sumHTML();const a=dlg.querySelector('[data-send]');if(a)a.href=waLink(message())});
 let searchT;q.addEventListener('input',()=>{Q=q.value.trim();draw();scrollTo(0,0);clearTimeout(searchT);if(Q.length>=2)searchT=setTimeout(()=>track('search',{search_term:Q}),1200)});
 
 addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-zoom],[data-chip],[data-need],[data-cart],[data-close],[data-inc],[data-dec],[data-sug],[data-send],[data-again],[data-pick],[data-more],#cartTop');
