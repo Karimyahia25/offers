@@ -183,6 +183,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);padding:24px 0 6px}
 <div id="savec" class="savec"></div>
 <div id="toast" role="status"></div>
 <script src="/search.js?v=2"></script>
+<script src="/src.js?v=1"></script>
 <script>
 /* على /v2/ مفيش أي إرسال لـ GA أو البيكسل أو سجل الطلبات */
 const LIVE=!location.pathname.startsWith('/v2');
@@ -215,7 +216,7 @@ const EN={'الرئيسية':'Home','العروض':'Offers','الأم والطف
 'العنوان والتليفونات':'Address & phones','فاتحين 24 ساعة':'Open 24 hours','واتساب':'WhatsApp','أرضي':'Landline','ادفع زي ما يريحك':'Pay the way you like','كاش':'Cash',
 'من العروض':'From offers','أصناف تانية':'Other items','مش لاقي اللي بتدوّر عليه؟':"Can't find it?",'مش لاقيين الصنف ده هنا':"We can't find it here",'ابعتلنا واتساب':'Message us on WhatsApp',
 'طلبك':'Your order','السلة فاضية':'Your cart is empty','الإجمالي':'Total','بياخدوا معاه':'Often bought together','ضيف':'Add','اختار منطقتك':'Choose your area','العنوان (اختياري)':'Address (optional)','ابعت واتساب':'Send on WhatsApp','قفل':'Close',
-'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','الخصوصية':'Privacy','توصيل':'delivery','التوصيل':'Delivery','الأصناف':'Items','الدفع':'Payment','طريقة الدفع':'Payment method','فيزا / ماستركارد':'Visa / Mastercard','فودافون كاش':'Vodafone Cash','إنستاباي':'InstaPay','فيه صنف سعره هيتأكد على واتساب':'One item price will be confirmed on WhatsApp','سعر التوصيل هيتأكد على واتساب':'Delivery fee will be confirmed on WhatsApp','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
+'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','الموبايل':'Mobile','رقم الموبايل (علشان نأكد طلبك)':'Mobile number (to confirm your order)','اكتب رقم موبايل صحيح من 11 رقم':'Enter a valid 11-digit mobile number','الخصوصية':'Privacy','توصيل':'delivery','التوصيل':'Delivery','الأصناف':'Items','الدفع':'Payment','طريقة الدفع':'Payment method','فيزا / ماستركارد':'Visa / Mastercard','فودافون كاش':'Vodafone Cash','إنستاباي':'InstaPay','فيه صنف سعره هيتأكد على واتساب':'One item price will be confirmed on WhatsApp','سعر التوصيل هيتأكد على واتساب':'Delivery fee will be confirmed on WhatsApp','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
 'اطلب دلوقتي':'Order now','اللي طلبته':'What you asked for','العرض ده خلص':'This offer has ended','بيخلص قريب':'Ending soon','باقي':'Left','يوم':'days','لحد':'Until',
 'أدوات تفيدك':'Handy tools','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','ضيف المرحلة المناسبة للسلة':'Add the right stage to your cart','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
 'عايز توصلك عروضنا أول بأول على واتساب؟':'Get our offers on WhatsApp?','احفظ الرقم':'Save number','اشترك في العروض على واتساب':'Subscribe on WhatsApp','السلام عليكم، عايز أشترك في عروض الصيدلية':'Hello, please add me to your offers list'};
@@ -330,9 +331,15 @@ function pickHTML(){if(!PICK)return'';const l=picks();
 
 /* ---- حلقة الطلب ← الفاتورة */
 function newOrderCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=new Uint8Array(5);crypto.getRandomValues(r);return Array.from(r,v=>A[v%A.length]).join('')}
+/* رقم موبايل مصري: أرقام عربي/إنجليزي و+20 ← 01XXXXXXXXX، وغير كده '' */
+function mobile(v){let d=String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'').replace(/^(00)?20(?=1)/,'0');
+ if(/^1[0125]\d{8}$/.test(d))d='0'+d;return /^01[0125]\d{8}$/.test(d)?d:''}
+/* مصدر الزيارة (src.js) — جهاز الفريق (?internal=1) بيتسجل test علشان ميتحسبش */
+const touch=()=>Object.assign({s:internal?'test_internal':SRC},window.anasTouch?window.anasTouch():{});
+function beacon(o){const body=JSON.stringify(o),u='https://anas-wa.anasnehila.workers.dev/lead';
+ if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([body],{type:'text/plain'}))))fetch(u,{method:'POST',body,keepalive:true,mode:'no-cors'}).catch(()=>{})}
 function sendLead(c,keys){if(!LIVE)return;try{const it=keys.map(k=>({k:String(MILK_CODES[KEY[k].code]||KEY[k].code||''),n:KEY[k].name,q:CART[k],p:KEY[k].after||0}));
- const body=JSON.stringify({c,s:SRC,v:Math.round(it.reduce((a,x)=>a+x.p*x.q,0)),it}),u='https://anas-wa.anasnehila.workers.dev/lead';
- if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([body],{type:'text/plain'}))))fetch(u,{method:'POST',body,keepalive:true,mode:'no-cors'}).catch(()=>{})}catch(e){}}
+ beacon(Object.assign({c,ph:mobile((load('v2_where')||{}).ph),v:Math.round(it.reduce((a,x)=>a+x.p*x.q,0)),it},touch()))}catch(e){}}
 
 function list(key){
  let all=ITEMS.filter(i=>!i.hide&&!i.extra&&(key=='offers'?i.group!='xmas':i.group==key)),more=key=='offers'?[]:ITEMS.filter(i=>i.extra&&i.group==key);
@@ -417,7 +424,7 @@ function sumHTML(){const{w,items,f,open}=sums();if(!items)return'';
  +(open?`<p class="note">${T('فيه صنف سعره هيتأكد على واتساب')}</p>`:'')+(w.area&&f==null?`<p class="note">${T('سعر التوصيل هيتأكد على واتساب')}</p>`:'')}
 function message(code){const{l,w,items,f}=sums(),total=items&&items+(f||0);
  return T('السلام عليكم، عايز أطلب:')+'\n'+l.map(k=>`• ${CART[k]>1?CART[k]+' × ':''}${KEY[k].name}${KEY[k].after?` — ${KEY[k].after*CART[k]} ${T('ج')}`:''}`).join('\n')
- +(f!=null?`\n${T('التوصيل')}: ${f} ${T('ج')}`:'')+(total?`\n${T('الإجمالي')}: ${total} ${T('ج')}`:'')+(w.area?`\n${T('المنطقة')}: ${T(w.area)}`:'')+(w.pay?`\n${T('الدفع')}: ${T(w.pay)}`:'')+(w.addr?`\n${T('عنوان التوصيل')}: ${w.addr}`:'')+(code?`\n${T('رقم الطلب')} ${code}`:'')}
+ +(f!=null?`\n${T('التوصيل')}: ${f} ${T('ج')}`:'')+(total?`\n${T('الإجمالي')}: ${total} ${T('ج')}`:'')+(w.area?`\n${T('المنطقة')}: ${T(w.area)}`:'')+(w.pay?`\n${T('الدفع')}: ${T(w.pay)}`:'')+(mobile(w.ph)?`\n${T('الموبايل')}: ${mobile(w.ph)}`:'')+(w.addr?`\n${T('عنوان التوصيل')}: ${w.addr}`:'')+(code?`\n${T('رقم الطلب')} ${code}`:'')}
 function suggest(){const out=[];
  for(const k in CART)for(const c of REL[MILK_CODES[k]||k]||[]){const i=KEY[c];if(i&&!i.out&&!CART[c]&&!out.includes(i))out.push(i)}
  return out.slice(0,3)}
@@ -425,13 +432,14 @@ function cart(){const l=Object.keys(CART).filter(k=>KEY[k]),w=load('v2_where')||
  dlg.innerHTML=`<h3>${T('طلبك')}</h3>${l.map(k=>{const i=KEY[k];return `<div class="line"><span>${esc(i.name)}<br><b>${i.after?i.after*CART[k]+' '+T('ج'):''}</b></span><span class="qty"><button data-inc="${i.id}" aria-label="زوّد">+</button>${CART[k]}<button data-dec="${i.id}" aria-label="قلّل">−</button></span></div>`}).join('')||`<p style="padding:16px 0">${T('السلة فاضية')}</p>`}
  <div id="sums">${sumHTML()}</div>
  ${sg.length?`<p style="margin-top:10px;font-weight:600">${T('بياخدوا معاه')} 👇</p>${sg.map(i=>`<div class="sug"><span>${esc(i.name)} — ${i.after} ${T('ج')}</span><button data-sug="${i.id}">+ ${T('ضيف')}</button></div>`).join('')}`:''}
- ${l.length?`<select class="field" id="area" aria-label="المنطقة"><option value="">${T('اختار منطقتك')}</option>${areaOpts(w.area)}</select><select class="field" id="pay" aria-label="${T('طريقة الدفع')}"><option value="">${T('طريقة الدفع')}</option>${PAYS.map(p=>`<option value="${p}" ${p==w.pay?'selected':''}>${T(p)}</option>`).join('')}</select><input class="field" id="addr" placeholder="${T('العنوان (اختياري)')}" value="${esc(w.addr||'')}">`:''}
+ ${l.length?`<select class="field" id="area" aria-label="المنطقة"><option value="">${T('اختار منطقتك')}</option>${areaOpts(w.area)}</select><select class="field" id="pay" aria-label="${T('طريقة الدفع')}"><option value="">${T('طريقة الدفع')}</option>${PAYS.map(p=>`<option value="${p}" ${p==w.pay?'selected':''}>${T(p)}</option>`).join('')}</select><input class="field" id="addr" placeholder="${T('العنوان (اختياري)')}" value="${esc(w.addr||'')}"><input class="field" id="ph" type="tel" inputmode="tel" autocomplete="tel" required aria-label="${T('الموبايل')}" placeholder="${T('رقم الموبايل (علشان نأكد طلبك)')}" value="${esc(w.ph||'')}"><p class="note" id="pherr" role="alert" style="color:#c62828;display:none">${T('اكتب رقم موبايل صحيح من 11 رقم')}</p>`:''}
  <div class="row">${l.length?`<a class="btn wa" data-send target="_blank" rel="noopener" href="${waLink(message())}">${T('ابعت واتساب')}</a>`:''}<button class="ghost" data-close>${T('قفل')}</button></div>`;
  if(!dlg.open)dlg.showModal()}
 function change(i,d){CART[i.key]=(CART[i.key]||0)+d;if(CART[i.key]<1)delete CART[i.key];save('v2_cart',CART)}
 const page=()=>location.hash.slice(1)||'home';
-dlg.addEventListener('input',e=>{if(!['area','addr','pay'].includes(e.target.id))return;
- save('v2_where',{area:area.value,addr:addr.value,pay:pay.value});document.getElementById('sums').innerHTML=sumHTML();const a=dlg.querySelector('[data-send]');if(a)a.href=waLink(message())});
+dlg.addEventListener('input',e=>{if(!['area','addr','pay','ph'].includes(e.target.id))return;
+ if(e.target.id==='ph')pherr.style.display='none';
+ save('v2_where',{area:area.value,addr:addr.value,pay:pay.value,ph:ph.value});document.getElementById('sums').innerHTML=sumHTML();const a=dlg.querySelector('[data-send]');if(a)a.href=waLink(message())});
 let searchT;q.addEventListener('input',()=>{Q=q.value.trim();draw();scrollTo(0,0);clearTimeout(searchT);if(Q.length>=2)searchT=setTimeout(()=>track('search',{search_term:Q}),1200)});
 
 addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-zoom],[data-chip],[data-need],[data-cart],[data-close],[data-inc],[data-dec],[data-sug],[data-send],[data-again],[data-pick],[data-more],#cartTop');
@@ -443,7 +451,8 @@ addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-zoom],[d
  else if('need'in d){NEED=d.need;vt(draw)}
  else if('close'in d)dlg.close();
  else if('inc'in d||'dec'in d||'sug'in d){change(ITEMS[d.inc??d.dec??d.sug],'dec'in d?-1:1);cart();draw()}
- else if('send'in d){const keys=Object.keys(CART).filter(k=>KEY[k]),c=newOrderCode();t.href=waLink(message(c));sendLead(c,keys);
+ else if('send'in d){if(!mobile((document.getElementById('ph')||{}).value)){e.preventDefault();pherr.style.display='block';ph.focus();return}
+  const keys=Object.keys(CART).filter(k=>KEY[k]),c=newOrderCode();t.href=waLink(message(c));sendLead(c,keys);
   track('generate_lead',{method:'whatsapp_order',order_id:c,currency:'EGP',value:keys.reduce((a,k)=>a+(KEY[k].after||0)*CART[k],0),items:keys.map(k=>({item_id:KEY[k].code||k,item_name:KEY[k].name,quantity:CART[k]}))});
   save('v2_last',Object.entries(CART));setTimeout(()=>{dlg.close();showSave('order')},2500)}
  else if('pick'in d){const l=picks();l.forEach(i=>{if(!CART[i.key]&&!i.out)change(i,1)});track('pick_order_click',{item_id:l.map(i=>i.code).join(',')});draw();cart()}
@@ -459,6 +468,14 @@ savec.addEventListener('click',e=>{if(e.target.closest('[data-sx]')){savec.class
  else if(e.target.closest('[data-ssave]')){sv('saved');track('save_contact')}
  else if(e.target.closest('[data-ssub]')){sv('sub');track('subscribe_whatsapp');setTimeout(()=>savec.classList.remove('on'),800)}});
 setTimeout(()=>showSave('time'),20000);if(PRM.get('save'))setTimeout(()=>{sv('');showSave('test')},1500);
+/* أزرار الواتساب التانية (اطلب/اسأل): كود في آخر الرسالة + تسجيل، علشان تتحسب لو الكود اتكتب في الفاتورة. كود واحد للزيارة. */
+let chatCode='';
+addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');
+ if(!a||!LIVE||internal||a.matches('[data-send],[data-ssub]'))return;
+ try{const u=new URL(a.href);let t=u.searchParams.get('text');if(!t)return;
+  const first=!chatCode;if(first)chatCode=newOrderCode();
+  if(!t.includes(chatCode)){t+=`\n${T('رقم الطلب')} ${chatCode}`;u.search='?text='+encodeURIComponent(t);a.href=u.href}
+  if(first)beacon(Object.assign({c:chatCode,chat:1},touch()))}catch(err){}},true);
 addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
  if(a.dataset.wa)track('whatsapp_click',{where:a.dataset.wa});
  else if(a.href.startsWith('tel:'))track('phone_call',{number:a.getAttribute('href').slice(4)});
