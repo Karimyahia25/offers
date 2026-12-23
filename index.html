@@ -56,7 +56,7 @@ header nav a{padding:9px 14px;border-radius:30px;font-weight:600}
 header nav a.on{background:var(--navy);color:#fff}
 
 /* أول شاشة: طبقات بعمق */
-.hero{position:relative;margin-top:12px;border-radius:28px;overflow:hidden;perspective:900px;min-height:440px;display:flex;align-items:flex-end;background:var(--navy);color:#fff}
+.hero{position:relative;margin-top:12px;border-radius:28px;overflow:hidden;perspective:900px;min-height:350px;display:flex;align-items:flex-end;background:var(--navy);color:#fff}
 .hero .ph{position:absolute;inset:-24px;background:url(/img/storefront-800.jpg) center/cover;transform:translate3d(var(--px,0),var(--py,0),0) scale(1.06);transition:transform .25s ease-out}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,43,78,.05) 20%,rgba(13,43,78,.94) 78%)}
 .hero .in{position:relative;z-index:2;padding:22px;width:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
@@ -164,6 +164,7 @@ dialog .field{margin-top:8px;border-radius:16px}
 .hsoc svg{width:20px;height:20px;fill:var(--navy)}
 .paybox{background:#fff;border-radius:22px;padding:14px;margin-top:20px;text-align:center}
 .paybox div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:8px}.paybox img{height:24px}
+.rx{background:#fff;border-radius:22px;padding:12px;margin-top:12px;text-align:center;border:2px solid #1fae54;box-shadow:0 10px 24px rgba(31,174,84,.18)}.rx b{display:block;font:800 19px/1.5 Alexandria}.rx p{margin:4px 0 12px;font-size:14px;line-height:1.7}.rx .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rx .btn{min-height:54px;font-size:15px;padding:0 8px}.btn.wa.line{background:#fff;color:#0f7a3b;box-shadow:inset 0 0 0 2px #1fae54}
 .tools{text-align:center}.tools .btn{font-size:13px;padding:0 8px}
 .full{width:100%;margin-top:12px}
 .pick{border:3px solid var(--yel);border-radius:26px;padding:0 10px 12px;margin-top:12px}
@@ -220,7 +221,7 @@ const EN={'الرئيسية':'Home','العروض':'Offers','الأم والطف
 'طلبك':'Your order','السلة فاضية':'Your cart is empty','الإجمالي':'Total','بياخدوا معاه':'Often bought together','ضيف':'Add','اختار منطقتك':'Choose your area','العنوان (اختياري)':'Address (optional)','ابعت واتساب':'Send on WhatsApp','قفل':'Close',
 'السلام عليكم، عايز أطلب:':'Hello, I would like to order:','المنطقة':'Area','عنوان التوصيل':'Address','رقم الطلب':'Order no.','الموبايل':'Mobile','رقم الموبايل (علشان نأكد طلبك)':'Mobile number (to confirm your order)','اكتب رقم موبايل صحيح من 11 رقم':'Enter a valid 11-digit mobile number','الخصوصية':'Privacy','توصيل':'delivery','التوصيل':'Delivery','الأصناف':'Items','الدفع':'Payment','طريقة الدفع':'Payment method','فيزا / ماستركارد':'Visa / Mastercard','فودافون كاش':'Vodafone Cash','إنستاباي':'InstaPay','فيه صنف سعره هيتأكد على واتساب':'One item price will be confirmed on WhatsApp','سعر التوصيل هيتأكد على واتساب':'Delivery fee will be confirmed on WhatsApp','من':'From','السلام عليكم، عايز أسأل عن:':'Hello, I want to ask about:','السلام عليكم، عايز أطلب':'Hello, I would like to order',
 'اطلب دلوقتي':'Order now','اللي طلبته':'What you asked for','العرض ده خلص':'This offer has ended','بيخلص قريب':'Ending soon','باقي':'Left','يوم':'days','لحد':'Until',
-'أدوات تفيدك':'Handy tools','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','ضيف المرحلة المناسبة للسلة':'Add the right stage to your cart','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
+'أدوات تفيدك':'Handy tools','عندك روشتة أو عايز حاجة؟':'Have a prescription or need something?','صوّرها وابعتها، وإحنا نجهزها ونوصلك لحد باب بيتك':'Snap it and send it, we prepare it and deliver to your door','ابعت الروشتة':'Send prescription','السلام عليكم، عايز أبعت صورة الروشتة':'Hello, I want to send a photo of my prescription','حاسبة البيبي':'Baby calculator','قسم التغذية':'Nutrition','ج':'EGP','ضيف المرحلة المناسبة للسلة':'Add the right stage to your cart','حفاضات':'Diapers','متوفر عندنا':'In stock','عرض المزيد':'Show more','فيتامينات':'Vitamins','عناية بالشعر':'Hair care','عناية بالبشرة والجسم':'Skin & body','عطور ومزيلات عرق':'Perfumes & deodorants','عناية بالفم والأسنان':'Oral care','مكياج وأظافر وعناية بالشفاه':'Makeup, nails & lips','ألبان الأطفال':'Baby formula','عناية بالطفل':'Baby care','حفاضات وعناية بالطفل':'Diapers & baby care','عناية بالبشرة':'Skin care',
 'عايز توصلك عروضنا أول بأول على واتساب؟':'Get our offers on WhatsApp?','احفظ الرقم':'Save number','اشترك في العروض على واتساب':'Subscribe on WhatsApp','السلام عليكم، عايز أشترك في عروض الصيدلية':'Hello, please add me to your offers list'};
 const T=x=>L==='en'?(EN[x]||x):x;
 document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
@@ -290,8 +291,9 @@ ${pickHTML()}
 <section class="hero" id="hero"><div class="ph"></div><div class="in">
  <h1>${T('صيدليتك اللي')} <em>${T('عارفاك')}</em></h1>
  <p>${T('فاتحين 24 ساعة ونوصلك لحد باب بيتك. ابعت طلبك واتساب.')}</p>
- <div class="btns"><a class="btn wa" data-wa="hero" target="_blank" rel="noopener" href="${hello()}">${T('اطلب على واتساب')}</a><a class="btn y" href="#offers">${T('شوف العروض')}</a></div>
+ <div class="btns"><a class="btn y" href="#offers">${T('شوف العروض')}</a></div>
 </div></section>
+<div class="rx"><b>${T('عندك روشتة أو عايز حاجة؟')}</b><p>${T('صوّرها وابعتها، وإحنا نجهزها ونوصلك لحد باب بيتك')}</p><div class="row"><a class="btn wa" data-wa="rx" target="_blank" rel="noopener" href="${waLink(T('السلام عليكم، عايز أبعت صورة الروشتة'))}">📸 ${T('ابعت الروشتة')}</a><a class="btn wa line" data-wa="hero" target="_blank" rel="noopener" href="${hello()}">💬 ${T('اطلب على واتساب')}</a></div></div>
 ${SOC}
 ${again()}
 ${soon.length?`<div class="soon"><div class="sec-h"><h2>⏳ ${T('بيخلص قريب')}</h2></div><div class="grid">${soon.slice(0,4).map(card).join('')}</div></div>`:''}
