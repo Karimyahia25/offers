@@ -4,6 +4,7 @@
 <h1 style="font-size:22px">لوحة التحكم اتنقلت لعنوان جديد</h1>
 <p id="t">علشان المفاتيح تبقى بعيدة عن الموقع العام.</p>
 <button id="go" style="border:0;border-radius:10px;background:#0e8f8f;color:#fff;font:700 17px inherit;font-family:inherit;padding:14px 24px;min-height:48px;cursor:pointer">افتح اللوحة الجديدة</button>
+<p id="alt" hidden><button id="wipe" style="border:1.5px solid #0e8f8f;border-radius:10px;background:#fff;color:#0a6e6e;font:inherit;font-weight:700;padding:10px 18px;min-height:44px;cursor:pointer">امسح المفاتيح من هنا وهكتبها بإيدي هناك</button></p>
 <p style="font-size:14px;color:#5b6b7b">احفظ العنوان الجديد:<br><bdi>anas-admin.anasnehila.workers.dev</bdi></p>
 <script>
 /* (24/12) بينقل المفاتيح للعنوان الجديد مرة واحدة، وبعد التأكيد بيمسحها من هنا */
@@ -11,11 +12,16 @@
   var N = "https://anas-admin.anasnehila.workers.dev", K = ["cp_key", "idn_tok", "idn_repo"], old = {}, w = null;
   try { K.forEach(function (k) { var v = localStorage.getItem(k); if (v) old[k] = v; }); } catch (e) {}
   var has = Object.keys(old).length > 0;
-  document.getElementById("go").onclick = function () { if (has) w = window.open(N + "/move", "_blank"); if (!w) location.href = N + "/"; };
+  function say(m) { document.getElementById("t").textContent = m; }
+  function wipe() { K.concat("cp_url").forEach(function (k) { localStorage.removeItem(k); }); has = false; }
+  document.getElementById("go").onclick = function () { if (!has) { location.href = N + "/"; return; }
+    w = window.open(N + "/move", "_blank");
+    if (!w) { say("المتصفح منع النافذة الجديدة. اسمح بيها ودوس تاني، أو اختار التاني تحت."); document.getElementById("alt").hidden = false; } };
+  document.getElementById("wipe").onclick = function () { if (confirm("لازم يكون معاك المفتاح علشان تكتبه في العنوان الجديد. نمسحه من هنا؟")) { wipe(); location.href = N + "/"; } };
   addEventListener("message", function (e) {
     if (e.origin !== N || !w || e.source !== w || !e.data) return;
     if (e.data.type === "admin-ready") w.postMessage({ type: "admin-keys", keys: old }, N);
-    if (e.data.type === "admin-moved") { K.concat("cp_url").forEach(function (k) { localStorage.removeItem(k); }); has = false; w = null; document.getElementById("t").textContent = "✅ المفاتيح اتنقلت واتمسحت من هنا. تقدر تقفل الصفحة دي."; }
+    if (e.data.type === "admin-moved") { wipe(); w = null; say("✅ المفاتيح اتنقلت واتمسحت من هنا. تقدر تقفل الصفحة دي."); }
   });
 })();
 </script></body></html>
