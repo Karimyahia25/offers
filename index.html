@@ -245,7 +245,7 @@ const ask=n=>waLink(T('السلام عليكم، عايز أسأل عن:')+' '+n
 const hello=()=>waLink(T('السلام عليكم، عايز أطلب'));
 const NEEDS=[['شعر وبشرة',/HAIR|SKIN|BIOVITA|PERFECTIL|BIOTIN|COLLAGEN|GLOW/i],['عضم ومفاصل',/D3|DEP|D\.DEP|OSS|CALC|JOINT|COLLAGEN|ENERA/i],['مناعة',/ZINC\b|C-|VITAMIN ?C|IMMU|BLACK SEED/i],['أطفال',/KIDS|CHICKS|CHICHS|SUPER KIDS/i],['رجالة',/\bMAN\b|FOR MEN|OMEGAL MAN/i],['ستات',/WOMAN|WOMEN|PERFECTIL/i],['ذاكرة وقلب',/OMEGA|Q10/i],['أعصاب ونوم',/MAGN|MILGA|MELATONIN/i],['حديد',/IRON/i],['فيتامينات عامة',/CENTRUM (ADULT|ENERGY|SILVER)|CENTRUM$|LIMITLESS POWER|VITAMIN E/i]];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function csv(t){const R=[[]];let c='',q=false;
  for(let i=0;i<t.length;i++){const h=t[i];
@@ -275,7 +275,7 @@ setInterval(()=>document.querySelectorAll('.ends[data-end] b').forEach(b=>b.text
 const actBtn=i=>i.out?`<a class="ask" href="${ask(i.name)}">${T('ناقص؟ ابعتلنا واتساب')}</a>`:`<button class="add ${CART[i.key]?'in':''}" data-add="${i.id}">${CART[i.key]?'✓ '+T('في السلة'):'🛒 '+T('ضيف للسلة')}</button>`;
 function card(i,n){return `<article class="card" style="--i:${Math.min(n,12)}">
  ${pct(i)?`<span class="off" dir="ltr">-${pct(i)}%</span>`:''}
- <div class="pic" data-zoom="${i.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${i.img}" alt="${esc(i.name)}" onerror="this.parentNode.classList.add('noimg');this.replaceWith('${i.group=='vit'?'💊':'🧴'}')"></div>
+ <div class="pic" data-zoom="${i.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(i.img)}" alt="${esc(i.name)}" onerror="this.parentNode.classList.add('noimg');this.replaceWith('${i.group=='vit'?'💊':'🧴'}')"></div>
  <h3>${esc(i.name)}</h3>${price(i)}${endsHTML(i)}
  ${actBtn(i)}</article>`}
 
@@ -390,7 +390,7 @@ function ring(){
  const el=document.getElementById('ring'),st=document.getElementById('stage');
  const top=ITEMS.filter(i=>!i.stock&&pct(i)&&i.img).sort((a,b)=>(b.group=='vit')-(a.group=='vit')||pct(b)-pct(a)).slice(0,10);
  const N=top.length,step=360/N,R=Math.round(100/Math.tan(Math.PI/N))+20;
- el.innerHTML=top.map(i=>`<div class="face"><div data-zoom="${i.id}"><img src="${i.img}" alt="${esc(i.name)}" draggable="false"></div><b>${esc(i.name)}</b>${price(i)}</div>`).join('');
+ el.innerHTML=top.map(i=>`<div class="face"><div data-zoom="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" draggable="false"></div><b>${esc(i.name)}</b>${price(i)}</div>`).join('');
  const F=[...el.children];let a=0,v=still?0:.18,x=null,moved=0;
  const paint=()=>{el.style.transform=`translateZ(${-R}px) rotateY(${a}deg)`;
   F.forEach((f,n)=>{const c=Math.cos((n*step+a)*Math.PI/180);f.style.transform=`rotateY(${n*step}deg) translateZ(${R}px)`;f.style.opacity=.25+.75*Math.max(0,c)})};
@@ -407,7 +407,7 @@ addEventListener('hashchange',()=>{CHIP='';NEED='';SHOWN=24;Q='';q.value='';vt((
 
 function zoom(id){const i=ITEMS[id];
  track('img_zoom',{item_id:i.code,item_name:i.name});
- dlg.innerHTML=`<img src="${i.img}" alt=""><h3>${esc(i.name)}</h3><p style="color:var(--mut)">${esc(i.desc)}</p>${price(i)}
+ dlg.innerHTML=`<img src="${esc(i.img)}" alt=""><h3>${esc(i.name)}</h3><p style="color:var(--mut)">${esc(i.desc)}</p>${price(i)}
  <div class="row">${actBtn(i)}<button class="ghost" data-close>${T('قفل')}</button></div>`;
  dlg.showModal()}
 const NEAR=['المعمورة الشاطئ','المعمورة البلد','المندرة','الإصلاح','أبو قير','المنتزه'],OTHER='منطقة تانية';
@@ -523,14 +523,17 @@ function endOf(v){let m,d;
  return d||null}
 const expired=v=>{const d=endOf(v);return d?d<new Date():false};
 function imgUrl(v){if(!v)return'';const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
- return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`:/^https?:/.test(v)?v:'/img/'+v}
+ return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`:/^https?:/i.test(v)?(/^https:\/\/(lh3\.googleusercontent\.com|anasnehila\.com)\/[\w\-./?=&%:]*$/.test(v)?v:''):/^[\w\-./]+$/.test(v)&&!v.includes('..')?'/img/'+v:''}
+/* شيت العروض: نسخة سريعة من سيرفرنا (بتتحدّث لوحدها)، ولو اتأخرت أو وقعت ← جوجل مباشرة */
+const getSheet=()=>Promise.race([get('https://anas-comments.anasnehila.workers.dev/sheet'),new Promise(r=>setTimeout(r,2500,''))]).then(t=>t.includes('الاسم')?t:get(SHEET_CSV_URL+'&t='+now));
 const now=Date.now();
 /* نفس مصادر الموقع الحالي: شيت العروض + products.csv + عروض لوحة التحكم + المكملات المتاحة في المخزون */
-Promise.all([get(SHEET_CSV_URL+'&t='+now),get('/products.csv?'+now),get('/offers.csv?'+now),get('/stock.json?'+now),get('/nutrition/supplements.json?'+now),get('/related.json?'+now),get('/catalog.csv?'+now)])
+Promise.all([getSheet(),get('/products.csv?'+now),get('/offers.csv?'+now),get('/stock.json?'+now),get('/nutrition/supplements.json?'+now),get('/related.json?'+now),get('/catalog.csv?'+now)])
 .then(([sheet,own,adm,stk,sup,rel,cat])=>{
  try{REL=JSON.parse(rel)}catch(e){}
- const offers=[sheet,own,adm].flatMap(t=>t?csv(t):[]).filter(r=>(r['النوع']!='منتج'||(r['ظاهر']=='نعم'&&r['الفئة']=='حفاضات وعناية بالطفل'))&&r['الاسم']&&r['ظاهر']!='لا'&&!expired(r['ينتهي']||''))
- .map(r=>{const e=k=>(L==='en'&&r[k+' EN'])||r[k]||'';return{name:e('الاسم'),desc:e('الوصف'),before:+r['السعر قبل']||0,after:+r['السعر بعد']||0,cat:CATS[r['الفئة'].toUpperCase()]||r['الفئة'],raw:r['الفئة'],promo:e('العرض'),group:(r['قسم']||'').toLowerCase()==='xmas'?'xmas':groupOf(r),img:imgUrl(r['الصورة']),code:r['الكود'],end:endOf(r['ينتهي']||'')}});
+ /* ملف بايظ أو صف ناقص يتساب لوحده، والباقي يظهر */
+ const offers=[sheet,own,adm].flatMap(t=>{try{return t?csv(t):[]}catch(e){return[]}}).filter(r=>(r['النوع']!='منتج'||(r['ظاهر']=='نعم'&&r['الفئة']=='حفاضات وعناية بالطفل'))&&r['الاسم']&&r['ظاهر']!='لا'&&!expired(r['ينتهي']||''))
+ .map(r=>{const e=k=>(L==='en'&&r[k+' EN'])||r[k]||'';return{name:e('الاسم'),desc:e('الوصف'),before:+r['السعر قبل']||0,after:+r['السعر بعد']||0,cat:CATS[(r['الفئة']||'').toUpperCase()]||r['الفئة']||'متوفر كمان',raw:r['الفئة']||'',promo:e('العرض'),group:(r['قسم']||'').toLowerCase()==='xmas'?'xmas':groupOf(r),img:imgUrl(r['الصورة']),code:r['الكود'],end:endOf(r['ينتهي']||'')}});
  if(!offers.length)throw 0;
  for(const i of offers)if(/MOLFIX|PAMPERS|حفاض|بامبرز/i.test(i.name+' '+i.raw)){i.cat='حفاضات';i.group='baby'}
  let ok=new Set();try{ok=new Set(JSON.parse(sup))}catch(e){}
