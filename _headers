@@ -1,0 +1,17 @@
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Access-Control-Allow-Origin: *
+
+/img/*
+  Cache-Control: public, max-age=86400
+
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+https://anas-site.anasnehila.workers.dev/*
+  X-Robots-Tag: noindex

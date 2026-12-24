@@ -1,0 +1,6 @@
+CNAME
+wrangler.jsonc
+.assetsignore
+.git
+node_modules
+.wrangler
