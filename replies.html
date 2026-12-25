@@ -68,6 +68,7 @@ header b{color:var(--yel)}
 <header><div class="wrap">
   <h1>ردود الكومنتات</h1>
   <p>تحت الكومنت: <b>Reply</b> ← الرد العلني · في الخاص: <b>Send message</b> ← رسالة المنتج (رسالة واحدة بس)</p>
+  <p>🍼 سأل على لبن؟ ابعت <b>«الماركة كاملة»</b> على طول (كل المراحل والأحجام بأسعار السيستم دلوقتي) — <b>السعر الأول</b>، ومتسألش «مرحلة كام؟» قبل ما تبعته.</p>
 </div></header>
 <div class="wrap" id="grid"></div>
 
@@ -395,6 +396,36 @@ Limitless Woman Multigummies
 const MONTHLY = "*🔥 يوجد خصومات على العلاج الشهري تصل لـ 15% 🔥*";
 REPLIES.forEach(r => { r.text += "\n\n" + MONTHLY; });
 const $ = s => document.querySelector(s);
+/* (25/12 طلبه) رد كامل لكل ماركة لبن — بيتعمل وقت فتح الصفحة من stock.json الحي (كل المراحل والأحجام، حتى اللي رصيده صفر: ممنوع «مش متوفر»).
+   المراجعة: عميل سأل بيبيلاك 2 اتبعتله رد هيرو، وموظف بيسأل «مرحلة كام؟» من غير سعر والعميل بيستنى ساعات. */
+const FULL = [["hero","Hero","هيرو",1],["bebelac","Bebelac","بيبيلاك",2],["nan","Nan","نان",4],["s26","S-26","S26",3],["aptamil","Aptamil","أبتاميل",9],
+  ["nestogen","Nestogen","نستوجين",7],["lacto","Lacto","لاكتو",8],["nactalia","Nactalia","ناتاليا",10],["pediamil","Pediamil","بيدياميل",11],["pediasure","PediaSure","بيدياشور",12]];
+const FVAR = {"":"عادي",nutradefense:"Nutradefense",nutrasense:"Nutrasense",lf:"LF",ar:"AR",digest:"Digest",ha:"HA",feh:"FEH",comfort:"Comfort",ec:"EC",
+  premature:"Premature (للمبتسرين)",advance:"Advance",advanced:"Advanced",gold:"Gold",progold:"Pro Gold",argold:"AR Gold",ac:"AC",completevanilla:"Complete فانيليا",completechocolate:"Complete شوكولاتة"};
+function brandGroups(items, key) {
+  const g = new Map();
+  for (const r of items) {
+    if (!(r.length > 5 && /milk/.test(r[5]) && String(r[1]).toLowerCase().split(/\s+/)[0] === key && !/fruits/i.test(r[1]))) continue;
+    let n = String(r[1]).toLowerCase().replace(/\(\s*(\d)\s*\)/g, " $1 ").replace(/new price|baby junior|\bbaby\b|\bmilk\b|\boptipro\b/g, " ").replace(/\badvanc\b/g, "advance");
+    const m = n.match(/\b(\d{3})\s*(?:gm|g|ml|mg)\b/) || n.match(/\((\d{3})g\)/);
+    const sz = m ? +m[1] : 0;
+    n = n.replace(/\b\d{3}\s*(gm|g|ml|mg)\b|\(\s*\d+g\s*\)|\bmilk\d+g\b/g, " ").replace(/^\S+/, "");
+    const st = (n.match(/(^|\s)([1-3])(?=\s|$)/) || [])[2] || "";
+    const v = n.replace(/(^|\s)[1-3](?=\s|$)/g, " ").replace(/\s+/g, "");
+    const odd = sz && (sz < 380 || sz > 450) ? sz : 0;
+    const k = v + "|" + odd + "|" + r[4];
+    if (!g.has(k)) g.set(k, { v, odd, after: r[4], before: r[2], st: [] });
+    if (st && !g.get(k).st.includes(st)) g.get(k).st.push(st);
+  }
+  return [...g.values()].sort((a, b) => (b.v === "") - (a.v === "") || a.after - b.after);
+}
+function brandText(items, key, label) {
+  const gs = brandGroups(items, key);
+  if (!gs.length) return null;
+  const lines = gs.map(x => `🍼 ${(FVAR[x.v] ?? x.v.toUpperCase())}${x.st.length ? " " + x.st.sort().join(" و ") : ""}${x.odd ? ` (${x.odd} جرام)` : ""}: ${x.after} جنيه${x.before > x.after ? " بدل " + x.before : ""}`);
+  return { from: Math.min(...gs.map(x => x.after)), text: ["أهلاً بحضرتك 🌿", `أسعار لبن ${label} عندنا بعد الخصم 👇`, "", ...lines, "",
+    `قولّنا ${key === "pediasure" ? "النوع" : "المرحلة"} والعدد ونجهزهولك ونوصله لحد باب بيتك 🛵`, "كل الألبان وأسعارها: " + SITE + "milk/?src=fb_saved&o=milk5", "", MONTHLY].join("\n") };
+}
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* المعاينة: من غير التحية ومن غير اللينكات علشان يبان المهم */
 const preview = t => t.replace(/^أهلاً بحضرتك 🌿\n/, "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
@@ -415,13 +446,27 @@ const ROW = {2:3, 7:4, 8:4, 9:4, 10:4};   /* بيبيلاك جنب S26 · نست
 const ORD = [1, 3, 2, 4, 7, 8, 9, 10];   /* ترتيب الكروت جوه الصف */
 const rowOf = r => r.row || ROW[r.g] || r.g;
 /* (19/12 طلبه) فوق: ليمتلس كله + Perfectil في صفين، تحتهم بيوفيتا/أوميجا آر إكس/تشكس/إينيرا، وبعدين مولفيكس/إيفرزين/كابيكسي/فاكيشن، وبعدين الألبان */
-const TOP = ["lim", "sup", "misc"];
+const TOP = ["full", "lim", "sup", "misc"];   /* (25/12) الماركات كاملة فوق خالص */
 const rows = [...new Set(REPLIES.map(rowOf))].sort((a, b) => (TOP.includes(a) ? TOP.indexOf(a) : 99) - (TOP.includes(b) ? TOP.indexOf(b) : 99));
 /* ترتيب جوه الصف: الألبان بـ ORD، والباقي بالترتيب المطلوب */
 const SUP = ["بيوفيتا جامي", "أوميجا آر إكس جامي", "تشكس للأطفال", "إينيرا شوتس"];
 const inRow = (a, b) => a.row === "sup" ? SUP.indexOf(a.name) - SUP.indexOf(b.name) : a.row === "lim" ? (a.name === "Perfectil") - (b.name === "Perfectil") : ORD.indexOf(a.g) - ORD.indexOf(b.g);
-$("#grid").innerHTML = rows.map(g =>
-  `<div class="grid grow">${REPLIES.map((r, i) => [r, i]).filter(([r]) => rowOf(r) === g).sort((a, b) => inRow(a[0], b[0])).map(([r, i]) => tile(r, i)).join("")}</div>`).join("");
+const FULLN = FULL.map(f => f[2] + " — كاملة");
+const inRow2 = (a, b) => a.row === "full" ? FULLN.indexOf(a.name) - FULLN.indexOf(b.name) : inRow(a, b);
+function render() {
+  const rs = [...new Set(REPLIES.map(rowOf))].sort((a, b) => (TOP.includes(a) ? TOP.indexOf(a) : 99) - (TOP.includes(b) ? TOP.indexOf(b) : 99));
+  $("#grid").innerHTML = rs.map(g =>
+    `${g === "full" ? '<p style="margin:4px 2px;font:800 14px Alexandria,sans-serif;color:var(--g9)">🍼 الماركة كاملة — بأسعار السيستم دلوقتي</p>' : ""}<div class="grid grow">${REPLIES.map((r, i) => [r, i]).filter(([r]) => rowOf(r) === g).sort((a, b) => inRow2(a[0], b[0])).map(([r, i]) => tile(r, i)).join("")}</div>`).join("");
+}
+render();
+fetch(SITE + "stock.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  const items = d.items || d;
+  for (const [key, label, ar, g] of FULL) {
+    const b = brandText(items, key, label);
+    if (b) REPLIES.push({ g, row: "full", name: ar + " — كاملة", price: "من " + b.from, text: b.text });
+  }
+  render();
+}).catch(e => console.log("stock.json failed:", e));
 
 async function copy(i, btn){
   const text = REPLIES[i].text;
