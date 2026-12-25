@@ -150,6 +150,7 @@ dialog img{width:100%;max-height:52vh;object-fit:contain}
 .askbox{background:#fff;border-radius:22px;padding:18px;text-align:center;margin:16px 0;box-shadow:0 8px 22px rgba(13,43,78,.1)}
 .askbox p{margin-bottom:10px;font-weight:600}
 .ask{margin-top:8px;min-height:46px;border-radius:30px;border:2px solid #17924a;color:#0f7a3b;font-weight:600;display:grid;place-items:center;font-size:13px}
+.ask.notify{background:#fff8e1;border-color:#d99a00;color:#7a5200}.ask2{display:block;text-align:center;font-size:12px;color:#0f7a3b;text-decoration:underline;margin-top:6px;min-height:24px;line-height:24px}
 .again{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:22px;padding:14px 16px;margin-top:16px;box-shadow:0 8px 22px rgba(13,43,78,.1);font-size:13px}
 .again .add{margin:0;padding:0 18px;white-space:nowrap}
 .qty{display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -212,7 +213,7 @@ let L='ar';try{L=PRM.get('lang')||localStorage.getItem('anas_lang')||'ar'}catch(
 const EN={'الرئيسية':'Home','العروض':'Offers','الأم والطفل':'Mother & Baby','الفيتامينات':'Vitamins','العناية':'Care','العطور':'Perfumes','العنوان':'Visit us','الكريسماس':'Christmas','السلة':'Cart',
 'شعر وبشرة':'Hair & skin','عضم ومفاصل':'Bones & joints','مناعة':'Immunity','أطفال':'Kids','رجالة':'Men','ستات':'Women','ذاكرة وقلب':'Memory & heart','أعصاب ونوم':'Nerves & sleep','حديد':'Iron','فيتامينات عامة':'Multivitamins',
 'المعمورة الشاطئ':'El Maamoura Beach','المعمورة البلد':'El Maamoura El Balad','المندرة':'Mandara','الإصلاح':'El Eslah','أبو قير':'Abu Qir','المنتزه':'Montaza','منطقة تانية':'Other area',
-'ضيف للسلة':'Add to cart','في السلة':'In cart','ناقص؟ ابعتلنا واتساب':'Out of stock? Message us','متوفر كمان':'Also available','الكل':'All','صيدليتك اللي':'Your pharmacy that','عارفاك':'knows you',
+'ضيف للسلة':'Add to cart','في السلة':'In cart','ناقص؟ ابعتلنا واتساب':'Out of stock? Message us','بلّغني لما يوصل':'Notify me when it arrives','أو اسألنا واتساب':'or ask us on WhatsApp','متوفر كمان':'Also available','الكل':'All','صيدليتك اللي':'Your pharmacy that','عارفاك':'knows you',
 'فاتحين 24 ساعة ونوصلك لحد باب بيتك. ابعت طلبك واتساب.':'Open 24 hours, delivered to your door. Send your order on WhatsApp.','اطلب على واتساب':'Order on WhatsApp','شوف العروض':'See offers','أقوى العروض':'Top offers','الأقسام':'Sections',
 'كل العروض':'All offers','عرض':'offers','ألبان وحفاضات':'Formula & diapers','ليمتلس وأكتر':'Limitless & more','شعر وبشرة وأسنان':'Hair, skin & teeth','برفانات ومزيلات':'Perfumes & deodorants','عروض الموسم':'Season offers',
 'اختار من العروض':'Pick from offers','ابعت الطلب واتساب':'Send it on WhatsApp','يوصلك لحد باب بيتك':'Delivered to your door','اطلب تاني':'Order again','ضيفهم':'Add them',
@@ -272,7 +273,10 @@ const endsHTML=i=>{if(!i.end)return'';const d=daysLeft(i);
  if(d<=3)return `<small class="ends" data-end="${+i.end}">${T('باقي')} <b>${hms(i.end-Date.now())}</b></small>`;
  return `<small class="ends soft">${d<=14?`${T('باقي')} ${d} ${T('يوم')}`:`${T('لحد')} ${i.end.toLocaleDateString(L==='en'?'en-GB':'ar-EG',{day:'numeric',month:'long'})}`}</small>`};
 setInterval(()=>document.querySelectorAll('.ends[data-end] b').forEach(b=>b.textContent=hms(b.parentNode.dataset.end-Date.now())),1000);
-const actBtn=i=>i.out?`<a class="ask" href="${ask(i.name)}">${T('ناقص؟ ابعتلنا واتساب')}</a>`:`<button class="add ${CART[i.key]?'in':''}" data-add="${i.id}">${CART[i.key]?'✓ '+T('في السلة'):'🛒 '+T('ضيف للسلة')}</button>`;
+/* (25/12، طلبه) «بلّغني لما يوصل»: الصنف اللي رصيده صفر ← رسالة جاهزة للرقم الرسمي (مش 012 — الأوتوماتيك شغال عليه بس، قراره) ← السيرفر بيبعتله «الصنف وصل» أول ما الرصيد يدخل. النص لازم يفضل كده (الـ Worker بيقراه بـ WANT_RE) */
+const NOTIFY_WA='201050822954';
+const notifyLink=i=>`https://wa.me/${NOTIFY_WA}?text=${encodeURIComponent('🔔 بلّغوني لما يوصل: '+i.name+' — كود '+i.code)}`;
+const actBtn=i=>i.out?(/^\d{1,10}$/.test(String(i.code||''))?`<a class="ask notify" href="${notifyLink(i)}" target="_blank" rel="noopener" onclick="track('notify_click',{item_id:'${i.code}'})">🔔 ${T('بلّغني لما يوصل')}</a><a class="ask2" href="${ask(i.name)}">${T('أو اسألنا واتساب')}</a>`:`<a class="ask" href="${ask(i.name)}">${T('ناقص؟ ابعتلنا واتساب')}</a>`):`<button class="add ${CART[i.key]?'in':''}" data-add="${i.id}">${CART[i.key]?'✓ '+T('في السلة'):'🛒 '+T('ضيف للسلة')}</button>`;
 function card(i,n){return `<article class="card" style="--i:${Math.min(n,12)}">
  ${pct(i)?`<span class="off" dir="ltr">-${pct(i)}%</span>`:''}
  <div class="pic" data-zoom="${i.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(i.img)}" alt="${esc(i.name)}" onerror="this.parentNode.classList.add('noimg');this.replaceWith('${i.group=='vit'?'💊':'🧴'}')"></div>
