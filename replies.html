@@ -399,7 +399,7 @@ const $ = s => document.querySelector(s);
 /* (25/12 طلبه) رد كامل لكل ماركة لبن — بيتعمل وقت فتح الصفحة من stock.json الحي (كل المراحل والأحجام، حتى اللي رصيده صفر: ممنوع «مش متوفر»).
    المراجعة: عميل سأل بيبيلاك 2 اتبعتله رد هيرو، وموظف بيسأل «مرحلة كام؟» من غير سعر والعميل بيستنى ساعات. */
 const FULL = [["hero","Hero","هيرو",1],["bebelac","Bebelac","بيبيلاك",2],["nan","Nan","نان",4],["s26","S-26","S26",3],["aptamil","Aptamil","أبتاميل",9],
-  ["nestogen","Nestogen","نستوجين",7],["lacto","Lacto","لاكتو",8],["nactalia","Nactalia","ناتاليا",10],["pediamil","Pediamil","بيدياميل",11],["pediasure","PediaSure","بيدياشور",12]];
+  ["nestogen","Nestogen","نستوجين",7],["lacto","Lacto","لاكتو",8],["pediamil","Pediamil","بيدياميل",11]];   /* (25/12 طلبه) ناتاليا وبيدياشور اتشالوا */
 const FVAR = {"":"عادي",nutradefense:"Nutradefense",nutrasense:"Nutrasense",lf:"LF",ar:"AR",digest:"Digest",ha:"HA",feh:"FEH",comfort:"Comfort",ec:"EC",
   premature:"Premature (للمبتسرين)",advance:"Advance",advanced:"Advanced",gold:"Gold",progold:"Pro Gold",argold:"AR Gold",ac:"AC",completevanilla:"Complete فانيليا",completechocolate:"Complete شوكولاتة"};
 function brandGroups(items, key) {
@@ -424,7 +424,7 @@ function brandText(items, key, label) {
   if (!gs.length) return null;
   const lines = gs.map(x => `🍼 ${(FVAR[x.v] ?? x.v.toUpperCase())}${x.st.length ? " " + x.st.sort().join(" و ") : ""}${x.odd ? ` (${x.odd} جرام)` : ""}: ${x.after} جنيه${x.before > x.after ? " بدل " + x.before : ""}`);
   return { from: Math.min(...gs.map(x => x.after)), text: ["أهلاً بحضرتك 🌿", `أسعار لبن ${label} عندنا بعد الخصم 👇`, "", ...lines, "",
-    `قولّنا ${key === "pediasure" ? "النوع" : "المرحلة"} والعدد ونجهزهولك ونوصله لحد باب بيتك 🛵`, "كل الألبان وأسعارها: " + SITE + "milk/?src=fb_saved&o=milk5", "", MONTHLY].join("\n") };
+    `قولّنا المرحلة والعدد ونجهزهولك ونوصله لحد باب بيتك 🛵`, "كل الألبان وأسعارها: " + SITE + "milk/?src=fb_saved&o=milk5", "", MONTHLY].join("\n") };
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* المعاينة: من غير التحية ومن غير اللينكات علشان يبان المهم */
@@ -451,7 +451,42 @@ const rows = [...new Set(REPLIES.map(rowOf))].sort((a, b) => (TOP.includes(a) ? 
 /* ترتيب جوه الصف: الألبان بـ ORD، والباقي بالترتيب المطلوب */
 const SUP = ["بيوفيتا جامي", "أوميجا آر إكس جامي", "تشكس للأطفال", "إينيرا شوتس"];
 const inRow = (a, b) => a.row === "sup" ? SUP.indexOf(a.name) - SUP.indexOf(b.name) : a.row === "lim" ? (a.name === "Perfectil") - (b.name === "Perfectil") : ORD.indexOf(a.g) - ORD.indexOf(b.g);
-const FULLN = FULL.map(f => f[2] + " — كاملة");
+const FULLN = [...FULL.map(f => f[2] + " — كاملة"), "مولفيكس — كاملة"];
+/* (25/12 طلبه) كارت مولفيكس كامل — من products.csv (صفوف ظاهر=نعم = أسعار العرض اللي البوت والموقع بيقروها)؛ لو اتحمّل بيشيل الكارت المكتوب بإيد */
+function csvRows(t) {
+  const out = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); out.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); out.push(row); }
+  const h = out.shift().map(x => x.replace(/^\ufeff/, "").trim());
+  return out.filter(r => r.length > 1).map(r => Object.fromEntries(h.map((k, i) => [k, (r[i] || "").trim()])));
+}
+function molfixText(rows) {
+  const g = new Map();
+  for (const r of rows) {
+    if (r["ظاهر"] !== "نعم" || !/^مولفيكس/.test(r["الوصف"] || "")) continue;
+    const m = r["الوصف"].match(/^مولفيكس\s+(\S+).*?مقاس\s+(\d+).*?(\d+)\s+قطع/); if (!m) continue;
+    const after = +r["السعر بعد"], before = +r["السعر قبل"], k = m[1] + "|" + after;
+    if (!g.has(k)) g.set(k, { type: m[1], after, befores: new Set(), sizes: [] });
+    const x = g.get(k); x.befores.add(before); x.sizes.push([+m[2], +m[3]]);
+  }
+  if (!g.size) return null;
+  const T = { "عادي": 1, "شورت": 2, "بريميوم": 3 };
+  const gs = [...g.values()].sort((a, b) => (T[a.type] || 9) - (T[b.type] || 9) || a.after - b.after);
+  const lines = gs.map(x => {
+    const sz = x.sizes.sort((a, b) => a[0] - b[0]), same = sz.every(s => s[1] === sz[0][1]);
+    const list = same ? sz.map(s => s[0]).join(" و ") + ` (${sz[0][1]} قطعة)` : sz.map(s => `${s[0]} (${s[1]} قطعة)`).join(" و ");
+    const b = x.befores.size === 1 ? [...x.befores][0] : 0;
+    return `🧷 ${x.type === "شورت" ? "بانتس (شورت)" : x.type} مقاس ${list}: ${x.after} جنيه${b > x.after ? " بدل " + b : ""}`;
+  });
+  return { from: Math.min(...gs.map(x => x.after)), text: ["أهلاً بحضرتك 🌿", "أسعار حفاضات مولفيكس عندنا بعد الخصم 👇", "", ...lines, "",
+    "قولّنا المقاس والعدد ونجهزهولك ونوصله لحد باب بيتك 🛵", "كل عروض الحفاضات: " + SITE + "?src=fb_saved#baby", "", MONTHLY].join("\n") };
+}
 const inRow2 = (a, b) => a.row === "full" ? FULLN.indexOf(a.name) - FULLN.indexOf(b.name) : inRow(a, b);
 function render() {
   const rs = [...new Set(REPLIES.map(rowOf))].sort((a, b) => (TOP.includes(a) ? TOP.indexOf(a) : 99) - (TOP.includes(b) ? TOP.indexOf(b) : 99));
@@ -467,6 +502,14 @@ fetch(SITE + "stock.json", { cache: "no-store" }).then(r => r.json()).then(d => 
   }
   render();
 }).catch(e => console.log("stock.json failed:", e));
+fetch(SITE + "products.csv?" + Date.now()).then(r => r.text()).then(t => {
+  const b = molfixText(csvRows(t));
+  if (!b) return;
+  const old = REPLIES.findIndex(r => r.name === "مولفيكس");
+  if (old >= 0) REPLIES.splice(old, 1);
+  REPLIES.push({ g: 5, row: "full", name: "مولفيكس — كاملة", price: "من " + b.from, text: b.text });
+  render();
+}).catch(e => console.log("products.csv failed:", e));
 
 async function copy(i, btn){
   const text = REPLIES[i].text;
